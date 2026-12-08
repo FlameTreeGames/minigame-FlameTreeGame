@@ -1,0 +1,262 @@
+[gd_scene load_steps=16 format=3 uid="uid://c1b041teudnb4"]
+
+[ext_resource type="Script" uid="uid://cb2k8ud0arl3g" path="res://Minigames/Lloreria/Scripts/lloreria.gd" id="1_3qy4t"]
+[ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="2_autod"]
+[ext_resource type="Texture2D" uid="uid://egwsj6y0438m" path="res://Minigames/ServingFoodMinigame/Sprites/FondoMinijuego.png" id="3_ym3xk"]
+[ext_resource type="Script" uid="uid://xkvipo4xemk" path="res://Minigames/Lloreria/Scripts/lloreria_coordinador.gd" id="4_mbsgq"]
+[ext_resource type="Script" uid="uid://bpaqbr34rqeg8" path="res://Minigames/Lloreria/Scripts/lloreria_jugador.gd" id="4_ym3xk"]
+[ext_resource type="Texture2D" uid="uid://g1stpau3x1wq" path="res://Minigames/ServingFoodMinigame/Sprites/PlatoAzul.png" id="5_mbsgq"]
+[ext_resource type="Script" uid="uid://h1fpslp1fwgc" path="res://Minigames/Lloreria/Scripts/lloreria_animalito.gd" id="6_cnwpw"]
+[ext_resource type="Texture2D" uid="uid://x7cahsjdwawh" path="res://Minigames/ServingFoodMinigame/Sprites/PlatoRojo.png" id="6_oybhb"]
+[ext_resource type="Texture2D" uid="uid://1sljba7e7pvh" path="res://Minigames/Lloreria/Sprites/tiempoVacío.png" id="8_p363w"]
+[ext_resource type="Texture2D" uid="uid://ykeyckajyufj" path="res://Minigames/Lloreria/Sprites/tiempoLleno.png" id="9_cnwpw"]
+
+[sub_resource type="Resource" id="Resource_oybhb"]
+script = ExtResource("2_autod")
+minigameName = "La Llorería"
+description = "Llena el matraz, ¡sin rebosar!"
+developersAndPosition = Dictionary[String, String]({
+"CalamityKiddo": "Diseño, programación",
+"Luciel": "Diseño y arte",
+"Maruku": "Diseño, arte y VFX",
+"Vivakov": "Músicas probablemente"
+})
+metadata/_custom_type_script = "uid://drgtpugs7dwxs"
+
+[sub_resource type="Curve2D" id="Curve2D_p363w"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -141, -471, 0, 0, 0, 0, -28, -98)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_mbsgq"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -101, -781, 0, 0, 0, 0, -18, -100)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_oybhb"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 109, -730, 0, 0, 0, 0, 1, -91)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_cnwpw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 237, -590, 0, 0, 0, 0, 3, -77)
+}
+point_count = 2
+
+[node name="La Lloreria" type="Node2D"]
+script = ExtResource("1_3qy4t")
+minigameData = SubResource("Resource_oybhb")
+
+[node name="Fondo" type="TextureRect" parent="."]
+z_index = -1
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_ym3xk")
+
+[node name="Coordinador" type="Node" parent="."]
+script = ExtResource("4_mbsgq")
+
+[node name="Jugador1" type="Node" parent="Coordinador"]
+script = ExtResource("4_ym3xk")
+
+[node name="Animalito" type="Node2D" parent="Coordinador/Jugador1"]
+position = Vector2(357, 533)
+script = ExtResource("6_cnwpw")
+
+[node name="AnimalitoSprite" type="TextureRect" parent="Coordinador/Jugador1/Animalito"]
+offset_left = -43.0
+offset_top = -49.0
+offset_right = 42.0
+offset_bottom = 47.0
+texture = ExtResource("6_oybhb")
+expand_mode = 1
+
+[node name="OjoIzq" type="Node2D" parent="Coordinador/Jugador1/Animalito"]
+position = Vector2(-74, 32)
+
+[node name="OjoDer" type="Node2D" parent="Coordinador/Jugador1/Animalito"]
+position = Vector2(61, 29)
+
+[node name="Camino" type="Path2D" parent="Coordinador/Jugador1"]
+position = Vector2(351, 501)
+curve = SubResource("Curve2D_p363w")
+
+[node name="Mano" type="PathFollow2D" parent="Coordinador/Jugador1/Camino"]
+position = Vector2(-28.031893, -98.10528)
+rotation = 1.2766362
+progress = 498.62543
+h_offset = -0.11
+
+[node name="Porcentaje" type="RichTextLabel" parent="Coordinador/Jugador1/Camino/Mano"]
+offset_top = -58.27472
+offset_right = 188.41449
+offset_bottom = 40.0
+text = "{}"
+tab_size = 7
+
+[node name="ManoSprite" type="TextureRect" parent="Coordinador/Jugador1/Camino/Mano"]
+offset_left = -18.834972
+offset_top = -35.377678
+offset_right = 21.25652
+offset_bottom = 42.57847
+texture = ExtResource("5_mbsgq")
+expand_mode = 1
+
+[node name="Jugador2" type="Node" parent="Coordinador"]
+script = ExtResource("4_ym3xk")
+
+[node name="Animalito" type="Node2D" parent="Coordinador/Jugador2"]
+position = Vector2(740, 880)
+script = ExtResource("6_cnwpw")
+
+[node name="TextureRect" type="TextureRect" parent="Coordinador/Jugador2/Animalito"]
+offset_left = -43.0
+offset_top = -49.0
+offset_right = 42.0
+offset_bottom = 47.0
+texture = ExtResource("6_oybhb")
+expand_mode = 1
+
+[node name="OjoIzq" type="Node2D" parent="Coordinador/Jugador2/Animalito"]
+position = Vector2(-74, 32)
+
+[node name="OjoDer" type="Node2D" parent="Coordinador/Jugador2/Animalito"]
+position = Vector2(61, 29)
+
+[node name="Camino" type="Path2D" parent="Coordinador/Jugador2"]
+position = Vector2(740, 880)
+curve = SubResource("Curve2D_mbsgq")
+
+[node name="Mano" type="PathFollow2D" parent="Coordinador/Jugador2/Camino"]
+position = Vector2(-64.48679, -481.4157)
+rotation = 1.4495149
+progress = 301.9116
+h_offset = -0.11
+
+[node name="Porcentaje" type="RichTextLabel" parent="Coordinador/Jugador2/Camino/Mano"]
+offset_top = -58.27472
+offset_right = 188.41449
+offset_bottom = 40.0
+text = "{}"
+tab_size = 7
+
+[node name="TextureRect" type="TextureRect" parent="Coordinador/Jugador2/Camino/Mano"]
+offset_left = -18.834972
+offset_top = -35.377678
+offset_right = 21.25652
+offset_bottom = 42.57847
+texture = ExtResource("5_mbsgq")
+expand_mode = 1
+
+[node name="Jugador3" type="Node" parent="Coordinador"]
+script = ExtResource("4_ym3xk")
+
+[node name="Animalito" type="Node2D" parent="Coordinador/Jugador3"]
+position = Vector2(1180, 880)
+script = ExtResource("6_cnwpw")
+
+[node name="TextureRect" type="TextureRect" parent="Coordinador/Jugador3/Animalito"]
+offset_left = -43.0
+offset_top = -49.0
+offset_right = 42.0
+offset_bottom = 47.0
+texture = ExtResource("6_oybhb")
+expand_mode = 1
+
+[node name="OjoIzq" type="Node2D" parent="Coordinador/Jugador3/Animalito"]
+position = Vector2(-74, 32)
+
+[node name="OjoDer" type="Node2D" parent="Coordinador/Jugador3/Animalito"]
+position = Vector2(61, 29)
+
+[node name="Camino" type="Path2D" parent="Coordinador/Jugador3"]
+position = Vector2(1180, 880)
+curve = SubResource("Curve2D_oybhb")
+
+[node name="Mano" type="PathFollow2D" parent="Coordinador/Jugador3/Camino"]
+position = Vector2(17.445469, -188.30234)
+rotation = 1.7382281
+progress = 549.48956
+h_offset = -0.11
+
+[node name="Porcentaje" type="RichTextLabel" parent="Coordinador/Jugador3/Camino/Mano"]
+offset_top = -58.27472
+offset_right = 188.41449
+offset_bottom = 40.0
+text = "{}"
+tab_size = 7
+
+[node name="TextureRect" type="TextureRect" parent="Coordinador/Jugador3/Camino/Mano"]
+offset_left = -18.834972
+offset_top = -35.377678
+offset_right = 21.25652
+offset_bottom = 42.57847
+texture = ExtResource("5_mbsgq")
+expand_mode = 1
+
+[node name="Jugador4" type="Node" parent="Coordinador"]
+script = ExtResource("4_ym3xk")
+
+[node name="Animalito" type="Node2D" parent="Coordinador/Jugador4"]
+position = Vector2(1620, 880)
+script = ExtResource("6_cnwpw")
+
+[node name="TextureRect" type="TextureRect" parent="Coordinador/Jugador4/Animalito"]
+offset_left = -43.0
+offset_top = -49.0
+offset_right = 42.0
+offset_bottom = 47.0
+texture = ExtResource("6_oybhb")
+expand_mode = 1
+
+[node name="OjoIzq" type="Node2D" parent="Coordinador/Jugador4/Animalito"]
+position = Vector2(-74, 32)
+
+[node name="OjoDer" type="Node2D" parent="Coordinador/Jugador4/Animalito"]
+position = Vector2(61, 29)
+
+[node name="Camino" type="Path2D" parent="Coordinador/Jugador4"]
+position = Vector2(1620, 880)
+curve = SubResource("Curve2D_cnwpw")
+
+[node name="Mano" type="PathFollow2D" parent="Coordinador/Jugador4/Camino"]
+position = Vector2(210.28714, -531.4371)
+rotation = 1.9987448
+progress = 64.48025
+h_offset = -0.11
+
+[node name="Porcentaje" type="RichTextLabel" parent="Coordinador/Jugador4/Camino/Mano"]
+offset_top = -58.27472
+offset_right = 188.41449
+offset_bottom = 40.0
+text = "{}"
+tab_size = 7
+
+[node name="TextureRect" type="TextureRect" parent="Coordinador/Jugador4/Camino/Mano"]
+offset_left = -18.834972
+offset_top = -35.377678
+offset_right = 21.25652
+offset_bottom = 42.57847
+texture = ExtResource("5_mbsgq")
+expand_mode = 1
+
+[node name="Temporizador" type="Timer" parent="Coordinador"]
+wait_time = 12.0
+
+[node name="BarraTiempo" type="TextureProgressBar" parent="Coordinador/Temporizador"]
+offset_left = 458.0
+offset_top = 946.0
+offset_right = 1458.0
+offset_bottom = 1046.0
+texture_under = ExtResource("8_p363w")
+texture_progress = ExtResource("9_cnwpw")
+
+[node name="Tick" type="Timer" parent="Coordinador"]
+wait_time = 0.33
+
+[connection signal="timeout" from="Coordinador/Temporizador" to="Coordinador" method="_on_temporizador_timeout"]
+[connection signal="timeout" from="Coordinador/Tick" to="Coordinador" method="_on_tick_timeout"]

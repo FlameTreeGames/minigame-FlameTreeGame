@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://yl4tttvbt58g"]
+
+[ext_resource type="Script" uid="uid://dyr6dsuud06x5" path="res://Minigames/Lloreria/Scripts/lloreria_lagrima.gd" id="1_tsy8n"]
+[ext_resource type="Texture2D" uid="uid://clj1a24t7ue0e" path="res://Minigames/Lloreria/Sprites/PlatoAzul.png" id="2_8q4re"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7m2wu"]
+radius = 6.0
+
+[node name="Lágrima" type="CharacterBody2D"]
+script = ExtResource("1_tsy8n")
+
+[node name="LágrimaSprite" type="Sprite2D" parent="."]
+position = Vector2(-9.536743e-07, 9.536743e-07)
+scale = Vector2(0.030625002, 0.046874996)
+texture = ExtResource("2_8q4re")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_7m2wu")
