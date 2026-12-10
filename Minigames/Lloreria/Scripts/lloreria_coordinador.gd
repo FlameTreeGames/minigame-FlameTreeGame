@@ -6,6 +6,9 @@ class_name coordinadorLloreria
 @onready var tick: Timer = $Tick
 @onready var porcentaje_de_tiempo
 #Gracias señor averagegodotenjoyed por el tutorial en YouTube <3
+# crear los animalitos
+
+#@onready var animalitoEscena = load("res://Minigames/Lloreria/Escenas/animalito.tscn")
 
 @onready var Jugador1: LloreriaJugador = $Jugador1
 @onready var Jugador2: LloreriaJugador = $Jugador2
@@ -19,9 +22,13 @@ var miniGameLloreria : minigameLloreria
 
 signal tearBeat
 	
+func _ready() -> void:
+	print ("coord")
+
 func Initialize(miniGame : minigameLloreria) -> void:
 	miniGameLloreria = miniGame
 	current_players = PlayersController.GetCurrentPlayersIds()
+	crear_animalitos()
 	temporizador.start()
 	tick.start()
 	
@@ -43,6 +50,11 @@ func PlayerPressedButton(playerId: int) -> void:
 func seAcabo() -> void: #id_ganador: int
 	miniGameLloreria.GameEnded(0)
 	tick.stop()
+
+func crear_animalitos(): 
+	var animalScena = load("res://Minigames/Lloreria/Escenas/animalito.tscn")
+	for player in current_players:
+		players[player].crear_animalito(animalScena)
 
 func _on_temporizador_timeout() -> void:
 	print ("se acabó el tiempo")

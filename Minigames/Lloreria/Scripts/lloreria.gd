@@ -1,7 +1,10 @@
 extends MinigameBase
 class_name minigameLloreria
-@onready var coordinador: coordinadorLloreria = $Coordinador
+@onready var coordinador: coordinadorLloreria = $CoordinadorLloreria
 
+func _ready() -> void:
+	print("lloreria")
+	
 func OnMinigameStarted() -> void:
 	coordinador.Initialize(self)
  

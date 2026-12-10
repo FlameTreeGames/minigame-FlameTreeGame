@@ -3,7 +3,7 @@ class_name LloreriaAnimalito
 
 @onready var ojoIzq: Node2D = $OjoIzq
 @onready var ojoDer: Node2D = $OjoDer
-@onready var lagrima = load("res://Minigames/Escenas/lagrima.tscn")
+@onready var lagrima = load("res://Minigames/Lloreria/Escenas/lagrima.tscn")
 
 @onready var ojoALlorar: Dictionary[bool, Node2D] = {
 	true : ojoIzq, false : ojoDer}
@@ -13,7 +13,8 @@ var ojo: Node2D
 
 func _ready() -> void:
 	print(self)
-	print(ojoBool)
+	get_parent().animalito = self
+	
 
 func llorar(nodoDeOjo: Node2D):
 	var instancia = lagrima.instantiate()
@@ -32,6 +33,4 @@ func lloran_dos():
 
 func cambia_ojo():
 	ojo = ojoALlorar[ojoBool]
-	print ("ojobool era "+ str(ojoBool))
 	ojoBool = !ojoBool
-	print ("ojobool es "+ str(ojoBool))
