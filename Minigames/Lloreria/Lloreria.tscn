@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://c1b041teudnb4"]
+[gd_scene load_steps=15 format=3 uid="uid://c1b041teudnb4"]
 
 [ext_resource type="Script" uid="uid://cb2k8ud0arl3g" path="res://Minigames/Lloreria/Scripts/lloreria.gd" id="1_3qy4t"]
 [ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="2_autod"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://xkvipo4xemk" path="res://Minigames/Lloreria/Scripts/lloreria_coordinador.gd" id="4_mbsgq"]
 [ext_resource type="Script" uid="uid://bpaqbr34rqeg8" path="res://Minigames/Lloreria/Scripts/lloreria_jugador.gd" id="4_ym3xk"]
 [ext_resource type="Texture2D" uid="uid://g1stpau3x1wq" path="res://Minigames/ServingFoodMinigame/Sprites/PlatoAzul.png" id="5_mbsgq"]
+[ext_resource type="PackedScene" uid="uid://bomjy74fyyjaa" path="res://Minigames/Lloreria/Escenas/matraz.tscn" id="7_p363w"]
 [ext_resource type="Texture2D" uid="uid://1sljba7e7pvh" path="res://Minigames/Lloreria/Sprites/tiempoVacío.png" id="8_p363w"]
 [ext_resource type="Texture2D" uid="uid://ykeyckajyufj" path="res://Minigames/Lloreria/Sprites/tiempoLleno.png" id="9_cnwpw"]
 
@@ -23,25 +24,25 @@ metadata/_custom_type_script = "uid://drgtpugs7dwxs"
 
 [sub_resource type="Curve2D" id="Curve2D_p363w"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -141, -471, 0, 0, 0, 0, -28, -98)
+"points": PackedVector2Array(0, 0, 0, 0, -295, -391, 0, 0, 0, 0, -28, -98)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_mbsgq"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -101, -781, 0, 0, 0, 0, -18, -100)
+"points": PackedVector2Array(0, 0, 0, 0, -101, -781, 0, 0, 0, 0, -10, -393)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_oybhb"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 109, -730, 0, 0, 0, 0, 1, -91)
+"points": PackedVector2Array(0, 0, 0, 0, 183, -828, 0, 0, 0, 0, -15, -453)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_cnwpw"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 237, -590, 0, 0, 0, 0, 3, -77)
+"points": PackedVector2Array(0, 0, 0, 0, 237, -590, 0, 0, 0, 0, 2, -378)
 }
 point_count = 2
 
@@ -66,8 +67,8 @@ position = Vector2(351, 501)
 curve = SubResource("Curve2D_p363w")
 
 [node name="Mano" type="PathFollow2D" parent="CoordinadorLloreria/Jugador1/Camino"]
-position = Vector2(-28.031893, -98.10528)
-rotation = 1.2766362
+position = Vector2(-28.074091, -98.08131)
+rotation = 0.8317934
 progress = 498.62543
 h_offset = -0.11
 
@@ -87,7 +88,17 @@ texture = ExtResource("5_mbsgq")
 expand_mode = 1
 
 [node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador1"]
-position = Vector2(357, 533)
+position = Vector2(355, 507)
+
+[node name="PosMatraz" type="Node2D" parent="CoordinadorLloreria/Jugador1"]
+position = Vector2(380, 1048)
+
+[node name="Matraz" parent="CoordinadorLloreria/Jugador1/PosMatraz" instance=ExtResource("7_p363w")]
+position = Vector2(-23, 80)
+
+[node name="Bonk" type="Timer" parent="CoordinadorLloreria/Jugador1"]
+wait_time = 0.85
+one_shot = true
 
 [node name="Jugador2" type="Node" parent="CoordinadorLloreria"]
 script = ExtResource("4_ym3xk")
@@ -97,8 +108,8 @@ position = Vector2(740, 880)
 curve = SubResource("Curve2D_mbsgq")
 
 [node name="Mano" type="PathFollow2D" parent="CoordinadorLloreria/Jugador2/Camino"]
-position = Vector2(-64.48679, -481.4157)
-rotation = 1.4495149
+position = Vector2(-32.086433, -487.17072)
+rotation = 1.3404241
 progress = 301.9116
 h_offset = -0.11
 
@@ -118,7 +129,17 @@ texture = ExtResource("5_mbsgq")
 expand_mode = 1
 
 [node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador2"]
-position = Vector2(729, 818)
+position = Vector2(744, 531)
+
+[node name="PosMatraz" type="Node2D" parent="CoordinadorLloreria/Jugador2"]
+position = Vector2(757, 1055)
+
+[node name="Matraz" parent="CoordinadorLloreria/Jugador2/PosMatraz" instance=ExtResource("7_p363w")]
+position = Vector2(-2, 71)
+
+[node name="Bonk" type="Timer" parent="CoordinadorLloreria/Jugador2"]
+wait_time = 0.85
+one_shot = true
 
 [node name="Jugador3" type="Node" parent="CoordinadorLloreria"]
 script = ExtResource("4_ym3xk")
@@ -128,8 +149,8 @@ position = Vector2(1180, 880)
 curve = SubResource("Curve2D_oybhb")
 
 [node name="Mano" type="PathFollow2D" parent="CoordinadorLloreria/Jugador3/Camino"]
-position = Vector2(17.445469, -188.30234)
-rotation = 1.7382281
+position = Vector2(-14.94864, -453.09726)
+rotation = 2.0565922
 progress = 549.48956
 h_offset = -0.11
 
@@ -149,7 +170,17 @@ texture = ExtResource("5_mbsgq")
 expand_mode = 1
 
 [node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador3"]
-position = Vector2(1174, 830)
+position = Vector2(1146, 507)
+
+[node name="PosMatraz" type="Node2D" parent="CoordinadorLloreria/Jugador3"]
+position = Vector2(1143, 1059)
+
+[node name="Matraz" parent="CoordinadorLloreria/Jugador3/PosMatraz" instance=ExtResource("7_p363w")]
+position = Vector2(21, 61)
+
+[node name="Bonk" type="Timer" parent="CoordinadorLloreria/Jugador3"]
+wait_time = 0.85
+one_shot = true
 
 [node name="Jugador4" type="Node" parent="CoordinadorLloreria"]
 script = ExtResource("4_ym3xk")
@@ -159,8 +190,8 @@ position = Vector2(1620, 880)
 curve = SubResource("Curve2D_cnwpw")
 
 [node name="Mano" type="PathFollow2D" parent="CoordinadorLloreria/Jugador4/Camino"]
-position = Vector2(210.28714, -531.4371)
-rotation = 1.9987448
+position = Vector2(189.20676, -546.8844)
+rotation = 2.4076033
 progress = 64.48025
 h_offset = -0.11
 
@@ -180,7 +211,17 @@ texture = ExtResource("5_mbsgq")
 expand_mode = 1
 
 [node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador4"]
-position = Vector2(1610, 847)
+position = Vector2(1592, 559)
+
+[node name="PosMatraz" type="Node2D" parent="CoordinadorLloreria/Jugador4"]
+position = Vector2(1613, 1045)
+
+[node name="Matraz" parent="CoordinadorLloreria/Jugador4/PosMatraz" instance=ExtResource("7_p363w")]
+position = Vector2(-50, 78)
+
+[node name="Bonk" type="Timer" parent="CoordinadorLloreria/Jugador4"]
+wait_time = 0.85
+one_shot = true
 
 [node name="Temporizador" type="Timer" parent="CoordinadorLloreria"]
 wait_time = 12.0

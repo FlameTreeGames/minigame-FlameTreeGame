@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://bomjy74fyyjaa"]
+
+[ext_resource type="Script" uid="uid://ixyotxxutgyq" path="res://Minigames/Lloreria/Scripts/lloreria_matraz.gd" id="1_pwi7k"]
+[ext_resource type="Texture2D" uid="uid://cl5oiteodnf7x" path="res://Minigames/Lloreria/Sprites/PlatoRojo.png" id="2_6k5r1"]
+[ext_resource type="Texture2D" uid="uid://cctvvd5dxpls6" path="res://Minigames/Lloreria/Sprites/PlatoVerde.png" id="3_0uhl1"]
+
+[sub_resource type="Curve2D" id="Curve2D_1l72r"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -393)
+}
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1s0n4"]
+size = Vector2(22.879221, 334.6687)
+
+[node name="Matraz" type="Node2D"]
+script = ExtResource("1_pwi7k")
+
+[node name="Recorrido" type="Path2D" parent="."]
+curve = SubResource("Curve2D_1l72r")
+
+[node name="Nivel" type="PathFollow2D" parent="Recorrido"]
+position = Vector2(0.27998078, -55.01622)
+rotation = -1.5657073
+progress = 55.020725
+
+[node name="Area" type="Area2D" parent="Recorrido/Nivel"]
+
+[node name="Collider" type="CollisionShape2D" parent="Recorrido/Nivel/Area"]
+shape = SubResource("RectangleShape2D_1s0n4")
+
+[node name="Porcentaje" type="RichTextLabel" parent="Recorrido/Nivel"]
+z_index = 100
+offset_top = -58.27472
+offset_right = 188.41449
+offset_bottom = 40.0
+tab_size = 7
+
+[node name="BarraLlenado" type="TextureProgressBar" parent="Recorrido"]
+offset_left = 201.00009
+offset_top = -403.0
+offset_right = 601.0001
+offset_bottom = -3.0
+rotation = 1.5718677
+fill_mode = 1
+texture_under = ExtResource("2_6k5r1")
+texture_progress = ExtResource("3_0uhl1")
+
+[connection signal="body_entered" from="Recorrido/Nivel/Area" to="." method="_on_area_body_entered"]

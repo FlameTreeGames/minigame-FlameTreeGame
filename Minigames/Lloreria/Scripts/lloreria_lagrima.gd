@@ -14,3 +14,7 @@ func _ready():
 func _physics_process(delta) -> void:
 	velocity = Vector2(0, velocidad)
 	move_and_slide()
+
+
+func _on_expiración_timeout() -> void:
+	queue_free()

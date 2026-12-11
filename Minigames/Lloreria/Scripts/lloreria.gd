@@ -3,7 +3,7 @@ class_name minigameLloreria
 @onready var coordinador: coordinadorLloreria = $CoordinadorLloreria
 
 func _ready() -> void:
-	print("lloreria")
+	print("lloreria ready")
 	
 func OnMinigameStarted() -> void:
 	coordinador.Initialize(self)
