@@ -1,7 +1,8 @@
 @tool
 extends Control
-class_name GachasPlayer
+class_name PezdetesPlayer
 
+@onready var pezdo_sound_player: AudioStreamPlayer = $PezdoPlayer
 @onready var label_multiplier: Label = $LabelMultiplier
 @onready var label_multiplier_text_size: int = label_multiplier.get_theme_font_size("font_size")
 @onready var sprite: Sprite2D = $Sprite
@@ -12,6 +13,8 @@ var time_farting: float = 0.0
 
 var is_active: bool
 var initial_color: Color
+
+var stunned: bool = false
 
 # SCORE:
 var acumulated_score: float = 0.0
@@ -48,17 +51,22 @@ func initialize(is_player_active: bool) -> void:
 	label.text = "0"
 
 func start_farting() -> void:
+	if stunned: return
 	timer_farting.start(WAIT_TIME)
+	pezdo_sound_player.pitch_scale = randf_range(0.5, 1.5)
+	pezdo_sound_player.play()
 	sprite.modulate = Color(
 						initial_color.r / 2,
 						initial_color.g / 2, 
 						initial_color.b / 2)
 
 func farting(delta: float, is_lobster_looking: bool) -> void:
+	if stunned: return
 	if is_lobster_looking:
 		acumulated_score = 0.0
 		no_more_farting()
 		TweenAnimator.ShakeNode2D(self.sprite)
+		stunned = true
 		return
 	acumulated_score += delta * score_gain
 	if _time_farting() > MULTIPLIERS_JUMP_SECONDS[multiplayer_index]:
@@ -68,6 +76,7 @@ func no_more_farting() -> void:
 	score += int(acumulated_score * SCORE_MULTIPLIERS[multiplayer_index])
 	acumulated_score = 0.0
 	multiplayer_index = 0
+	pezdo_sound_player.stop()
 	sprite.modulate = initial_color 
 	#print("Te has peio %s segundos" % _time_farting())
 	timer_farting.stop()

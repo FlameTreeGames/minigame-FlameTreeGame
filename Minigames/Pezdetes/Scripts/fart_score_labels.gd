@@ -1,4 +1,4 @@
-class_name PlayersManager
+class_name PezdetesPlayersManager
 extends Control
 
 @onready var players: Array[Node] = self.get_children()
@@ -33,6 +33,8 @@ func _on_lobster_looks() -> void:
 
 func _on_lobster_stops_looking() -> void:
 	is_lobster_looking = false
+	for player in players:
+		player.stunned = false
 
 func decide_winer_id() -> int:
 	var maxId: int = 0

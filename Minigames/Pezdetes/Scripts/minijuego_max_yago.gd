@@ -5,7 +5,8 @@ var input: Array[bool]
 var is_game_active: bool = false
 signal game_starts
 
-@onready var players_manager: PlayersManager = $CanvasLayer/PlayersManager
+@onready var music_stream_player: AudioStreamPlayer = $MusicStreamPlayer
+@onready var players_manager: PezdetesPlayersManager = $CanvasLayer/PlayersManager
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var game_timer: Timer = $GameTimer
 @onready var offset_timer: Timer = $OffsetTimer
@@ -17,11 +18,11 @@ var winer: int = 0
 
 func _ready() -> void:
 	canvas_layer.visible = false
-	game_timer.start(mini_game_duration)
-	game_duration.emit(mini_game_duration)
 
 func OnMinigameStarted() -> void:
 	canvas_layer.visible = true
+	game_timer.start(mini_game_duration)
+	game_duration.emit(mini_game_duration)
 	is_game_active = true
 	InputController.playerButtonReleased.connect(OnPlayerReleased)
 	players_manager.initialize(self.activePlayerIds)
@@ -57,4 +58,9 @@ func _on_offset_timer_timeout() -> void:
 
 func _on_and_the_winer_is(winerId: Variant) -> void:
 	winer = winerId
-	
+
+func _on_lobster_lobster_looks() -> void:
+	music_stream_player.stream_paused = true
+
+func _on_lobster_lobster_stops_looking() -> void:
+	music_stream_player.stream_paused = false

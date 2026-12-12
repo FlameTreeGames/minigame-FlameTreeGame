@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bqsm7fu3xd3gt" path="res://Minigames/Pezdetes/Scripts/gachas_player.gd" id="1_8jswk"]
 [ext_resource type="Texture2D" uid="uid://cpdei0c4gficn" path="res://Sprites/GenericButton.png" id="2_aec2o"]
+[ext_resource type="AudioStream" uid="uid://c5125gr135lvx" path="res://Minigames/Pezdetes/Sounds/pezdo.mp3" id="3_hhote"]
 
 [node name="GachasPlayer" type="Control" unique_id=1754842317]
 layout_mode = 3
@@ -37,3 +38,7 @@ horizontal_alignment = 1
 [node name="TimerFarting" type="Timer" parent="." unique_id=1432174506]
 wait_time = 100.0
 one_shot = true
+
+[node name="PezdoPlayer" type="AudioStreamPlayer" parent="." unique_id=1415950203]
+stream = ExtResource("3_hhote")
+bus = &"SFX"

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c5xyfmsqck5rg" path="res://Minigames/Pezdetes/Scripts/fart_score_labels.gd" id="3_45ass"]
 [ext_resource type="PackedScene" uid="uid://crbsj1ulf4gkx" path="res://Minigames/Pezdetes/Scenes/GachasPlayer.tscn" id="5_64dwl"]
 [ext_resource type="PackedScene" uid="uid://dc5bcxkv13s8t" path="res://Minigames/Pezdetes/Scenes/lobster.tscn" id="5_lcdo6"]
+[ext_resource type="AudioStream" uid="uid://dhs8pqkytcp36" path="res://Minigames/Pezdetes/Sounds/restaurant.mp3" id="6_w64ei"]
 
 [sub_resource type="Resource" id="Resource_gmbbq"]
 script = ExtResource("2_o6ni8")
@@ -68,11 +69,18 @@ one_shot = true
 [node name="OffsetTimer" type="Timer" parent="." unique_id=981270019]
 one_shot = true
 
+[node name="MusicStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=437254017]
+stream = ExtResource("6_w64ei")
+autoplay = true
+bus = &"Music"
+
 [connection signal="game_duration" from="." to="CanvasLayer/Lobster" method="_on_game_duration"]
 [connection signal="game_ends" from="." to="CanvasLayer/PlayersManager" method="_on_pezdetes_minigame_game_ends"]
 [connection signal="game_starts" from="." to="CanvasLayer/Lobster" method="_on_game_starts"]
 [connection signal="and_the_winer_is" from="CanvasLayer/PlayersManager" to="." method="_on_and_the_winer_is"]
+[connection signal="lobster_looks" from="CanvasLayer/Lobster" to="." method="_on_lobster_lobster_looks"]
 [connection signal="lobster_looks" from="CanvasLayer/Lobster" to="CanvasLayer/PlayersManager" method="_on_lobster_looks"]
+[connection signal="lobster_stops_looking" from="CanvasLayer/Lobster" to="." method="_on_lobster_lobster_stops_looking"]
 [connection signal="lobster_stops_looking" from="CanvasLayer/Lobster" to="CanvasLayer/PlayersManager" method="_on_lobster_stops_looking"]
 [connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]
 [connection signal="timeout" from="OffsetTimer" to="." method="_on_offset_timer_timeout"]

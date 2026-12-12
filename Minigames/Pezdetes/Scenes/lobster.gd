@@ -11,6 +11,7 @@ var timer_random_range := Vector2(2, 8)
 
 const FRONT: int = 0
 const BACK: int = 1
+@export_range(0.5, 5.0) var time_looking_front: float = 2.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,7 +24,7 @@ func look_back() -> void:
 
 func look_front() -> void:
 	animated_sprite.frame = FRONT
-	timer_looking_front.start(1)
+	timer_looking_front.start(time_looking_front)
 	lobster_looks.emit()
 
 func _on_game_starts() -> void:
