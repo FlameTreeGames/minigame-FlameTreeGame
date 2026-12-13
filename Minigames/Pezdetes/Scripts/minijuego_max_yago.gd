@@ -60,7 +60,7 @@ func _on_and_the_winer_is(winerId: Variant) -> void:
 	winer = winerId
 
 func _on_lobster_lobster_looks() -> void:
-	music_stream_player.stream_paused = true
+	music_stream_player.volume_db = -10.0
 
 func _on_lobster_lobster_stops_looking() -> void:
-	music_stream_player.stream_paused = false
+	music_stream_player.volume_db = 0.0
