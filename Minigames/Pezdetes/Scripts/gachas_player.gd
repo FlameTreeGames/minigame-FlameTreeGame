@@ -15,6 +15,7 @@ var is_active: bool
 var initial_color: Color
 
 var stunned: bool = false
+var trying_to_fart: bool = false
 
 # SCORE:
 var acumulated_score: float = 0.0
@@ -30,7 +31,7 @@ const MULTIPLIERS_JUMP_SECONDS: Array = [1.0, 2.0, 3.0, 999.9]
 var multiplayer_index: int = 0:
 	set(new_index):
 		multiplayer_index = new_index
-		if label_multiplier:
+		if label_multiplier && !stunned:
 			label_multiplier.text = "x" + str(SCORE_MULTIPLIERS[multiplayer_index])
 			label_multiplier.add_theme_font_size_override("font_size", label_multiplier_text_size + SCORE_MULTIPLIERS[multiplayer_index])
 
@@ -61,25 +62,39 @@ func start_farting() -> void:
 						initial_color.b / 2)
 
 func farting(delta: float, is_lobster_looking: bool) -> void:
+	trying_to_fart = true
 	if stunned: return
 	if is_lobster_looking:
 		acumulated_score = 0.0
 		no_more_farting()
 		TweenAnimator.ShakeNode2D(self.sprite)
-		stunned = true
+		self.stun()
 		return
 	acumulated_score += delta * score_gain
 	if _time_farting() > MULTIPLIERS_JUMP_SECONDS[multiplayer_index]:
 		multiplayer_index += 1
 
 func no_more_farting() -> void:
+	trying_to_fart = false
 	score += int(acumulated_score * SCORE_MULTIPLIERS[multiplayer_index])
 	acumulated_score = 0.0
 	multiplayer_index = 0
 	pezdo_sound_player.stop()
-	sprite.modulate = initial_color 
+	sprite.modulate = initial_color
 	#print("Te has peio %s segundos" % _time_farting())
 	timer_farting.stop()
 
 func _time_farting() -> float:
 	return 0 if timer_farting.time_left == 0 else WAIT_TIME - timer_farting.time_left
+
+func stun() -> void:
+	self.stunned = true
+	label_multiplier.text = "x0.0"
+	label_multiplier.add_theme_color_override("font_color", Color.RED)
+
+func no_longer_stunned() -> void:
+	self.stunned = false
+	label_multiplier.text = "x1.0"
+	label_multiplier.add_theme_color_override("font_color", Color.WHITE)
+	if trying_to_fart:
+		start_farting()
