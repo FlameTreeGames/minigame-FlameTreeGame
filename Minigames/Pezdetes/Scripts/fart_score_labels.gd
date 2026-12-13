@@ -5,7 +5,7 @@ extends Control
 
 var is_lobster_looking: bool = false
 
-signal and_the_winer_is(winerId)
+signal and_the_winner_is(winerId)
 
 func initialize(active_players: Array[int]) -> void:
 	for i in range(players.size()):
@@ -51,4 +51,4 @@ func _on_pezdetes_minigame_game_ends() -> void:
 	for player in players:
 		player.no_more_farting()
 	print("Decide winer")
-	and_the_winer_is.emit(decide_winer_id())
+	and_the_winner_is.emit(decide_winer_id())

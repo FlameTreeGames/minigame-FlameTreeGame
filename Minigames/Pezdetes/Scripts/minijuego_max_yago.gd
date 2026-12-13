@@ -14,7 +14,7 @@ signal game_starts
 @export_range(7.0, 14.0, 0.5) var mini_game_duration: float = 14.0
 signal game_duration(duration: float)
 signal game_ends
-var winer: int = 0
+var winnerId: int = 0
 
 func _ready() -> void:
 	canvas_layer.visible = false
@@ -25,6 +25,7 @@ func OnMinigameStarted() -> void:
 	game_duration.emit(mini_game_duration)
 	is_game_active = true
 	InputController.playerButtonReleased.connect(OnPlayerReleased)
+	print("PLAYERS_IDs: " + str(self.activePlayerIds))
 	players_manager.initialize(self.activePlayerIds)
 	game_starts.emit()
 
@@ -53,11 +54,11 @@ func _on_game_timer_timeout() -> void:
 ## como han quedado antes de acabar
 func _on_offset_timer_timeout() -> void:
 	canvas_layer.visible = false
-	ScoreManager.AddVictoryToPlayer(winer)
+	ScoreManager.AddVictoryToPlayer(self.winnerId)
 	TransitionToNextMinigame()
 
-func _on_and_the_winer_is(winerId: Variant) -> void:
-	winer = winerId
+func _on_and_the_winner_is(winnerId: Variant) -> void:
+	self.winnerId = winnerId
 
 func _on_lobster_lobster_looks() -> void:
 	music_stream_player.volume_db = -10.0

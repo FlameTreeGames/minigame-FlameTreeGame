@@ -77,7 +77,7 @@ bus = &"Music"
 [connection signal="game_duration" from="." to="CanvasLayer/Lobster" method="_on_game_duration"]
 [connection signal="game_ends" from="." to="CanvasLayer/PlayersManager" method="_on_pezdetes_minigame_game_ends"]
 [connection signal="game_starts" from="." to="CanvasLayer/Lobster" method="_on_game_starts"]
-[connection signal="and_the_winer_is" from="CanvasLayer/PlayersManager" to="." method="_on_and_the_winer_is"]
+[connection signal="and_the_winner_is" from="CanvasLayer/PlayersManager" to="." method="_on_and_the_winner_is"]
 [connection signal="lobster_looks" from="CanvasLayer/Lobster" to="." method="_on_lobster_lobster_looks"]
 [connection signal="lobster_looks" from="CanvasLayer/Lobster" to="CanvasLayer/PlayersManager" method="_on_lobster_looks"]
 [connection signal="lobster_stops_looking" from="CanvasLayer/Lobster" to="." method="_on_lobster_lobster_stops_looking"]

@@ -25,7 +25,7 @@ var score: int = 0:
 		if label: label.text = str(new_score)
 
 # Farting levels
-const SCORE_MULTIPLIERS: Array = [1.0, 1.5, 2.0, 4.444]
+const SCORE_MULTIPLIERS: Array = [1.0, 1.5, 2.0, 3.0]
 const MULTIPLIERS_JUMP_SECONDS: Array = [1.0, 2.0, 3.0, 999.9]
 var multiplayer_index: int = 0:
 	set(new_index):
