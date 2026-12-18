@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5gn72jho07n"]
 
-[ext_resource type="Texture2D" uid="uid://br3up5ys8j47" path="res://Bubble.png" id="1_aqj4y"]
+[ext_resource type="Texture2D" uid="uid://c6mh3mxvirsct" path="res://Minigames/Pezdetes/Sprites/Bubble.png" id="1_0tt4f"]
 
 [sub_resource type="Curve" id="Curve_wtcfe"]
 _limits = [0.0, 3.0, 0.0, 1.0]
@@ -33,7 +33,7 @@ anim_speed_max = 1.92
 [node name="GPUParticles2D" type="GPUParticles2D" unique_id=878060617]
 amount = 25
 amount_ratio = 0.6701
-texture = ExtResource("1_aqj4y")
+texture = ExtResource("1_0tt4f")
 lifetime = 2.3299999999999996
 preprocess = 0.87
 explosiveness = 0.09

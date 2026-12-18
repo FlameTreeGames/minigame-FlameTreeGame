@@ -5,7 +5,6 @@
 [ext_resource type="AudioStream" uid="uid://c5125gr135lvx" path="res://Minigames/Pezdetes/Sounds/pezdo.mp3" id="3_hhote"]
 [ext_resource type="SpriteFrames" uid="uid://b5gv75lrcavdr" path="res://Minigames/Pezdetes/Animations/Eating.tres" id="4_yjl1k"]
 [ext_resource type="PackedScene" uid="uid://b5gn72jho07n" path="res://Minigames/Pezdetes/Scenes/Particles/Bubble_Particle.tscn" id="5_orcu4"]
-[ext_resource type="Texture2D" uid="uid://c6mh3mxvirsct" path="res://Assets/Bubble.png" id="6_gu1fj"]
 
 [node name="GachasPlayer" type="Control" unique_id=1754842317]
 layout_mode = 3
@@ -15,7 +14,6 @@ script = ExtResource("1_8jswk")
 [node name="GPUParticles2D" parent="." unique_id=878060617 instance=ExtResource("5_orcu4")]
 position = Vector2(-130, 80)
 emitting = false
-texture = ExtResource("6_gu1fj")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=318338853]
 modulate = Color(0.3372549, 0.7058824, 0.9137255, 1)
@@ -55,6 +53,4 @@ bus = &"SFX"
 position = Vector2(60, 26)
 scale = Vector2(0.395, 0.395)
 sprite_frames = ExtResource("4_yjl1k")
-animation = &"blue_farting"
-frame = 3
-frame_progress = 1.0
+animation = &"blue_eating"

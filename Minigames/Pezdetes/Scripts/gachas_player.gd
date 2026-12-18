@@ -14,7 +14,8 @@ var initial_color: Color
 	set(new_player_color):
 		player_color = new_player_color
 		color = Color.html(hex_color[new_player_color])
-		if Engine.is_editor_hint(): animated_sprite.animation = str(color_name[player_color], "_", "eating")
+		if Engine.is_editor_hint() && animated_sprite: 
+			animated_sprite.animation = str(color_name[player_color], "_", "eating")
 
 var color: Color:
 	set(new_color):
@@ -23,6 +24,7 @@ var color: Color:
 		if sprite: sprite.modulate = color
 ##############################################3
 
+@onready var gpu_particles: GPUParticles2D = $GPUParticles2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var pezdo_sound_player: AudioStreamPlayer = $PezdoPlayer
 @onready var label_multiplier: Label = $LabelMultiplier
@@ -82,6 +84,7 @@ func start_farting() -> void:
 	if stunned: return
 	timer_farting.start(WAIT_TIME)
 	set_animation("farting")
+	gpu_particles.emitting = true
 	pezdo_sound_player.pitch_scale = randf_range(0.5, 1.5)
 	pezdo_sound_player.play()
 	sprite.modulate = Color(
@@ -105,6 +108,7 @@ func farting(delta: float, is_lobster_looking: bool) -> void:
 func no_more_farting() -> void:
 	trying_to_fart = false
 	set_animation("eating")
+	gpu_particles.emitting = false
 	score += int(acumulated_score * SCORE_MULTIPLIERS[multiplayer_index])
 	acumulated_score = 0.0
 	multiplayer_index = 0
