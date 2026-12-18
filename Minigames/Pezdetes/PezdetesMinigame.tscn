@@ -3,28 +3,63 @@
 [ext_resource type="Script" uid="uid://kyaw3gahffmd" path="res://Minigames/Pezdetes/Scripts/minijuego_max_yago.gd" id="1_gmbbq"]
 [ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="2_o6ni8"]
 [ext_resource type="Script" uid="uid://c5xyfmsqck5rg" path="res://Minigames/Pezdetes/Scripts/fart_score_labels.gd" id="3_45ass"]
+[ext_resource type="Texture2D" uid="uid://vlbjn4ewkioi" path="res://Minigames/Pezdetes/Sprites/Background.png" id="3_v8csx"]
 [ext_resource type="PackedScene" uid="uid://crbsj1ulf4gkx" path="res://Minigames/Pezdetes/Scenes/GachasPlayer.tscn" id="5_64dwl"]
 [ext_resource type="PackedScene" uid="uid://dc5bcxkv13s8t" path="res://Minigames/Pezdetes/Scenes/lobster.tscn" id="5_lcdo6"]
 [ext_resource type="AudioStream" uid="uid://dhs8pqkytcp36" path="res://Minigames/Pezdetes/Sounds/restaurant.mp3" id="6_w64ei"]
+[ext_resource type="Shader" uid="uid://cu258cbu0su3w" path="res://Minigames/Pezdetes/waterShaderBackground.gdshader" id="7_neoth"]
 
 [sub_resource type="Resource" id="Resource_gmbbq"]
 script = ExtResource("2_o6ni8")
 minigameName = "Pezdetes"
 metadata/_custom_type_script = "uid://drgtpugs7dwxs"
 
+[sub_resource type="Gradient" id="Gradient_kknu2"]
+colors = PackedColorArray(0, 0, 0, 1, 0.101960786, 0.7647059, 0.85490197, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_xgnxy"]
+noise_type = 2
+frequency = 0.0054
+fractal_type = 2
+fractal_gain = 0.86
+fractal_weighted_strength = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kknu2"]
+noise = SubResource("FastNoiseLite_xgnxy")
+color_ramp = SubResource("Gradient_kknu2")
+seamless = true
+seamless_blend_skirt = 0.35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vyua3"]
+shader = ExtResource("7_neoth")
+shader_parameter/color = Color(0.7254902, 0.58431375, 0.29803923, 1)
+shader_parameter/fast_noise = SubResource("NoiseTexture2D_kknu2")
+shader_parameter/speed = Vector2(0.03, 0.07)
+shader_parameter/wave_strength = 0.475
+
 [node name="PezdetesMinigame" type="Node" unique_id=380643622]
 script = ExtResource("1_gmbbq")
 minigameData = SubResource("Resource_gmbbq")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1051418227]
+layer = 3
+
+[node name="Background" type="TextureRect" parent="CanvasLayer" unique_id=89915179]
+modulate = Color(0.7764706, 0.7764706, 0.7764706, 0.6901961)
+z_index = 1
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_v8csx")
 
 [node name="Lobster" parent="CanvasLayer" unique_id=450561634 instance=ExtResource("5_lcdo6")]
+z_index = 3
 offset_left = 958.0
 offset_top = 384.0
 offset_right = 958.0
 offset_bottom = 384.0
 
 [node name="PlayersManager" type="Control" parent="CanvasLayer" unique_id=1574329948]
+z_index = 3
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -63,6 +98,13 @@ offset_right = 1534.0
 offset_bottom = 704.0
 scale = Vector2(-1, 1)
 player_color = 2
+
+[node name="WaterShader" type="Sprite2D" parent="CanvasLayer" unique_id=918015033]
+z_index = 3
+material = SubResource("ShaderMaterial_vyua3")
+position = Vector2(968.49994, 550)
+scale = Vector2(1.0380208, 1.0925926)
+texture = ExtResource("3_v8csx")
 
 [node name="GameTimer" type="Timer" parent="." unique_id=964978413]
 one_shot = true
