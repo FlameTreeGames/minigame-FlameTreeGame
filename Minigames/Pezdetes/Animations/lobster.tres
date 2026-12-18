@@ -1,9 +1,14 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://cu2xerrpugwl0"]
 
+[ext_resource type="Texture2D" uid="uid://522b5c2lwo5q" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterBack/LobsterBack1.png" id="1_cqymy"]
 [ext_resource type="Texture2D" uid="uid://c7vfo2tnp6pfv" path="res://Minigames/Pezdetes/Sprites/blueLobster.png" id="1_prv6v"]
+[ext_resource type="Texture2D" uid="uid://b1jq51xvrmdxa" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterBack/LobsterBack2.png" id="2_1kklx"]
 [ext_resource type="Texture2D" uid="uid://b2byyw15hbc0j" path="res://Minigames/Pezdetes/Sprites/blueLobsterback.png" id="2_faiii"]
+[ext_resource type="Texture2D" uid="uid://ckbeycaivr5ym" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterBack/LobsterBack3.png" id="3_eqroj"]
 [ext_resource type="Texture2D" uid="uid://dee238o408dcj" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterLooking1.png" id="3_pvo5l"]
 [ext_resource type="Texture2D" uid="uid://cjljb4lmisnyd" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterLooking2.png" id="4_clifp"]
+[ext_resource type="Texture2D" uid="uid://bm5wvjx03pq0d" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterBack/LobsterBack4.png" id="4_yvwka"]
+[ext_resource type="Texture2D" uid="uid://byxabkylttd2" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterBack/LobsterBait.png" id="5_1kklx"]
 [ext_resource type="Texture2D" uid="uid://7xvpcl8rsvu3" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterLooking3.png" id="5_cqymy"]
 [ext_resource type="Texture2D" uid="uid://c0x5bwdajvhv2" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterLooking4.png" id="6_1kklx"]
 
@@ -13,9 +18,40 @@ region = Rect2(0, 0, 428, 548)
 
 [resource]
 animations = [{
-"frames": [],
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("1_cqymy")
+}, {
+"duration": 5.0,
+"texture": ExtResource("2_1kklx")
+}, {
+"duration": 5.0,
+"texture": ExtResource("3_eqroj")
+}, {
+"duration": 5.0,
+"texture": ExtResource("4_yvwka")
+}],
 "loop": 1,
 "name": &"back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("5_1kklx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pvo5l")
+}],
+"loop": 0,
+"name": &"back2front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_1kklx")
+}],
+"loop": 1,
+"name": &"bait",
 "speed": 5.0
 }, {
 "frames": [{
@@ -44,5 +80,16 @@ animations = [{
 }],
 "loop": 1,
 "name": &"front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("5_1kklx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_cqymy")
+}],
+"loop": 0,
+"name": &"front2back",
 "speed": 5.0
 }]

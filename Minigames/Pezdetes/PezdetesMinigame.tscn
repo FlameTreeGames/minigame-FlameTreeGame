@@ -18,6 +18,12 @@ minigameData = SubResource("Resource_gmbbq")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1051418227]
 
+[node name="Lobster" parent="CanvasLayer" unique_id=450561634 instance=ExtResource("5_lcdo6")]
+offset_left = 958.0
+offset_top = 384.0
+offset_right = 958.0
+offset_bottom = 384.0
+
 [node name="PlayersManager" type="Control" parent="CanvasLayer" unique_id=1574329948]
 layout_mode = 3
 anchors_preset = 0
@@ -27,40 +33,34 @@ script = ExtResource("3_45ass")
 
 [node name="Player1" parent="CanvasLayer/PlayersManager" unique_id=1754842317 instance=ExtResource("5_64dwl")]
 layout_mode = 0
-offset_left = 224.0
-offset_top = 747.0
-offset_right = 224.0
-offset_bottom = 747.0
+offset_left = 325.0
+offset_top = 704.0
+offset_right = 325.0
+offset_bottom = 704.0
 
 [node name="Player2" parent="CanvasLayer/PlayersManager" unique_id=1014521436 instance=ExtResource("5_64dwl")]
 layout_mode = 0
-offset_left = 693.0
-offset_top = 869.0
-offset_right = 693.0
-offset_bottom = 869.0
+offset_left = 640.0
+offset_top = 832.0
+offset_right = 640.0
+offset_bottom = 832.0
 player_color = 1
 
 [node name="Player3" parent="CanvasLayer/PlayersManager" unique_id=2038213031 instance=ExtResource("5_64dwl")]
 layout_mode = 0
-offset_left = 1281.0
-offset_top = 852.0
-offset_right = 1281.0
-offset_bottom = 852.0
+offset_left = 1216.0
+offset_top = 832.0
+offset_right = 1216.0
+offset_bottom = 832.0
 player_color = 3
 
 [node name="Player4" parent="CanvasLayer/PlayersManager" unique_id=247614621 instance=ExtResource("5_64dwl")]
 layout_mode = 0
-offset_left = 1694.0
-offset_top = 745.0
-offset_right = 1694.0
-offset_bottom = 745.0
+offset_left = 1534.0
+offset_top = 704.0
+offset_right = 1534.0
+offset_bottom = 704.0
 player_color = 2
-
-[node name="Lobster" parent="CanvasLayer" unique_id=450561634 instance=ExtResource("5_lcdo6")]
-offset_left = 958.0
-offset_top = 315.0
-offset_right = 958.0
-offset_bottom = 315.0
 
 [node name="GameTimer" type="Timer" parent="." unique_id=964978413]
 one_shot = true
@@ -76,10 +76,10 @@ bus = &"Music"
 [connection signal="game_duration" from="." to="CanvasLayer/Lobster" method="_on_game_duration"]
 [connection signal="game_ends" from="." to="CanvasLayer/PlayersManager" method="_on_pezdetes_minigame_game_ends"]
 [connection signal="game_starts" from="." to="CanvasLayer/Lobster" method="_on_game_starts"]
-[connection signal="and_the_winner_is" from="CanvasLayer/PlayersManager" to="." method="_on_and_the_winner_is"]
 [connection signal="lobster_looks" from="CanvasLayer/Lobster" to="." method="_on_lobster_lobster_looks"]
 [connection signal="lobster_looks" from="CanvasLayer/Lobster" to="CanvasLayer/PlayersManager" method="_on_lobster_looks"]
 [connection signal="lobster_stops_looking" from="CanvasLayer/Lobster" to="." method="_on_lobster_lobster_stops_looking"]
 [connection signal="lobster_stops_looking" from="CanvasLayer/Lobster" to="CanvasLayer/PlayersManager" method="_on_lobster_stops_looking"]
+[connection signal="and_the_winner_is" from="CanvasLayer/PlayersManager" to="." method="_on_and_the_winner_is"]
 [connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]
 [connection signal="timeout" from="OffsetTimer" to="." method="_on_offset_timer_timeout"]

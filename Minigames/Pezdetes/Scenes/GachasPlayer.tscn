@@ -16,6 +16,7 @@ position = Vector2(-130, 80)
 emitting = false
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=318338853]
+visible = false
 modulate = Color(0.3372549, 0.7058824, 0.9137255, 1)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("2_aec2o")

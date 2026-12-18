@@ -10,9 +10,12 @@ size_flags_horizontal = 4
 script = ExtResource("1_ld3r0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1475794674]
-position = Vector2(21, -2)
+position = Vector2(15, -6)
+scale = Vector2(0.65, 0.65)
 sprite_frames = ExtResource("2_ww2qu")
-animation = &"back"
+animation = &"back2front"
+frame = 1
+frame_progress = 1.0
 
 [node name="NotLookingTimer" type="Timer" parent="." unique_id=301666755]
 one_shot = true
@@ -20,5 +23,6 @@ one_shot = true
 [node name="TimerLookingFront" type="Timer" parent="." unique_id=1049419402]
 one_shot = true
 
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="NotLookingTimer" to="." method="_on_not_looking_timer_timeout"]
 [connection signal="timeout" from="TimerLookingFront" to="." method="_on_timer_looking_front_timeout"]
