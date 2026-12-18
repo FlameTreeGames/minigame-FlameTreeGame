@@ -66,9 +66,13 @@ func _ready() -> void:
 func initialize(is_player_active: bool) -> void:
 	is_active = is_player_active
 	self.visible = is_player_active
-	animated_sprite.play(str(color_name[player_color], "_", "eating"))
 	sprite.modulate = color
 	label.text = "0"
+	
+	var animation_name = str(color_name[player_color], "_", "eating")
+	var frames: int = animated_sprite.sprite_frames.get_frame_count(animation_name)
+	animated_sprite.frame = randi_range(0, frames - 1)
+	animated_sprite.play(animation_name)
 
 func start_farting() -> void:
 	if stunned: return
@@ -104,7 +108,7 @@ func no_more_farting() -> void:
 	timer_farting.stop()
 
 func _time_farting() -> float:
-	return 0 if timer_farting.time_left == 0 else WAIT_TIME - timer_farting.time_left
+	return 0.0 if timer_farting.time_left == 0 else WAIT_TIME - timer_farting.time_left
 
 func stun() -> void:
 	self.stunned = true
