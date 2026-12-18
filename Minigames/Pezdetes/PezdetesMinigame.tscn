@@ -52,6 +52,7 @@ offset_left = 1216.0
 offset_top = 832.0
 offset_right = 1216.0
 offset_bottom = 832.0
+scale = Vector2(-1, 1)
 player_color = 3
 
 [node name="Player4" parent="CanvasLayer/PlayersManager" unique_id=247614621 instance=ExtResource("5_64dwl")]
@@ -60,6 +61,7 @@ offset_left = 1534.0
 offset_top = 704.0
 offset_right = 1534.0
 offset_bottom = 704.0
+scale = Vector2(-1, 1)
 player_color = 2
 
 [node name="GameTimer" type="Timer" parent="." unique_id=964978413]
