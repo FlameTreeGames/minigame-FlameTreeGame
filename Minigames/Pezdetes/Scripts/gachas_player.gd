@@ -57,8 +57,6 @@ var multiplayer_index: int = 0:
 			label_multiplier.text = "x" + str(SCORE_MULTIPLIERS[multiplayer_index])
 			label_multiplier.add_theme_font_size_override("font_size", label_multiplier_text_size + SCORE_MULTIPLIERS[multiplayer_index])
 
-
-
 func _ready() -> void:
 	player_color = player_color
 	score = 0
@@ -73,10 +71,17 @@ func initialize(is_player_active: bool) -> void:
 	var frames: int = animated_sprite.sprite_frames.get_frame_count(animation_name)
 	animated_sprite.frame = randi_range(0, frames - 1)
 	animated_sprite.play(animation_name)
+	animated_sprite.pause()
+	await get_tree().create_timer(randf_range(0.0, 0.2)).timeout
+	animated_sprite.play(animation_name)
+
+func set_animation(action: String) -> void:
+	animated_sprite.play(str(color_name[player_color], "_", action))
 
 func start_farting() -> void:
 	if stunned: return
 	timer_farting.start(WAIT_TIME)
+	set_animation("farting")
 	pezdo_sound_player.pitch_scale = randf_range(0.5, 1.5)
 	pezdo_sound_player.play()
 	sprite.modulate = Color(
@@ -99,6 +104,7 @@ func farting(delta: float, is_lobster_looking: bool) -> void:
 
 func no_more_farting() -> void:
 	trying_to_fart = false
+	set_animation("eating")
 	score += int(acumulated_score * SCORE_MULTIPLIERS[multiplayer_index])
 	acumulated_score = 0.0
 	multiplayer_index = 0
