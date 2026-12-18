@@ -58,7 +58,7 @@ func start_farting() -> void:
 	pezdo_sound_player.play()
 	sprite.modulate = Color(
 						initial_color.r / 2,
-						initial_color.g / 2, 
+						initial_color.g / 2,
 						initial_color.b / 2)
 
 func farting(delta: float, is_lobster_looking: bool) -> void:
