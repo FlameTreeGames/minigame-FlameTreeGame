@@ -1,0 +1,121 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b5gv75lrcavdr"]
+
+[ext_resource type="Texture2D" uid="uid://ck0ohsg8mllkf" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishBlue/EatingFishBlue/FishBlueEating1.png" id="1_pu7u5"]
+[ext_resource type="Texture2D" uid="uid://ie1kc0ekuwwk" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishBlue/EatingFishBlue/FishBlueEating2.png" id="2_qo03t"]
+[ext_resource type="Texture2D" uid="uid://pynyiy1v2mgt" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishBlue/EatingFishBlue/FishBlueEating3.png" id="3_nu8au"]
+[ext_resource type="Texture2D" uid="uid://btsx2scx5k8vd" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishBlue/EatingFishBlue/FishBlueEating4.png" id="4_2nddy"]
+[ext_resource type="Texture2D" uid="uid://culjd6ws3oyaj" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishBlue/EatingFishBlue/FishBlueEating5.png" id="5_ll1nx"]
+[ext_resource type="Texture2D" uid="uid://fytwr4fhutdk" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishBlue/EatingFishBlue/FishBlueEating6.png" id="6_bk1jx"]
+[ext_resource type="Texture2D" uid="uid://mj7jww078vp6" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishGreen/EatingFishGreen/FishGreenEating1.png" id="7_jdkcm"]
+[ext_resource type="Texture2D" uid="uid://e74uwhjql2vi" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishGreen/EatingFishGreen/FishGreenEating2.png" id="8_0ql1a"]
+[ext_resource type="Texture2D" uid="uid://ca6t3fbhui4d7" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishGreen/EatingFishGreen/FishGreenEating3.png" id="9_7txde"]
+[ext_resource type="Texture2D" uid="uid://bb3u2863f7y0a" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishGreen/EatingFishGreen/FishGreenEating4.png" id="10_j130y"]
+[ext_resource type="Texture2D" uid="uid://bbkopdo3bwid2" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishGreen/EatingFishGreen/FishGreenEating5.png" id="11_sveea"]
+[ext_resource type="Texture2D" uid="uid://dh86rspn8olxe" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishGreen/EatingFishGreen/FishGreenEating6.png" id="12_5damd"]
+[ext_resource type="Texture2D" uid="uid://cd01dfkk2fjei" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishPink/EatingFishPink/FishPinkEating1.png" id="13_dk7op"]
+[ext_resource type="Texture2D" uid="uid://c0rlmvfwunobn" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishPink/EatingFishPink/FishPinkEating2.png" id="14_ndmx2"]
+[ext_resource type="Texture2D" uid="uid://dcc105j4mk721" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishPink/EatingFishPink/FishPinkEating3.png" id="15_2582f"]
+[ext_resource type="Texture2D" uid="uid://cjt721f4kaylh" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishPink/EatingFishPink/FishPinkEating4.png" id="16_irboj"]
+[ext_resource type="Texture2D" uid="uid://dhaqf4yjy8o1l" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishPink/EatingFishPink/FishPinkEating5.png" id="17_vnkww"]
+[ext_resource type="Texture2D" uid="uid://cksh3l1enya4f" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishPink/EatingFishPink/FishPinkEating6.png" id="18_jd6q2"]
+[ext_resource type="Texture2D" uid="uid://beav46khh84gv" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishYellow/EatingFishYellow/FishYellowEating1.png" id="19_u8g6h"]
+[ext_resource type="Texture2D" uid="uid://ctp75mq8rfb06" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishYellow/EatingFishYellow/FishYellowEating2.png" id="20_b3qa6"]
+[ext_resource type="Texture2D" uid="uid://c7pmi4ftc8h8w" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishYellow/EatingFishYellow/FishYellowEating3.png" id="21_kfgp8"]
+[ext_resource type="Texture2D" uid="uid://cqic0suh2tqfo" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishYellow/EatingFishYellow/FishYellowEating4.png" id="22_epcpk"]
+[ext_resource type="Texture2D" uid="uid://cyah880xf0de" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishYellow/EatingFishYellow/FishYellowEating5.png" id="23_o8qqi"]
+[ext_resource type="Texture2D" uid="uid://baao7dk75fml0" path="res://Minigames/Pezdetes/Sprites/FishAnimations/FishYellow/EatingFishYellow/FishYellowEating6.png" id="24_xoagw"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pu7u5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qo03t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nu8au")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2nddy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ll1nx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_bk1jx")
+}],
+"loop": 1,
+"name": &"blue_eating",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_jdkcm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_0ql1a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_7txde")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_j130y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_sveea")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_5damd")
+}],
+"loop": 1,
+"name": &"green_eating",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_dk7op")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ndmx2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_2582f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_irboj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_vnkww")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_jd6q2")
+}],
+"loop": 1,
+"name": &"pink_eating",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_u8g6h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_b3qa6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_kfgp8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_epcpk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_o8qqi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_xoagw")
+}],
+"loop": 1,
+"name": &"yellow_eating",
+"speed": 5.0
+}]

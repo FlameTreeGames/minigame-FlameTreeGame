@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqsm7fu3xd3gt" path="res://Minigames/Pezdetes/Scripts/gachas_player.gd" id="1_8jswk"]
 [ext_resource type="Texture2D" uid="uid://cpdei0c4gficn" path="res://Sprites/GenericButton.png" id="2_aec2o"]
 [ext_resource type="AudioStream" uid="uid://c5125gr135lvx" path="res://Minigames/Pezdetes/Sounds/pezdo.mp3" id="3_hhote"]
+[ext_resource type="SpriteFrames" uid="uid://b5gv75lrcavdr" path="res://Minigames/Pezdetes/Animations/Eating.tres" id="4_yjl1k"]
 
 [node name="GachasPlayer" type="Control" unique_id=1754842317]
 layout_mode = 3
@@ -10,7 +11,7 @@ anchors_preset = 0
 script = ExtResource("1_8jswk")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=318338853]
-modulate = Color(0, 0, 0, 1)
+modulate = Color(0.3372549, 0.7058824, 0.9137255, 1)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("2_aec2o")
 
@@ -42,3 +43,9 @@ one_shot = true
 [node name="PezdoPlayer" type="AudioStreamPlayer" parent="." unique_id=1415950203]
 stream = ExtResource("3_hhote")
 bus = &"SFX"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1185233621]
+position = Vector2(60, 26)
+scale = Vector2(0.395, 0.395)
+sprite_frames = ExtResource("4_yjl1k")
+animation = &"blue_eating"

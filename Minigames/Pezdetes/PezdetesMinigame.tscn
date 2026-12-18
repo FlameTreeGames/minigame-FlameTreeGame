@@ -31,7 +31,6 @@ offset_left = 224.0
 offset_top = 747.0
 offset_right = 224.0
 offset_bottom = 747.0
-color = Color(0.3372549, 0.7058824, 0.9137255, 1)
 
 [node name="Player2" parent="CanvasLayer/PlayersManager" unique_id=1014521436 instance=ExtResource("5_64dwl")]
 layout_mode = 0
@@ -39,7 +38,7 @@ offset_left = 693.0
 offset_top = 869.0
 offset_right = 693.0
 offset_bottom = 869.0
-color = Color(0, 0.61960787, 0.4509804, 1)
+player_color = 1
 
 [node name="Player3" parent="CanvasLayer/PlayersManager" unique_id=2038213031 instance=ExtResource("5_64dwl")]
 layout_mode = 0
@@ -47,7 +46,7 @@ offset_left = 1281.0
 offset_top = 852.0
 offset_right = 1281.0
 offset_bottom = 852.0
-color = Color(0.9411765, 0.89411765, 0.25882354, 1)
+player_color = 3
 
 [node name="Player4" parent="CanvasLayer/PlayersManager" unique_id=247614621 instance=ExtResource("5_64dwl")]
 layout_mode = 0
@@ -55,7 +54,7 @@ offset_left = 1694.0
 offset_top = 745.0
 offset_right = 1694.0
 offset_bottom = 745.0
-color = Color(0.8, 0.4745098, 0.654902, 1)
+player_color = 2
 
 [node name="Lobster" parent="CanvasLayer" unique_id=450561634 instance=ExtResource("5_lcdo6")]
 offset_left = 958.0

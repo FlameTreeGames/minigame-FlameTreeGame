@@ -2,6 +2,28 @@
 extends Control
 class_name PezdetesPlayer
 
+############# Set players por colores:
+enum AVAILABLE_PLAYER_COLORS {
+	BLUE = 0, GREEN = 1, PINK = 2, YELLOW = 3
+}
+const color_name: Array = ["blue", "green", "pink", "yellow"]
+const hex_color: Array = ["56b4e9", "009e73", "cc79a7", "f0e442"]
+var initial_color: Color
+
+@export var player_color: AVAILABLE_PLAYER_COLORS:
+	set(new_player_color):
+		player_color = new_player_color
+		color = Color.html(hex_color[new_player_color])
+		if Engine.is_editor_hint(): animated_sprite.animation = str(color_name[player_color], "_", "eating")
+
+var color: Color:
+	set(new_color):
+		initial_color = new_color
+		color = new_color
+		if sprite: sprite.modulate = color
+##############################################3
+
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var pezdo_sound_player: AudioStreamPlayer = $PezdoPlayer
 @onready var label_multiplier: Label = $LabelMultiplier
 @onready var label_multiplier_text_size: int = label_multiplier.get_theme_font_size("font_size")
@@ -12,7 +34,7 @@ const WAIT_TIME: float = 200.0
 var time_farting: float = 0.0
 
 var is_active: bool
-var initial_color: Color
+
 
 var stunned: bool = false
 var trying_to_fart: bool = false
@@ -35,19 +57,16 @@ var multiplayer_index: int = 0:
 			label_multiplier.text = "x" + str(SCORE_MULTIPLIERS[multiplayer_index])
 			label_multiplier.add_theme_font_size_override("font_size", label_multiplier_text_size + SCORE_MULTIPLIERS[multiplayer_index])
 
-@export var color: Color:
-	set(new_color):
-		initial_color = new_color
-		color = new_color
-		if sprite: sprite.modulate = color
+
 
 func _ready() -> void:
-	color = color
+	player_color = player_color
 	score = 0
 
 func initialize(is_player_active: bool) -> void:
 	is_active = is_player_active
 	self.visible = is_player_active
+	animated_sprite.play(str(color_name[player_color], "_", "eating"))
 	sprite.modulate = color
 	label.text = "0"
 
