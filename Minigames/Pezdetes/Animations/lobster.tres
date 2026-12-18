@@ -1,0 +1,48 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cu2xerrpugwl0"]
+
+[ext_resource type="Texture2D" uid="uid://c7vfo2tnp6pfv" path="res://Minigames/Pezdetes/Sprites/blueLobster.png" id="1_prv6v"]
+[ext_resource type="Texture2D" uid="uid://b2byyw15hbc0j" path="res://Minigames/Pezdetes/Sprites/blueLobsterback.png" id="2_faiii"]
+[ext_resource type="Texture2D" uid="uid://dee238o408dcj" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterLooking1.png" id="3_pvo5l"]
+[ext_resource type="Texture2D" uid="uid://cjljb4lmisnyd" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterLooking2.png" id="4_clifp"]
+[ext_resource type="Texture2D" uid="uid://7xvpcl8rsvu3" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterLooking3.png" id="5_cqymy"]
+[ext_resource type="Texture2D" uid="uid://c0x5bwdajvhv2" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterLooking4.png" id="6_1kklx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28bmm"]
+atlas = ExtResource("1_prv6v")
+region = Rect2(0, 0, 428, 548)
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_28bmm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_faiii")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_pvo5l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_clifp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_cqymy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1kklx")
+}],
+"loop": 1,
+"name": &"front",
+"speed": 5.0
+}]

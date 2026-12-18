@@ -1,26 +1,7 @@
 [gd_scene format=3 uid="uid://dc5bcxkv13s8t"]
 
 [ext_resource type="Script" uid="uid://b0d0dba0wcj64" path="res://Minigames/Pezdetes/Scenes/lobster.gd" id="1_ld3r0"]
-[ext_resource type="Texture2D" uid="uid://c7vfo2tnp6pfv" path="res://Minigames/Pezdetes/Sprites/blueLobster.png" id="1_w2n6t"]
-[ext_resource type="Texture2D" uid="uid://b2byyw15hbc0j" path="res://Minigames/Pezdetes/Sprites/blueLobsterback.png" id="3_pcfgn"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_28bmm"]
-atlas = ExtResource("1_w2n6t")
-region = Rect2(0, 0, 428, 548)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_5sqoy"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_28bmm")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_pcfgn")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[ext_resource type="SpriteFrames" uid="uid://cu2xerrpugwl0" path="res://Minigames/Pezdetes/Animations/lobster.tres" id="2_ww2qu"]
 
 [node name="Lobster" type="Control" unique_id=450561634]
 layout_mode = 3
@@ -29,9 +10,9 @@ size_flags_horizontal = 4
 script = ExtResource("1_ld3r0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1475794674]
-sprite_frames = SubResource("SpriteFrames_5sqoy")
-frame = 1
-frame_progress = 0.77942526
+position = Vector2(21, -2)
+sprite_frames = ExtResource("2_ww2qu")
+animation = &"back"
 
 [node name="NotLookingTimer" type="Timer" parent="." unique_id=301666755]
 one_shot = true

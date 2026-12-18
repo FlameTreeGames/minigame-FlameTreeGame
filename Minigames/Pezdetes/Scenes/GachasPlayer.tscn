@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bqsm7fu3xd3gt" path="res://Minigames/Pezdetes/Scripts/gachas_player.gd" id="1_8jswk"]
 [ext_resource type="Texture2D" uid="uid://cpdei0c4gficn" path="res://Sprites/GenericButton.png" id="2_aec2o"]
 [ext_resource type="AudioStream" uid="uid://c5125gr135lvx" path="res://Minigames/Pezdetes/Sounds/pezdo.mp3" id="3_hhote"]
-[ext_resource type="SpriteFrames" uid="uid://b5gv75lrcavdr" path="res://Minigames/Pezdetes/Animations/Eating.tres" id="4_yjl1k"]
+[ext_resource type="SpriteFrames" uid="uid://b5gv75lrcavdr" path="res://Minigames/Pezdetes/Animations/fish.tres" id="4_yjl1k"]
 [ext_resource type="PackedScene" uid="uid://b5gn72jho07n" path="res://Minigames/Pezdetes/Scenes/Particles/Bubble_Particle.tscn" id="5_orcu4"]
 
 [node name="GachasPlayer" type="Control" unique_id=1754842317]

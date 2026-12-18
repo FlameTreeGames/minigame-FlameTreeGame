@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0rcp7mlrb3p3"
-path="res://.godot/imported/LobsterMad6.png-11aadee5cea675257982738febe97a1f.ctex"
+uid="uid://dp8tcbfy7gbpi"
+path="res://.godot/imported/LobsterMad2.png-41723cb6389a4f51675fab331f01fcbe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Minigames/Pezdetes/Sprites/FishAnimations/Lobster/LobsterLooking/LobsterMad6.png"
-dest_files=["res://.godot/imported/LobsterMad6.png-11aadee5cea675257982738febe97a1f.ctex"]
+source_file="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterMad2.png"
+dest_files=["res://.godot/imported/LobsterMad2.png-41723cb6389a4f51675fab331f01fcbe.ctex"]
 
 [params]
 
