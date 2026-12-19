@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bdm7deg7bhn3y"]
+
+[ext_resource type="Script" uid="uid://dvrelf07gc5it" path="res://Minigames/MiaufadaMinigame/miaufanda_minigame.gd" id="1_ddfpg"]
+[ext_resource type="Resource" uid="uid://d1pfqdn2lcvbw" path="res://Minigames/MiaufadaMinigame/MiaufandaMinigame.tres" id="2_j3574"]
+
+[node name="MiaufandaMinigame" type="Node" unique_id=1140830467]
+script = ExtResource("1_ddfpg")
+minigameData = ExtResource("2_j3574")
