@@ -27,6 +27,9 @@ var playerSequencePosition: PlayerSequencePosition
 func move_cats(_player:int):
     var tween = create_tween()
     
+    tween.set_trans(Tween.TRANS_SINE)
+    tween.set_ease(Tween.EASE_IN_OUT)
+    
     tween.set_parallel(true)
     
     tween.tween_property(MainCat, "position", mainCatOutOfBoundsPosition, move_cats_duration)

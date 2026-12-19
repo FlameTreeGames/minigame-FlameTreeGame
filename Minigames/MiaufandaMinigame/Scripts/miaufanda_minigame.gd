@@ -12,9 +12,12 @@ var PlayerViewPrefab = preload("res://Minigames/MiaufandaMinigame/player_view.ts
 var cat_sequence: CatQueue = CatQueue.new([
     # Gato 1: dos secuencias
     Cat.new([
-        CatSequence.new([CatSequence.PressType.SHORT, CatSequence.PressType.LONG, CatSequence.PressType.LONG]),
         CatSequence.new([CatSequence.PressType.SHORT, CatSequence.PressType.SHORT]),
     ]),
+      Cat.new([
+        CatSequence.new([CatSequence.PressType.SHORT, CatSequence.PressType.SHORT]),
+    ]),
+    
     # Gato 2: una secuencia
     Cat.new([
         CatSequence.new([CatSequence.PressType.LONG, CatSequence.PressType.SHORT, CatSequence.PressType.LONG, CatSequence.PressType.SHORT]),
