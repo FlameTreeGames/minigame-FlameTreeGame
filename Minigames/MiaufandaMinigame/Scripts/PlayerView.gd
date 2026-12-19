@@ -21,9 +21,13 @@ extends Node2D
 
 
 var playerSequencePosition: PlayerSequencePosition 
+@onready var sequenceHolder: SequenceHolder = $"Control/Sequence holder"
 
+func _ready() -> void:
+    var sequence:Array[CatSequence.PressType] = [CatSequence.PressType.LONG, CatSequence.PressType.SHORT, CatSequence.PressType.LONG]
+    sequenceHolder.display_sequence(sequence)
 
-func move_cats(_player:int):
+func move_cats():
     var tween = create_tween()
     
     tween.set_trans(Tween.TRANS_SINE)
