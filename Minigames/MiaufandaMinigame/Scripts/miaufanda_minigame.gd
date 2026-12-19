@@ -1,0 +1,69 @@
+extends MinigameBase
+
+var has_game_started: bool = false
+var started_pressing_time: Dictionary = {}
+var press_threshold = 200
+var players_to_positions: Dictionary[int, PlayerSequencePosition] = {}
+
+# Demo
+var cat_sequence: CatQueue = CatQueue.new([
+    # Gato 1: dos secuencias
+    Cat.new([
+        CatSequence.new([CatSequence.PressType.SHORT, CatSequence.PressType.LONG, CatSequence.PressType.LONG]),
+        CatSequence.new([CatSequence.PressType.SHORT, CatSequence.PressType.SHORT]),
+    ]),
+    # Gato 2: una secuencia
+    Cat.new([
+        CatSequence.new([CatSequence.PressType.LONG, CatSequence.PressType.SHORT, CatSequence.PressType.LONG, CatSequence.PressType.SHORT]),
+    ]),
+    # Gato 3: tres secuencias
+    Cat.new([
+        CatSequence.new([CatSequence.PressType.SHORT]),
+        CatSequence.new([CatSequence.PressType.LONG, CatSequence.PressType.LONG]),
+        CatSequence.new([CatSequence.PressType.SHORT, CatSequence.PressType.LONG, CatSequence.PressType.SHORT]),
+    ]),
+])
+
+
+
+func _playerButtonIsPressed(player_id: int) -> void:
+    if !has_game_started:
+        return
+        
+    started_pressing_time[player_id] = Time.get_ticks_msec()
+
+
+func _playerButtonIsReleased(player_id: int) -> void:
+    if !has_game_started:
+        return
+        
+    if started_pressing_time[player_id] == 0:
+        return
+    
+    var time_pressed = Time.get_ticks_msec() - started_pressing_time[player_id]
+    var player_press_type: CatSequence.PressType = CatSequence.PressType.LONG if time_pressed > press_threshold else CatSequence.PressType.SHORT
+    
+    var expected_press_type : CatSequence.PressType = cat_sequence.get_current_press_type(players_to_positions[player_id])
+
+    if player_press_type == expected_press_type:
+        print("J%d OK: %s" % [player_id, CatSequence.PressType.keys()[player_press_type]])
+        players_to_positions[player_id].next_position(cat_sequence)
+    else:
+        print("J%d FALLO: %s, se esperaba %s" % [player_id, CatSequence.PressType.keys()[player_press_type], CatSequence.PressType.keys()[expected_press_type]])
+        players_to_positions[player_id].reset_position()
+
+
+func OnMinigameStarted() -> void:
+    has_game_started = true
+    InputController.playerButtonPressed.connect(_playerButtonIsPressed)
+    InputController.playerButtonReleased.connect(_playerButtonIsReleased)
+    
+    for player in PlayersController.GetCurrentPlayersIds():
+        started_pressing_time[player] = 0
+        players_to_positions[player] = PlayerSequencePosition.new(player)
+        players_to_positions[player].player_won.connect(end_game)
+    
+func end_game(winner_id) -> void:
+    ScoreManager.AddVictoryToPlayer(winner_id)
+    await get_tree().create_timer(1.0).timeout
+    TransitionToNextMinigame()
