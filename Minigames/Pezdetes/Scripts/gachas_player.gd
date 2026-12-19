@@ -50,12 +50,14 @@ var score: int = 0:
 		if label: label.text = str(new_score)
 
 # Farting levels
+signal new_score_multiplier(multiplier: float)
 const SCORE_MULTIPLIERS: Array = [1.0, 1.5, 2.0, 3.0]
 const MULTIPLIERS_JUMP_SECONDS: Array = [1.0, 2.0, 3.0, 999.9]
 var multiplayer_index: int = 0:
 	set(new_index):
 		multiplayer_index = new_index
 		if label_multiplier && !stunned:
+			new_score_multiplier.emit(SCORE_MULTIPLIERS[multiplayer_index])
 			label_multiplier.text = "x" + str(SCORE_MULTIPLIERS[multiplayer_index])
 			label_multiplier.add_theme_font_size_override("font_size", label_multiplier_text_size + SCORE_MULTIPLIERS[multiplayer_index])
 

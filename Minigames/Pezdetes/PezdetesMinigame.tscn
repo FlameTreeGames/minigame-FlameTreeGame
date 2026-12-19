@@ -19,7 +19,7 @@ colors = PackedColorArray(0, 0.17098561, 0.2957589, 1, 0, 0.7924106, 1, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_xgnxy"]
 noise_type = 2
-frequency = 0.0054
+frequency = 0.0176
 fractal_type = 2
 fractal_gain = 0.86
 fractal_weighted_strength = 1.0
@@ -35,7 +35,9 @@ shader = ExtResource("7_neoth")
 shader_parameter/color = Color(0.68, 0.82933336, 1, 0.96862745)
 shader_parameter/fast_noise = SubResource("NoiseTexture2D_kknu2")
 shader_parameter/speed = Vector2(0.03, 0.07)
-shader_parameter/wave_strength = 0.475
+shader_parameter/intensidad = 2.615
+shader_parameter/opacidad = 0.2
+shader_parameter/wave_strength = 1.565
 
 [node name="PezdetesMinigame" type="Node" unique_id=380643622]
 script = ExtResource("1_gmbbq")

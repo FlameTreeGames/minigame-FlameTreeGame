@@ -9,7 +9,13 @@ signal and_the_winner_is(winerId)
 
 func initialize(active_players: Array[int]) -> void:
 	for i in range(players.size()):
-		players[i].initialize(active_players.has(i))
+		var is_player_active: bool = active_players.has(i)
+		players[i].initialize(is_player_active)
+		if is_player_active:
+			players[i].new_score_multiplier.connect(_on_player_new_score_multiplier.bind(i))
+
+func _on_player_new_score_multiplier(new_multiplier: float, playerId: int):
+	prints("Player: ", playerId, " new mult: ", new_multiplier)
 
 ## LLega un input de algun jugador presionando
 func _on_player_input(delta: float, input: Array[bool]) -> void:
