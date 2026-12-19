@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=0 format=3 uid="uid://d3ppl06bnm7ke"]
+
+[ext_resource type="Shader" uid="uid://d3ie7g686d673" path="res://Minigames/Lloreria/VFX/vfx/material/shaders/vfx_sh_alpha.tres" id="1_sgtvf"]
+[ext_resource type="Texture2D" uid="uid://cakkltw0twns7" path="res://Minigames/Lloreria/VFX/textures/Flames.png" id="2_sgtvf"]
+
+[resource]
+shader = ExtResource("1_sgtvf")
+shader_parameter/ColorParameter = Color(1.1460749, 0.3154815, 0, 1)
+shader_parameter/Main_Texture = ExtResource("2_sgtvf")

@@ -2,10 +2,10 @@ extends Node
 class_name coordinadorLloreria
 
 @onready var temporizador : Timer = $Temporizador
-@onready var barra_tiempo: TextureProgressBar = $Temporizador/BarraTiempo
+@onready var barra_de_tiempo: TextureRect = $Temporizador/BarraDeTiempo
+@onready var timer_material: Material = barra_de_tiempo.get_material()
 @onready var tick: Timer = $Tick
-# Gracias señor averagegodotenjoyed por el tutorial en YouTube del progress bar
-# y gracias al señor Guizz por el tutorial de proyectiles
+# gracias al señor Guizz por el tutorial de proyectiles
 # no funciona bien lo de meter los matraces for some reason
 
 @onready var Jugador1: LloreriaJugador = $Jugador1
@@ -18,30 +18,48 @@ class_name coordinadorLloreria
 var porcentaje_de_tiempo
 var current_players
 var miniGameLloreria : minigameLloreria
+var acabando: bool = false
 
 signal tearBeat
 
 func Initialize(miniGame : minigameLloreria) -> void:
 	miniGameLloreria = miniGame
 	current_players = PlayersController.GetCurrentPlayersIds()
-	crear_animalitos()
+	#crear_animalitos()
 	#sacar_matraces()
+	for player in current_players:
+		players[player].comienza()
 	temporizador.start()
 	tick.start()
 	
 func _process(delta: float) -> void:
 	if temporizador.get_time_left() > 0:
 		porcentaje_de_tiempo = (
-			(1 - temporizador.get_time_left() / temporizador.get_wait_time()) * 100)
-		barra_tiempo.value = porcentaje_de_tiempo
+			(1 - temporizador.get_time_left() / temporizador.get_wait_time()))
+		timer_material.set_shader_parameter("DissolveValue", porcentaje_de_tiempo)
+		if porcentaje_de_tiempo < 0.25 && !acabando:
+			$vfx/vfx_fuego_tiempo.set_emitting(true)
+			acabando = true
 
 func PlayerPressedButton(playerId: int) -> void:
 	if (playerId in current_players):
 		players[playerId].PressedButton()
 
-func seAcabo() -> void: #id_ganador: int
+func last_one_standing() -> bool:
+	var still_standing = []
+	for player in current_players:
+		if (players[player].dead == false):
+			still_standing.append(player)
+	return (still_standing.size() == 1)
+
+func seAcabo() -> void:
 	tick.stop()
-	miniGameLloreria.GameEnded(calcular_ganadore())
+	for player in current_players:
+		players[player].seAcabo()
+	var ganadore = calcular_ganadore()
+	players[ganadore].ganadore()
+	await get_tree().create_timer(1).timeout
+	miniGameLloreria.GameEnded(ganadore)
 
 func calcular_ganadore() -> int:
 	var highest_score: float = 0.1
@@ -55,8 +73,8 @@ func calcular_ganadore() -> int:
 			highest_score = player_score
 			print ("es mas alto")
 	print ("gana "+ str(ganador_id) + "con " +str(highest_score))
+	players[ganador_id].ganadore()
 	return ganador_id
-
 
 func crear_animalitos(): 
 	var animalScena = load("res://Minigames/Lloreria/Escenas/animalito.tscn")
@@ -71,10 +89,13 @@ func sacar_matraces():
 func _on_temporizador_timeout() -> void:
 	print ("se acabó el tiempo")
 	tick.stop()
-	barra_tiempo.hide()
 	seAcabo()
 
 func _on_tick_timeout() -> void:
 	if temporizador.get_time_left() == 0:
 		tick.stop()
+	if last_one_standing():
+		temporizador.stop()
+		print ("tick last one")
+		seAcabo()
 	tearBeat.emit()

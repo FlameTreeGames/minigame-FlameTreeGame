@@ -1,42 +1,50 @@
-[gd_scene load_steps=6 format=3 uid="uid://bomjy74fyyjaa"]
+[gd_scene load_steps=11 format=3 uid="uid://bomjy74fyyjaa"]
 
 [ext_resource type="Script" uid="uid://ixyotxxutgyq" path="res://Minigames/Lloreria/Scripts/lloreria_matraz.gd" id="1_pwi7k"]
 [ext_resource type="Texture2D" uid="uid://cl5oiteodnf7x" path="res://Minigames/Lloreria/Sprites/PlatoRojo.png" id="2_6k5r1"]
 [ext_resource type="Texture2D" uid="uid://cctvvd5dxpls6" path="res://Minigames/Lloreria/Sprites/PlatoVerde.png" id="3_0uhl1"]
+[ext_resource type="AudioStream" uid="uid://dvk4i4li3y8j8" path="res://Minigames/RootedWar/Assets/audio/410578__manuelgraf__game-win-screen-background-music.mp3" id="4_6k5r1"]
+[ext_resource type="Material" uid="uid://dwuf7j8d8e7jx" path="res://Minigames/Lloreria/VFX/vfx/material/vfx_m_liquid.tres" id="5_1l72r"]
+[ext_resource type="Texture2D" uid="uid://iiai70t2fdef" path="res://Minigames/Lloreria/VFX/textures/Liquid_mask.png" id="6_1s0n4"]
+[ext_resource type="Texture2D" uid="uid://4b7p03fymhhe" path="res://Minigames/Lloreria/Sprites/Matraz.png" id="7_nyv3x"]
+[ext_resource type="Texture2D" uid="uid://wqqdifax8lec" path="res://Minigames/Lloreria/Sprites/Matraz_roto.png" id="8_mj78e"]
 
 [sub_resource type="Curve2D" id="Curve2D_1l72r"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -393)
+"points": PackedVector2Array(0, 0, 0, 0, -1, -21, 0, 0, 0, 0, -1, -306)
 }
 point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1s0n4"]
-size = Vector2(22.879221, 334.6687)
+size = Vector2(27.43961, 369.66718)
 
 [node name="Matraz" type="Node2D"]
 script = ExtResource("1_pwi7k")
+metadata/_edit_horizontal_guides_ = [-503.0]
 
 [node name="Recorrido" type="Path2D" parent="."]
 curve = SubResource("Curve2D_1l72r")
 
 [node name="Nivel" type="PathFollow2D" parent="Recorrido"]
-position = Vector2(0.27998078, -55.01622)
-rotation = -1.5657073
-progress = 55.020725
+position = Vector2(-1, -21)
+rotation = -1.5707964
 
 [node name="Area" type="Area2D" parent="Recorrido/Nivel"]
 
 [node name="Collider" type="CollisionShape2D" parent="Recorrido/Nivel/Area"]
+position = Vector2(2.2801952, 0)
 shape = SubResource("RectangleShape2D_1s0n4")
 
 [node name="Porcentaje" type="RichTextLabel" parent="Recorrido/Nivel"]
 z_index = 100
-offset_top = -58.27472
-offset_right = 188.41449
-offset_bottom = 40.0
+offset_left = 11.499991
+offset_top = -217.0
+offset_right = 199.91447
+offset_bottom = -118.72528
 tab_size = 7
 
 [node name="BarraLlenado" type="TextureProgressBar" parent="Recorrido"]
+visible = false
 offset_left = 201.00009
 offset_top = -403.0
 offset_right = 601.0001
@@ -45,5 +53,31 @@ rotation = 1.5718677
 fill_mode = 1
 texture_under = ExtResource("2_6k5r1")
 texture_progress = ExtResource("3_0uhl1")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_6k5r1")
+bus = &"Music"
+parameters/looping = true
+
+[node name="AudioListener2D" type="AudioListener2D" parent="."]
+current = true
+
+[node name="Liquido" type="Sprite2D" parent="."]
+material = ExtResource("5_1l72r")
+position = Vector2(0, -174)
+scale = Vector2(0.2, 0.17)
+texture = ExtResource("6_1s0n4")
+
+[node name="Matraz" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.62352943)
+position = Vector2(0, -173.00002)
+scale = Vector2(0.2, 0.17)
+texture = ExtResource("7_nyv3x")
+
+[node name="MatrazRoto" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -173.00002)
+scale = Vector2(0.2, 0.17)
+texture = ExtResource("8_mj78e")
 
 [connection signal="body_entered" from="Recorrido/Nivel/Area" to="." method="_on_area_body_entered"]

@@ -1,0 +1,106 @@
+[gd_scene load_steps=10 format=3 uid="uid://u7l6r0ga1a5y"]
+
+[ext_resource type="Script" uid="uid://h1fpslp1fwgc" path="res://Minigames/Lloreria/Scripts/lloreria_animalito.gd" id="1_fyi74"]
+[ext_resource type="Texture2D" uid="uid://p2bf1etklrbb" path="res://Minigames/Lloreria/Sprites/Marta/Marta_01.png" id="2_bvbws"]
+[ext_resource type="Texture2D" uid="uid://34q1kmihhe7b" path="res://Minigames/Lloreria/Sprites/Marta/Marta_02.png" id="3_a1vdn"]
+[ext_resource type="Texture2D" uid="uid://b7uqs4t6eodh1" path="res://Minigames/Lloreria/Sprites/Marta/Marta_05.png" id="4_27vtj"]
+[ext_resource type="Texture2D" uid="uid://c65pc5ld14g2o" path="res://Minigames/Lloreria/Sprites/Marta/Marta_00.png" id="5_c8by1"]
+[ext_resource type="Texture2D" uid="uid://bk4rfcjtx7p03" path="res://Minigames/Lloreria/Sprites/Marta/Marta_03.png" id="6_jvied"]
+[ext_resource type="Texture2D" uid="uid://bta54ubbri04i" path="res://Minigames/Lloreria/Sprites/Marta/Marta_04.png" id="7_ddh6v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjgne"]
+atlas = ExtResource("5_c8by1")
+region = Rect2(0, 0, 1920, 1920)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tph14"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_jvied")
+}],
+"loop": true,
+"name": &"bonk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 8.0,
+"texture": ExtResource("2_bvbws")
+}, {
+"duration": 10.0,
+"texture": ExtResource("3_a1vdn")
+}, {
+"duration": 14.0,
+"texture": ExtResource("2_bvbws")
+}, {
+"duration": 0.3,
+"texture": ExtResource("6_jvied")
+}, {
+"duration": 4.0,
+"texture": ExtResource("3_a1vdn")
+}, {
+"duration": 6.0,
+"texture": ExtResource("2_bvbws")
+}, {
+"duration": 12.0,
+"texture": ExtResource("3_a1vdn")
+}, {
+"duration": 0.2,
+"texture": ExtResource("6_jvied")
+}],
+"loop": true,
+"name": &"llora",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_27vtj")
+}],
+"loop": true,
+"name": &"muerto",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_bjgne")
+}, {
+"duration": 0.3,
+"texture": ExtResource("6_jvied")
+}, {
+"duration": 6.0,
+"texture": ExtResource("5_c8by1")
+}, {
+"duration": 0.3,
+"texture": ExtResource("6_jvied")
+}],
+"loop": true,
+"name": &"normal",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_ddh6v")
+}],
+"loop": true,
+"name": &"win",
+"speed": 5.0
+}]
+
+[node name="MartaTrivelina" type="Node2D"]
+script = ExtResource("1_fyi74")
+
+[node name="AnimalitoSprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.12, 0.12)
+sprite_frames = SubResource("SpriteFrames_tph14")
+animation = &"normal"
+
+[node name="OjoIzq" type="Node2D" parent="."]
+position = Vector2(-34, 22)
+
+[node name="OjoIzqWin" type="Node2D" parent="OjoIzq"]
+position = Vector2(-17, -20)
+
+[node name="OjoDer" type="Node2D" parent="."]
+position = Vector2(32, 21)
+
+[node name="OjoDerWin" type="Node2D" parent="OjoDer"]
+position = Vector2(21, -16)
