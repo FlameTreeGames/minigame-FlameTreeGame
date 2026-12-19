@@ -4,6 +4,7 @@ extends Control
 signal lobster_looks
 signal lobster_stops_looking
 
+@onready var animation_player_emoji: AnimationPlayer = $AnimationPlayerEmoji
 @onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var timer_looking_front: Timer = $TimerLookingFront
@@ -54,6 +55,7 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 
 func _on_player_got_stunned():
 	animated_sprite.play("mad")
+	animation_player_emoji.play("angry_emoji")
 	if !is_angry:
 		is_angry = true
 		audio_stream_player.play()

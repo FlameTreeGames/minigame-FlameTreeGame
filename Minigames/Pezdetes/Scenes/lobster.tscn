@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b0d0dba0wcj64" path="res://Minigames/Pezdetes/Scenes/lobster.gd" id="1_ld3r0"]
 [ext_resource type="SpriteFrames" uid="uid://cu2xerrpugwl0" path="res://Minigames/Pezdetes/Animations/lobster.tres" id="2_ww2qu"]
 [ext_resource type="AudioStream" uid="uid://ckrtb02c48r43" path="res://Minigames/Pezdetes/Sounds/SurprisedEffect.mp3" id="3_nqdsf"]
+[ext_resource type="Texture2D" uid="uid://bjc0oc4eorteh" path="res://Minigames/Pezdetes/Sprites/FishAnimations/AngryIcon.png" id="4_a3ued"]
 
 [sub_resource type="Animation" id="Animation_ww2qu"]
 resource_name = "mad_emote_animation"
@@ -10,6 +11,204 @@ resource_name = "mad_emote_animation"
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nqdsf"]
 _data = {
 &"mad_emote_animation": SubResource("Animation_ww2qu")
+}
+
+[sub_resource type="Animation" id="Animation_pdyr7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AngryIcon:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.16, 0.16)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AngryIcon:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AngryIcon2:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.13, 0.13)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AngryIcon2:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AngryIcon3:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.11483332, 0.11483332)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AngryIcon3:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dn4s8"]
+resource_name = "angry_emoji"
+length = 1.976
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AngryIcon:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.46666667, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.14, 0.14), Vector2(0.095, 0.095), Vector2(0.13, 0.13)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AngryIcon:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 1.1899999, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AngryIcon2:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.19999999, 0.46666664, 0.6666667, 0.86666673),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.14, 0.14), Vector2(0.095, 0.095), Vector2(0.13, 0.13)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AngryIcon2:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.19999999, 0.5, 1.1899999, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AngryIcon3:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.39999998, 0.6666666, 0.8666667, 1.0666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.14, 0.14), Vector2(0.095, 0.095), Vector2(0.13, 0.13)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AngryIcon3:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.39999998, 0.7, 1.1899999, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_a3ued"]
+resource_name = "hide"
+length = 1.976
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AngryIcon:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AngryIcon2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AngryIcon3:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lcxxc"]
+_data = {
+&"RESET": SubResource("Animation_pdyr7"),
+&"angry_emoji": SubResource("Animation_dn4s8"),
+&"hide": SubResource("Animation_a3ued")
 }
 
 [node name="Lobster" type="Control" unique_id=450561634]
@@ -39,6 +238,32 @@ libraries/ = SubResource("AnimationLibrary_nqdsf")
 stream = ExtResource("3_nqdsf")
 volume_db = -13.0
 max_polyphony = 5
+
+[node name="AngryIcon" type="Sprite2D" parent="." unique_id=120011689]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 0, 0, 1)
+position = Vector2(109, 13)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("4_a3ued")
+
+[node name="AngryIcon2" type="Sprite2D" parent="." unique_id=768216615]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 0, 0, 1)
+position = Vector2(-189.00002, -210)
+rotation = 1.0210177
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("4_a3ued")
+
+[node name="AngryIcon3" type="Sprite2D" parent="." unique_id=208363583]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 0, 0, 1)
+position = Vector2(252, -210)
+rotation = 0.18849556
+scale = Vector2(0.11483332, 0.11483332)
+texture = ExtResource("4_a3ued")
+
+[node name="AnimationPlayerEmoji" type="AnimationPlayer" parent="." unique_id=845477527]
+libraries/ = SubResource("AnimationLibrary_lcxxc")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="NotLookingTimer" to="." method="_on_not_looking_timer_timeout"]
