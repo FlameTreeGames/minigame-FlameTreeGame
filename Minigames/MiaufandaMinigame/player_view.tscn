@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cjyxpaui07xgy"]
+
+[ext_resource type="Script" uid="uid://cue3yova8ttaq" path="res://Minigames/MiaufandaMinigame/PlayerView.gd" id="1_3kg38"]
+[ext_resource type="Texture2D" uid="uid://0n7bmb0tgbp0" path="res://Minigames/MiaufandaMinigame/Sprites/cat_placeholder.png" id="2_iwn4i"]
+
+[node name="PlayerView" type="Node2D" unique_id=886327402]
+position = Vector2(0, 12)
+script = ExtResource("1_3kg38")
+mainCatOutOfBoundsPosition = Vector2(1207, 317)
+move_cats_duration = 1.0
+
+[node name="Control" type="Control" parent="." unique_id=2096182582]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -480.0
+offset_top = -270.0
+offset_right = 480.0
+offset_bottom = 270.0
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=159602193]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainCat" type="Sprite2D" parent="Control" unique_id=1096041407]
+position = Vector2(709, 319)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_iwn4i")
+
+[node name="Small Cat 1" type="Sprite2D" parent="Control" unique_id=939284402]
+position = Vector2(394, 364)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_iwn4i")
+
+[node name="Small Cat 2" type="Sprite2D" parent="Control" unique_id=2093454415]
+position = Vector2(172.00003, 382)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_iwn4i")
+
+[node name="Small Cat (Dummy)" type="Sprite2D" parent="Control" unique_id=436886486]
+position = Vector2(-79.999985, 382)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_iwn4i")

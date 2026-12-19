@@ -5,6 +5,9 @@ var started_pressing_time: Dictionary = {}
 var press_threshold = 200
 var players_to_positions: Dictionary[int, PlayerSequencePosition] = {}
 
+var PlayerViewPrefab = preload("res://Minigames/MiaufandaMinigame/player_view.tscn")
+
+
 # Demo
 var cat_sequence: CatQueue = CatQueue.new([
     # Gato 1: dos secuencias
@@ -62,6 +65,24 @@ func OnMinigameStarted() -> void:
         started_pressing_time[player] = 0
         players_to_positions[player] = PlayerSequencePosition.new(player)
         players_to_positions[player].player_won.connect(end_game)
+        
+        var x_base_position: int = 480
+        var y_base_position: int = 275
+        
+        if player % 2 == 1:
+            x_base_position+= 960
+            
+        if player > 1:
+            y_base_position += 540
+        
+        var view: PlayerView = PlayerViewPrefab.instantiate()
+        view.position = Vector2(x_base_position, y_base_position)
+        add_child(view)
+        players_to_positions[player].cat_finished.connect(view.move_cats)
+        
+        
+            
+            
     
 func end_game(winner_id) -> void:
     ScoreManager.AddVictoryToPlayer(winner_id)
