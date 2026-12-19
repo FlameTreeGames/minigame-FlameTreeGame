@@ -19,12 +19,11 @@ extends Node2D
 @export var wobble_degrees: float = 6.0
 @export var wobble_count: int = 4
 
-
 var playerSequencePosition: PlayerSequencePosition 
 @onready var sequenceHolder: SequenceHolder = $"Control/Sequence holder"
 
-func _ready() -> void:
-    var sequence:Array[CatSequence.PressType] = [CatSequence.PressType.LONG, CatSequence.PressType.SHORT, CatSequence.PressType.LONG]
+func new_sequence(sequence:Array[CatSequence.PressType]):
+    print("New sequence")
     sequenceHolder.display_sequence(sequence)
 
 func move_cats():

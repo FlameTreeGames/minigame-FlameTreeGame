@@ -3,7 +3,12 @@
 [ext_resource type="Script" uid="uid://cue3yova8ttaq" path="res://Minigames/MiaufandaMinigame/Scripts/PlayerView.gd" id="1_3kg38"]
 [ext_resource type="Texture2D" uid="uid://0n7bmb0tgbp0" path="res://Minigames/MiaufandaMinigame/Sprites/cat_placeholder.png" id="2_iwn4i"]
 [ext_resource type="Script" uid="uid://cbqvbtchpm5np" path="res://Minigames/MiaufandaMinigame/Scripts/SequenceHolder.gd" id="3_iwn4i"]
-[ext_resource type="Texture2D" uid="uid://bi6ercdq2vvjf" path="res://icon.svg" id="4_0pjdb"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_iwn4i"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ahyn1"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
 
 [node name="PlayerView" type="Node2D" unique_id=886327402]
 position = Vector2(0, 12)
@@ -53,8 +58,8 @@ texture = ExtResource("2_iwn4i")
 [node name="Sequence holder" type="Node2D" parent="Control" unique_id=1933497117]
 position = Vector2(300, 150)
 script = ExtResource("3_iwn4i")
-dot_sprite = ExtResource("4_0pjdb")
-dash_sprite = ExtResource("4_0pjdb")
+dot_sprite = SubResource("CompressedTexture2D_iwn4i")
+dash_sprite = SubResource("CompressedTexture2D_ahyn1")
 spacing = 150.0
 
 [node name="Cardboard" type="Sprite2D" parent="Control/Sequence holder" unique_id=741172418]
