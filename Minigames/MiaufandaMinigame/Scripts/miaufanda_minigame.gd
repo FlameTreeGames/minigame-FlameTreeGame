@@ -34,13 +34,19 @@ var cat_sequence: CatQueue = CatQueue.new([
 
 func _playerButtonIsPressed(player_id: int) -> void:
     if !has_game_started:
-        return
+        return  
         
+    if player_id not in PlayersController.GetCurrentPlayersIds():
+        return
+    
     started_pressing_time[player_id] = Time.get_ticks_msec()
 
 
 func _playerButtonIsReleased(player_id: int) -> void:
     if !has_game_started:
+        return
+    
+    if player_id not in PlayersController.GetCurrentPlayersIds():
         return
         
     if started_pressing_time[player_id] == 0:
@@ -84,9 +90,6 @@ func OnMinigameStarted() -> void:
         players_to_positions[player].cat_finished.connect(view.move_cats)
         
         
-            
-            
-    
 func end_game(winner_id) -> void:
     ScoreManager.AddVictoryToPlayer(winner_id)
     await get_tree().create_timer(1.0).timeout

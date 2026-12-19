@@ -24,7 +24,7 @@ func next_position(cat_queue: CatQueue):
 
     if sequence_position == cat_queue.queue[cat_position].sequences.size():
         print("  Gato %d completado" % (cat_position + 1))
-        cat_finished.emit(player)
+        cat_finished.emit()
         cat_position += 1
         sequence_position = 0
         
