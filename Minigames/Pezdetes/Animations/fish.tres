@@ -96,7 +96,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 0.5,
+"duration": 0.3,
 "texture": ExtResource("10_b3qa6")
 }],
 "loop": 0,
@@ -152,7 +152,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 0.5,
+"duration": 0.3,
 "texture": ExtResource("20_xoagw")
 }],
 "loop": 0,
@@ -208,7 +208,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 0.5,
+"duration": 0.3,
 "texture": ExtResource("30_a53xj")
 }],
 "loop": 0,
@@ -264,7 +264,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 0.5,
+"duration": 0.3,
 "texture": ExtResource("40_8fx2o")
 }],
 "loop": 0,

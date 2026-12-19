@@ -51,6 +51,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_ms20a"]
 resource_name = "surprise_emote"
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -132,7 +133,7 @@ bus = &"SFX"
 position = Vector2(60, 26)
 scale = Vector2(0.395, 0.395)
 sprite_frames = ExtResource("4_yjl1k")
-animation = &"green_surprise"
+animation = &"blue_eating"
 
 [node name="SurpriseIcon" type="Sprite2D" parent="." unique_id=1350773187]
 visible = false
