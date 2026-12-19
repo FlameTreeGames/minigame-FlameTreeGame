@@ -25,7 +25,7 @@ func look_front() -> void:
 	timer_looking_front.start(time_looking_front)
 	lobster_looks.emit()
 
-func _on_game_starts() -> void:
+func _on_game_starts(activePlayerIds: Array[int]) -> void:
 	animated_sprite.play("back")
 	not_looking_timer.start(randf_range(timer_random_range.x, timer_random_range.y))
 	lobster_stops_looking.emit()
@@ -48,3 +48,10 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 			animated_sprite.play("back")
 		_:
 			pass
+
+func _on_player_got_stunned():
+	animated_sprite.play("mad")
+
+func _on_players_manager_new_player_mult(multiplier: float, playerId: int) -> void:
+	if multiplier == 0.0:
+		_on_player_got_stunned()

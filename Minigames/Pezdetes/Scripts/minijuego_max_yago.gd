@@ -3,7 +3,7 @@ class_name MinigamePezdetes
 
 var input: Array[bool]
 var is_game_active: bool = false
-signal game_starts
+signal game_starts(activePlayerIds: Array[int])
 
 @onready var music_stream_player: AudioStreamPlayer = $MusicStreamPlayer
 @onready var players_manager: PezdetesPlayersManager = $CanvasLayer/PlayersManager
@@ -26,8 +26,7 @@ func OnMinigameStarted() -> void:
 	is_game_active = true
 	InputController.playerButtonReleased.connect(OnPlayerReleased)
 	print("PLAYERS_IDs: " + str(self.activePlayerIds))
-	players_manager.initialize(self.activePlayerIds)
-	game_starts.emit()
+	game_starts.emit(self.activePlayerIds)
 
 func OnPlayerPressed(playerId: int) -> void:
 	players_manager.player_start_farting(playerId)

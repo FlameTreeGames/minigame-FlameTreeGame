@@ -5,6 +5,83 @@
 [ext_resource type="AudioStream" uid="uid://c5125gr135lvx" path="res://Minigames/Pezdetes/Sounds/pezdo.mp3" id="3_hhote"]
 [ext_resource type="SpriteFrames" uid="uid://b5gv75lrcavdr" path="res://Minigames/Pezdetes/Animations/fish.tres" id="4_yjl1k"]
 [ext_resource type="PackedScene" uid="uid://b5gn72jho07n" path="res://Minigames/Pezdetes/Scenes/Particles/Bubble_Particle.tscn" id="5_orcu4"]
+[ext_resource type="Texture2D" uid="uid://c0g3meuxehlie" path="res://Minigames/Pezdetes/Sprites/FishAnimations/SurpriseIcon.png" id="6_gu1fj"]
+
+[sub_resource type="Animation" id="Animation_gu1fj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SurpriseIcon:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SurpriseIcon:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.17, 0.17)]
+}
+
+[sub_resource type="Animation" id="Animation_g0ajq"]
+resource_name = "hide_emote"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SurpriseIcon:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ms20a"]
+resource_name = "surprise_emote"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SurpriseIcon:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SurpriseIcon:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.36666667, 0.56666666, 0.7, 0.79, 0.92333335, 1.0566666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.17, 0.17), Vector2(0.3, 0.3), Vector2(0.17, 0.17), Vector2(0.15, 0.15), Vector2(0.17, 0.17), Vector2(0.17, 0.17), Vector2(0.15, 0.15), Vector2(0.17, 0.17)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g0ajq"]
+_data = {
+&"RESET": SubResource("Animation_gu1fj"),
+&"hide_emote": SubResource("Animation_g0ajq"),
+&"surprise_emote": SubResource("Animation_ms20a")
+}
 
 [node name="GachasPlayer" type="Control" unique_id=1754842317]
 layout_mode = 3
@@ -32,11 +109,12 @@ text = "0"
 horizontal_alignment = 1
 
 [node name="LabelMultiplier" type="Label" parent="." unique_id=1233333751]
+visible = false
 layout_mode = 0
-offset_left = 6.0
-offset_top = -173.0
-offset_right = 141.0
-offset_bottom = -24.0
+offset_left = 30.032763
+offset_top = -262.06937
+offset_right = 165.03276
+offset_bottom = -20.814682
 rotation = 0.2635447
 theme_override_font_sizes/font_size = 30
 text = "x1.0"
@@ -54,4 +132,15 @@ bus = &"SFX"
 position = Vector2(60, 26)
 scale = Vector2(0.395, 0.395)
 sprite_frames = ExtResource("4_yjl1k")
-animation = &"blue_eating"
+animation = &"green_surprise"
+
+[node name="SurpriseIcon" type="Sprite2D" parent="." unique_id=1350773187]
+visible = false
+position = Vector2(70.565, -169.36)
+scale = Vector2(0.17, 0.17)
+texture = ExtResource("6_gu1fj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1333753222]
+libraries/ = SubResource("AnimationLibrary_g0ajq")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

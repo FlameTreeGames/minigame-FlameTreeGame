@@ -24,6 +24,7 @@ var color: Color:
 		if sprite: sprite.modulate = color
 ##############################################3
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var gpu_particles: GPUParticles2D = $GPUParticles2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var pezdo_sound_player: AudioStreamPlayer = $PezdoPlayer
@@ -42,10 +43,12 @@ var stunned: bool = false
 var trying_to_fart: bool = false
 
 # SCORE:
+signal has_new_score(score: float)
 var acumulated_score: float = 0.0
 var score_gain: float = 6.0
 var score: int = 0:
 	set(new_score):
+		has_new_score.emit(new_score)
 		score = new_score
 		if label: label.text = str(new_score)
 
@@ -64,6 +67,7 @@ var multiplayer_index: int = 0:
 func _ready() -> void:
 	player_color = player_color
 	score = 0
+	animation_player.play("hide_emote")
 
 func initialize(is_player_active: bool) -> void:
 	is_active = is_player_active
@@ -109,7 +113,9 @@ func farting(delta: float, is_lobster_looking: bool) -> void:
 
 func no_more_farting() -> void:
 	trying_to_fart = false
-	set_animation("eating")
+	if !stunned:
+		print("transition_to_eating")
+		set_animation("transition_to_eating")
 	gpu_particles.emitting = false
 	score += int(acumulated_score * SCORE_MULTIPLIERS[multiplayer_index])
 	acumulated_score = 0.0
@@ -124,12 +130,23 @@ func _time_farting() -> float:
 
 func stun() -> void:
 	self.stunned = true
+	animation_player.play("surprise_emote")
+	set_animation("surprise")
 	label_multiplier.text = "x0.0"
+	new_score_multiplier.emit(0.0)
+	
 	label_multiplier.add_theme_color_override("font_color", Color.RED)
 
 func no_longer_stunned() -> void:
 	self.stunned = false
 	label_multiplier.text = "x1.0"
+	set_animation("eating")
+	animation_player.play("hide_emote")
+	new_score_multiplier.emit(1.0)
 	label_multiplier.add_theme_color_override("font_color", Color.WHITE)
 	if trying_to_fart:
 		start_farting()
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	if animated_sprite.animation == str(color_name[player_color], "_", "transition_to_eating"):
+		set_animation("eating")

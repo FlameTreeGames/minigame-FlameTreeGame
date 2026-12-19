@@ -5,17 +5,25 @@ extends Control
 
 var is_lobster_looking: bool = false
 
-signal and_the_winner_is(winerId)
+signal and_the_winner_is(winerId: int)
+signal new_player_mult(multiplier: float, playerId: int)
+signal new_player_score(score: float, playerId: int)
 
-func initialize(active_players: Array[int]) -> void:
-	for i in range(players.size()):
-		var is_player_active: bool = active_players.has(i)
-		players[i].initialize(is_player_active)
+## INICIALIZAR:
+func _on_pezdetes_minigame_game_starts(activePlayerIds: Array[int]) -> void:
+	for id in range(players.size()):
+		var is_player_active: bool = activePlayerIds.has(id)
+		players[id].initialize(is_player_active)
 		if is_player_active:
-			players[i].new_score_multiplier.connect(_on_player_new_score_multiplier.bind(i))
+			players[id].new_score_multiplier.connect(_on_player_new_score_multiplier.bind(id))
+			players[id].has_new_score.connect(_on_player_new_score.bind(id))
 
 func _on_player_new_score_multiplier(new_multiplier: float, playerId: int):
-	prints("Player: ", playerId, " new mult: ", new_multiplier)
+	#prints("Player: ", playerId, " new mult: ", new_multiplier)
+	new_player_mult.emit(new_multiplier, playerId)
+
+func _on_player_new_score(new_score: float, playerId: int):
+	new_player_score.emit(new_score, playerId)
 
 ## LLega un input de algun jugador presionando
 func _on_player_input(delta: float, input: Array[bool]) -> void:

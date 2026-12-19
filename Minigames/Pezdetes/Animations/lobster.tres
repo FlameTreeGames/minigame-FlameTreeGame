@@ -11,6 +11,11 @@
 [ext_resource type="Texture2D" uid="uid://byxabkylttd2" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterBack/LobsterBait.png" id="5_1kklx"]
 [ext_resource type="Texture2D" uid="uid://7xvpcl8rsvu3" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterLooking3.png" id="5_cqymy"]
 [ext_resource type="Texture2D" uid="uid://c0x5bwdajvhv2" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterLooking4.png" id="6_1kklx"]
+[ext_resource type="Texture2D" uid="uid://b6kg1ejx15b5w" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterMad1.png" id="12_lcq6q"]
+[ext_resource type="Texture2D" uid="uid://dp8tcbfy7gbpi" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterMad2.png" id="13_p1a01"]
+[ext_resource type="Texture2D" uid="uid://cup1q0tm5diay" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterMad3.png" id="14_rps2q"]
+[ext_resource type="Texture2D" uid="uid://cmmuy8j4ntu2t" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterMad4.png" id="15_vftqs"]
+[ext_resource type="Texture2D" uid="uid://d0rcp7mlrb3p3" path="res://Minigames/Pezdetes/Sprites/Lobster/LobsterLooking/LobsterMad6.png" id="16_nqhpo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_28bmm"]
 atlas = ExtResource("1_prv6v")
@@ -91,5 +96,25 @@ animations = [{
 }],
 "loop": 0,
 "name": &"front2back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_lcq6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_p1a01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_rps2q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_vftqs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_nqhpo")
+}],
+"loop": 1,
+"name": &"mad",
 "speed": 5.0
 }]
