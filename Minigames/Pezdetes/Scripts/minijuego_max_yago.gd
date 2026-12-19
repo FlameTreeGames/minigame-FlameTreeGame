@@ -29,10 +29,12 @@ func OnMinigameStarted() -> void:
 	game_starts.emit(self.activePlayerIds)
 
 func OnPlayerPressed(playerId: int) -> void:
-	players_manager.player_start_farting(playerId)
+	if is_game_active:
+		players_manager.player_start_farting(playerId)
 
 func OnPlayerReleased(playerId: int) -> void:
-	players_manager.player_stop_farting(playerId)
+	if is_game_active:
+		players_manager.player_stop_farting(playerId)
 
 func check_someone_pressed(input: Array[bool]) -> bool:
 	return input[0] || input[1] || input[2] || input[3]

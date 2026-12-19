@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0d0dba0wcj64" path="res://Minigames/Pezdetes/Scenes/lobster.gd" id="1_ld3r0"]
 [ext_resource type="SpriteFrames" uid="uid://cu2xerrpugwl0" path="res://Minigames/Pezdetes/Animations/lobster.tres" id="2_ww2qu"]
+[ext_resource type="AudioStream" uid="uid://ckrtb02c48r43" path="res://Minigames/Pezdetes/Sounds/SurprisedEffect.mp3" id="3_nqdsf"]
 
 [sub_resource type="Animation" id="Animation_ww2qu"]
 resource_name = "mad_emote_animation"
@@ -33,6 +34,11 @@ one_shot = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=521851019]
 libraries/ = SubResource("AnimationLibrary_nqdsf")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1458278023]
+stream = ExtResource("3_nqdsf")
+volume_db = -13.0
+max_polyphony = 5
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="NotLookingTimer" to="." method="_on_not_looking_timer_timeout"]
