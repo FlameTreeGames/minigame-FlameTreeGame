@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cjyxpaui07xgy"]
 
-[ext_resource type="Script" uid="uid://cue3yova8ttaq" path="res://Minigames/MiaufandaMinigame/PlayerView.gd" id="1_3kg38"]
+[ext_resource type="Script" uid="uid://cue3yova8ttaq" path="res://Minigames/MiaufandaMinigame/Scripts/PlayerView.gd" id="1_3kg38"]
 [ext_resource type="Texture2D" uid="uid://0n7bmb0tgbp0" path="res://Minigames/MiaufandaMinigame/Sprites/cat_placeholder.png" id="2_iwn4i"]
 
 [node name="PlayerView" type="Node2D" unique_id=886327402]
