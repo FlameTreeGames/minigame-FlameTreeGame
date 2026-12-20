@@ -2,7 +2,7 @@ extends MinigameBase
 
 var has_game_started: bool = false
 var started_pressing_time: Dictionary = {}
-var press_threshold = 200
+@export var press_threshold = 200
 var players_to_positions: Dictionary[int, PlayerSequencePosition] = {}
 
 var PlayerViewPrefab = preload("res://Minigames/MiaufandaMinigame/player_view.tscn")
