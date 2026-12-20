@@ -40,6 +40,7 @@
 [ext_resource type="Texture2D" uid="uid://bahlfynb2cr5w" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Midnight/midnight_ask.png" id="32_1adct"]
 [ext_resource type="Texture2D" uid="uid://0ggqwrexfnae" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Spotty/spotty_ask.png" id="33_5cma2"]
 [ext_resource type="Texture2D" uid="uid://d3600wob3kl2j" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/White/white_ask.png" id="34_6ecmo"]
+[ext_resource type="Material" uid="uid://baieqj6jqe3aw" path="res://Minigames/MiaufandaMinigame/Material/shadow_material.tres" id="36_w2chi"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_iwn4i"]
 load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
@@ -79,21 +80,25 @@ grow_vertical = 2
 texture = ExtResource("2_ahyn1")
 
 [node name="MainCat" type="Sprite2D" parent="Control" unique_id=1096041407]
+material = ExtResource("36_w2chi")
 position = Vector2(787, 339)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_iwn4i")
 
 [node name="Small Cat 1" type="Sprite2D" parent="Control" unique_id=939284402]
+material = ExtResource("36_w2chi")
 position = Vector2(373, 416)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_iwn4i")
 
 [node name="Small Cat 2" type="Sprite2D" parent="Control" unique_id=2093454415]
+material = ExtResource("36_w2chi")
 position = Vector2(161, 416)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("4_0pjdb")
 
 [node name="Small Cat (Dummy)" type="Sprite2D" parent="Control" unique_id=436886486]
+material = ExtResource("36_w2chi")
 position = Vector2(-80.999985, 409)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("4_0pjdb")
@@ -109,6 +114,7 @@ dash_sprite_pressed = ExtResource("6_lrwam")
 spacing = 150.0
 
 [node name="Cardboard" type="Sprite2D" parent="Control/Sequence holder" unique_id=741172418]
+material = ExtResource("36_w2chi")
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("6_r7gpj")
 
