@@ -4,6 +4,7 @@ signal player_won(player:int)
 signal cat_finished()
 signal start_sequence(sequence:CatSequence)
 signal complete_press(press_position:int)
+signal complete_sequence()
 
 var player: int
 var cat_position: int = 0
@@ -40,5 +41,6 @@ func next_position(cat_queue: CatQueue):
         print("Se hiso la ganasión")
         player_won.emit(player)
     elif has_sequence_completed:
+        complete_sequence.emit()
         start_sequence.emit(cat_queue.queue[cat_position].sequences[sequence_position].press_sequence)
         

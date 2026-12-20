@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cue3yova8ttaq" path="res://Minigames/MiaufandaMinigame/Scripts/PlayerView.gd" id="1_3kg38"]
 [ext_resource type="Texture2D" uid="uid://2p5imgh56cbo" path="res://Minigames/MiaufandaMinigame/Sprites/papelito.png" id="2_ahyn1"]
 [ext_resource type="Texture2D" uid="uid://0n7bmb0tgbp0" path="res://Minigames/MiaufandaMinigame/Sprites/cat_placeholder.png" id="2_iwn4i"]
+[ext_resource type="Material" uid="uid://ck5wgqc50xahq" path="res://Minigames/MiaufandaMinigame/Material/stiker_material.tres" id="2_j86k4"]
 [ext_resource type="Script" uid="uid://cbqvbtchpm5np" path="res://Minigames/MiaufandaMinigame/Scripts/SequenceHolder.gd" id="3_iwn4i"]
 [ext_resource type="Texture2D" uid="uid://dwso5wctrvmb8" path="res://Minigames/MiaufandaMinigame/Sprites/cat_base.png" id="4_0pjdb"]
 [ext_resource type="Texture2D" uid="uid://c7wpwksym4pxm" path="res://Minigames/MiaufandaMinigame/Sprites/icon.png" id="6_lrwam"]
@@ -19,6 +20,7 @@ position = Vector2(0, 12)
 script = ExtResource("1_3kg38")
 mainCatOutOfBoundsPosition = Vector2(1207, 317)
 move_cats_duration = 1.0
+sticker_mat = ExtResource("2_j86k4")
 
 [node name="Control" type="Control" parent="." unique_id=2096182582]
 clip_contents = true

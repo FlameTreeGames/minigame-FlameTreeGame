@@ -92,6 +92,7 @@ func OnMinigameStarted() -> void:
         players_to_positions[player].cat_finished.connect(view.move_cats)
         players_to_positions[player].start_sequence.connect(view.sequenceHolder.display_sequence)
         players_to_positions[player].complete_press.connect(view.sequenceHolder.complete_press)
+        players_to_positions[player].complete_sequence.connect(view.add_sticker)
         
         players_to_positions[player].start_sequence.emit(cat_sequence.queue[0].sequences[0].press_sequence, true)
         

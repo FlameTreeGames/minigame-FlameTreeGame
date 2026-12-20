@@ -22,8 +22,90 @@ extends Node2D
 var playerSequencePosition: PlayerSequencePosition 
 @onready var sequenceHolder: SequenceHolder = $"Control/Sequence holder"
 
+@export var sticker_mat: ShaderMaterial
+@export var stickers_folder: String = "res://Minigames/MiaufandaMinigame/Sprites/Clothes/"
+
+
+var clothes: Dictionary = {}
+var used_clothes: Array[String] = []
+
+
+func _ready():
+    load_clothes()
+
+func load_clothes():
+    clothes.clear()
+
+    var dir := DirAccess.open(stickers_folder)
+    if dir == null:
+        push_error("Can't open stickers folder: %s (error %s)" % [stickers_folder, DirAccess.get_open_error()])
+        return
+
+    for folder_name in dir.get_directories():
+        if folder_name.begins_with("."):
+            continue
+
+        var folder_path := stickers_folder.path_join(folder_name)
+        var textures: Array[Texture2D] = []
+
+        for file_name in DirAccess.get_files_at(folder_path):
+            # Exported builds list "x.png.import" / "x.png.remap" instead of "x.png"
+            var clean_name := file_name.trim_suffix(".import").trim_suffix(".remap")
+
+            if clean_name.get_extension().to_lower() != "png":
+                continue
+
+            var tex := load(folder_path.path_join(clean_name)) as Texture2D
+            if tex and not textures.has(tex):
+                textures.append(tex)
+
+        if not textures.is_empty():
+            clothes[folder_name] = textures
+
+    print("Loaded clothes categories: ", clothes.keys())
+
+
+func add_sticker():
+    if sticker_mat == null:
+        push_error("sticker_mat is not assigned in the inspector")
+        return
+
+    var available_keys: Array[String] = []
+    for key in clothes.keys():
+        if not used_clothes.has(key):
+            available_keys.append(key)
+
+    if available_keys.is_empty():
+        print("All stickers have been used!")
+        return
+
+    var random_key: String = available_keys.pick_random()
+    var textures: Array = clothes[random_key]
+    var random_texture: Texture2D = textures.pick_random()
+
+    var sticker := Sprite2D.new()
+    sticker.texture = random_texture
+
+    var mat := sticker_mat.duplicate() as ShaderMaterial
+    mat.set_shader_parameter("progress", 1.0)
+    sticker.material = mat
+
+    MainCat.add_child(sticker)
+    used_clothes.append(random_key)
+
+    var tween := sticker.create_tween()
+    tween.tween_property(mat, "shader_parameter/progress", 0.0, 1.5) \
+        .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+func reset_stickers():
+    for child in MainCat.get_children():
+        child.queue_free()
+
+    used_clothes.clear()
 
 func move_cats():
+    await get_tree().create_timer(0.5).timeout
+
     var tween = create_tween()
     
     tween.set_trans(Tween.TRANS_SINE)
@@ -44,6 +126,7 @@ func move_cats():
     
     await tween.finished
 
+    reset_stickers()
     MainCat.position = mainCatPosition
     MainCat.scale = mainCatScale
     MainCat.rotation = 0.0
