@@ -5,18 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://0n7bmb0tgbp0" path="res://Minigames/MiaufandaMinigame/Sprites/cat_placeholder.png" id="2_iwn4i"]
 [ext_resource type="Script" uid="uid://cbqvbtchpm5np" path="res://Minigames/MiaufandaMinigame/Scripts/SequenceHolder.gd" id="3_iwn4i"]
 [ext_resource type="Texture2D" uid="uid://dwso5wctrvmb8" path="res://Minigames/MiaufandaMinigame/Sprites/cat_base.png" id="4_0pjdb"]
+[ext_resource type="Texture2D" uid="uid://c7wpwksym4pxm" path="res://Minigames/MiaufandaMinigame/Sprites/icon.png" id="6_lrwam"]
 [ext_resource type="Texture2D" uid="uid://dkb60564nds82" path="res://Minigames/MiaufandaMinigame/Sprites/cartonsito.png" id="6_r7gpj"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_iwn4i"]
 load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ahyn1"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_r7gpj"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lrwam"]
 load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
 
 [node name="PlayerView" type="Node2D" unique_id=886327402]
@@ -71,8 +66,8 @@ rotation = -0.04363323
 script = ExtResource("3_iwn4i")
 dot_sprite = SubResource("CompressedTexture2D_iwn4i")
 dash_sprite = SubResource("CompressedTexture2D_ahyn1")
-dot_sprite_pressed = SubResource("CompressedTexture2D_r7gpj")
-dash_sprite_pressed = SubResource("CompressedTexture2D_lrwam")
+dot_sprite_pressed = ExtResource("6_lrwam")
+dash_sprite_pressed = ExtResource("6_lrwam")
 spacing = 150.0
 
 [node name="Cardboard" type="Sprite2D" parent="Control/Sequence holder" unique_id=741172418]
