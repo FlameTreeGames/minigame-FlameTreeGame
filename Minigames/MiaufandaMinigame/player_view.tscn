@@ -6,14 +6,11 @@
 [ext_resource type="Material" uid="uid://ck5wgqc50xahq" path="res://Minigames/MiaufandaMinigame/Material/stiker_material.tres" id="2_j86k4"]
 [ext_resource type="Script" uid="uid://cbqvbtchpm5np" path="res://Minigames/MiaufandaMinigame/Scripts/SequenceHolder.gd" id="3_iwn4i"]
 [ext_resource type="Texture2D" uid="uid://dwso5wctrvmb8" path="res://Minigames/MiaufandaMinigame/Sprites/cat_base.png" id="4_0pjdb"]
-[ext_resource type="Texture2D" uid="uid://c7wpwksym4pxm" path="res://Minigames/MiaufandaMinigame/Sprites/icon.png" id="6_lrwam"]
 [ext_resource type="Texture2D" uid="uid://dkb60564nds82" path="res://Minigames/MiaufandaMinigame/Sprites/cartonsito.png" id="6_r7gpj"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_iwn4i"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ahyn1"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+[ext_resource type="Texture2D" uid="uid://dplrx5ljb5bxr" path="res://Minigames/MiaufandaMinigame/Sprites/Presses/Dots/dot_clicked.png" id="7_243cn"]
+[ext_resource type="Texture2D" uid="uid://b6r4llicn5p08" path="res://Minigames/MiaufandaMinigame/Sprites/Presses/Dots/dot_idle_blue.png" id="7_nmyt1"]
+[ext_resource type="Texture2D" uid="uid://ck3216btllk80" path="res://Minigames/MiaufandaMinigame/Sprites/cat_base_long.png" id="8_nmyt1"]
+[ext_resource type="Texture2D" uid="uid://cvlei021mp6rv" path="res://Minigames/MiaufandaMinigame/Sprites/Presses/Dashes/dash_clicked.png" id="8_wm5x3"]
 
 [node name="PlayerView" type="Node2D" unique_id=886327402]
 position = Vector2(0, 12)
@@ -66,10 +63,10 @@ texture = ExtResource("4_0pjdb")
 position = Vector2(354, 122)
 rotation = -0.04363323
 script = ExtResource("3_iwn4i")
-dot_sprite = SubResource("CompressedTexture2D_iwn4i")
-dash_sprite = SubResource("CompressedTexture2D_ahyn1")
-dot_sprite_pressed = ExtResource("6_lrwam")
-dash_sprite_pressed = ExtResource("6_lrwam")
+dot_sprite = ExtResource("7_nmyt1")
+dash_sprite = ExtResource("8_nmyt1")
+dot_sprite_pressed = ExtResource("7_243cn")
+dash_sprite_pressed = ExtResource("8_wm5x3")
 spacing = 150.0
 
 [node name="Cardboard" type="Sprite2D" parent="Control/Sequence holder" unique_id=741172418]

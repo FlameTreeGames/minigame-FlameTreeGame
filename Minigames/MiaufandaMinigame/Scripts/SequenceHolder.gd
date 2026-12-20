@@ -9,8 +9,8 @@ extends Node2D
 
 signal new_sequence_animation_complete()
 
-@export var dot_scale_vector:Vector2 = Vector2(0.5, 0.5)
-@export var dash_scale_vector:Vector2 = Vector2(1, 0.5)
+@export var dot_scale_vector:Vector2 = Vector2(0.7, 0.7)
+@export var dash_scale_vector:Vector2 = Vector2(1, 1)
 
 @onready var sequenceNode: Node2D = $Sequence
 var press_tween: Tween

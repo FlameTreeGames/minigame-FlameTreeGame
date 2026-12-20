@@ -6,6 +6,7 @@ var press_threshold = 200
 var players_to_positions: Dictionary[int, PlayerSequencePosition] = {}
 
 var PlayerViewPrefab = preload("res://Minigames/MiaufandaMinigame/player_view.tscn")
+var player_to_color: Array[String] = ["blue", "green", "yellow", "pink"]
 
 # Demo
 var cat_sequence: CatQueue = CatQueue.new([
@@ -95,6 +96,9 @@ func OnMinigameStarted() -> void:
         view.position = Vector2(x_base_position, y_base_position)
         add_child(view)
 
+        var color:String = player_to_color[player]
+        view.sequenceHolder.dot_sprite = load("res://Minigames/MiaufandaMinigame/Sprites/Presses/Dots/dot_idle_%s.png" % color)
+        view.sequenceHolder.dash_sprite = load("res://Minigames/MiaufandaMinigame/Sprites/Presses/Dashes/dash_idle_%s.png" % color)
 
         players_to_positions[player].cat_finished.connect(view.move_cats)
         players_to_positions[player].start_sequence.connect(view.sequenceHolder.display_sequence)
