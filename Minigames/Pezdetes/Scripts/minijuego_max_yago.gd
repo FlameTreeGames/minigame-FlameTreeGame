@@ -10,6 +10,7 @@ signal game_starts(activePlayerIds: Array[int])
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var game_timer: Timer = $GameTimer
 @onready var offset_timer: Timer = $OffsetTimer
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 @export_range(7.0, 14.0, 0.5) var mini_game_duration: float = 14.0
 signal game_duration(duration: float)
@@ -20,6 +21,8 @@ func _ready() -> void:
 	canvas_layer.visible = false
 
 func OnMinigameStarted() -> void:
+	animation_player.play("RESET")
+	music_stream_player.play()
 	canvas_layer.visible = true
 	game_timer.start(mini_game_duration)
 	game_duration.emit(mini_game_duration)
@@ -56,6 +59,7 @@ func _on_game_timer_timeout() -> void:
 func _on_offset_timer_timeout() -> void:
 	canvas_layer.visible = false
 	ScoreManager.AddVictoryToPlayer(self.winnerId)
+	animation_player.play("music_fade_out")
 	TransitionToNextMinigame()
 
 func _on_and_the_winner_is(winnerId: Variant) -> void:
