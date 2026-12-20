@@ -1,10 +1,11 @@
 extends Node
 class_name LloreriaJugador
 
-@onready var label: RichTextLabel = $Camino/Mano/Porcentaje
+#@onready var label: RichTextLabel = $Camino/Mano/Porcentaje
 @onready var mano: PathFollow2D = $Camino/Mano
 @onready var posAnimalito: Node2D = $PosAnimalito
 @onready var posMatraz: Node2D = $PosMatraz
+@onready var posCebolla: Node2D = $Camino/Mano/PosCebolla
 @onready var bonkTimer: Timer = $Bonk
 @onready var coord = get_parent() #get_tree().get_root().get_node("CoordinadorLloreria") #arreglar esta vaina
 @export var retroceso: float = 0.005
@@ -27,8 +28,7 @@ func _ready() -> void:
 	bonkTimer.timeout.connect(_on_bonktimer_timeout)
 
 func _process(delta: float) -> void:
-	#label.text = "{0}%".format([mano.progress_ratio*100])
-	label.text = str(estado)
+	#label.text = str(estado)
 	if (mano.progress_ratio > 0.01):
 		mano.progress_ratio -= retroceso
 
@@ -106,24 +106,29 @@ func control_estado():
 			estado = "normal"
 		animalito.animar(estado)
 
-func crear_animalito(escenaAnimalito: PackedScene):
+func crear_animalito(escenaAnimalito: PackedScene, cebolla: Sprite2D):
 	var animaInstancia = escenaAnimalito.instantiate()
-	animaInstancia.global_position = posAnimalito.global_position 
-	animaInstancia.rotation = posAnimalito.rotation
-	self.add_child.call_deferred(animaInstancia)
+	if cebolla.get_parent():
+		cebolla.get_parent().remove_child(cebolla)
+		posCebolla.add_child(cebolla)
+	
+	cebolla.set_position(Vector2(0,0))
+	cebolla.set_rotation(0.0)
+	posAnimalito.add_child.call_deferred(animaInstancia)
 
-func sacar_matraz(escenaMatraz: PackedScene):
+func sacar_matraz(escenaMatraz: PackedScene, tinte: Color):
 	print ("sacando matraces")
+	mano.show()
 	var matrazInstancia = escenaMatraz.instantiate()
-	matrazInstancia.global_position = posMatraz.global_position 
-	matrazInstancia.rotation = posMatraz.rotation
+	matrazInstancia.tinteJugadore = tinte
 	posMatraz.add_child.call_deferred(matrazInstancia)
-	print (posMatraz)
 
 func _on_bonktimer_timeout():
 	self.is_bonked = false
 
 func on_tearBeat():
+	if not running:
+		return
 	print ("TICK " + str(ticktimer))
 	ticktimer += 1
 	control_estado()

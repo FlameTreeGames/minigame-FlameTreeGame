@@ -4,8 +4,10 @@ class_name LloreriaAnimalito
 @onready var ojoIzq: Node2D = $OjoIzq
 @onready var ojoDer: Node2D = $OjoDer
 @onready var sprite: AnimatedSprite2D = $AnimalitoSprite
-@onready var lagrima = load("res://Minigames/Lloreria/Escenas/lagrima.tscn")
-@onready var brillito = load("res://Minigames/Lloreria/Escenas/vfx_brillito_ojos.tscn")
+@onready var coordinador: coordinadorLloreria = get_parent().get_parent().get_parent() #chapuza pero bueno
+@onready var lagrima = coordinador.lagrima
+@onready var brillito = coordinador.brillito
+@onready var fuegoGanadore = coordinador.fuegoGanadore
 @onready var ojoALlorar: Dictionary[bool, Node2D] = {
 	true : ojoIzq, false : ojoDer}
 
@@ -29,9 +31,10 @@ func llorar(nodoDeOjo: Node2D):
 func ganadore():
 	var brilloIzq = brillito.instantiate()
 	var brilloDer = brillito.instantiate()
+	var fueguito = fuegoGanadore.instantiate()
 	var izqWin: Node2D = $OjoIzq/OjoIzqWin
 	var derWin: Node2D = $OjoDer/OjoDerWin
-	$"../../../vfx/vfx_ganadore".global_position = self.global_position
+	self.add_child.call_deferred(fueguito)
 	izqWin.add_child.call_deferred(brilloIzq)
 	derWin.add_child.call_deferred(brilloDer)
 

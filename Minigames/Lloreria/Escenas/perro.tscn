@@ -121,4 +121,4 @@ position = Vector2(38, -95)
 position = Vector2(3, 66)
 
 [node name="OjoDerWin" type="Node2D" parent="OjoDer"]
-position = Vector2(-32, -88)
+position = Vector2(-35, -92)

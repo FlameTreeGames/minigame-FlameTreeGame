@@ -29,8 +29,8 @@ scale_amount_curve = SubResource("Curve_v1w0q")
 color = Color(4.1879063, 3.3887136, 0, 1)
 
 [node name="LágrimaSprite" type="Sprite2D" parent="."]
-position = Vector2(0.99999994, -5)
-scale = Vector2(0.030625002, 0.046874996)
+position = Vector2(0.99999994, -3)
+scale = Vector2(0.04, 0.04)
 texture = ExtResource("2_sy4qa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

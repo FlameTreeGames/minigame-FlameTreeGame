@@ -11,7 +11,7 @@ offsets = PackedFloat32Array(0.8018018, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="vfx_brillito_ojos" type="CPUParticles2D"]
-z_index = 100
+z_index = 3
 scale = Vector2(1.6527992, 1)
 amount = 4
 texture = ExtResource("1_nyu2c")

@@ -3,7 +3,9 @@ class_name minigameLloreria
 @onready var coordinador: coordinadorLloreria = $CoordinadorLloreria
 
 func _ready() -> void:
-	print("lloreria ready")
+	coordinador.current_players = PlayersController.GetCurrentPlayersIds()
+	coordinador.crear_animalitos()
+	coordinador.sacar_matraces()
 	
 func OnMinigameStarted() -> void:
 	coordinador.Initialize(self)

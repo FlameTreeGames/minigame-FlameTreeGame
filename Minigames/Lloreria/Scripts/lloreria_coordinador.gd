@@ -6,14 +6,27 @@ class_name coordinadorLloreria
 @onready var timer_material: Material = barra_de_tiempo.get_material()
 @onready var tick: Timer = $Tick
 # gracias al señor Guizz por el tutorial de proyectiles
-# no funciona bien lo de meter los matraces for some reason
 
-@onready var Jugador1: LloreriaJugador = $Jugador1
-@onready var Jugador2: LloreriaJugador = $Jugador2
-@onready var Jugador3: LloreriaJugador = $Jugador3
-@onready var Jugador4: LloreriaJugador = $Jugador4
 @onready var players : Dictionary[int, LloreriaJugador] = {
-	0 : Jugador1, 1 : Jugador2, 2 : Jugador3, 3 : Jugador4}
+	0 : $Jugador1, 1 : $Jugador2, 2 : $Jugador3, 3 : $Jugador4}
+
+@onready var colores : Dictionary[int, Color] = {
+	0 : Color(0.8, 0.475, 0.655, 1.0), 1 : Color(0.337, 0.706, 0.914, 1.0), 
+	2 : Color(0.0, 0.62, 0.451, 1.0), 3 : Color(0.941, 0.894, 0.259, 1.0)}
+
+@onready var marta = "res://Minigames/Lloreria/Escenas/marta.tscn"
+@onready var perro = "res://Minigames/Lloreria/Escenas/perro.tscn"
+@onready var rana = "res://Minigames/Lloreria/Escenas/rana.tscn"
+@onready var zorro = "res://Minigames/Lloreria/Escenas/zorro.tscn"
+@onready var animalitos : Array[String] = [marta, perro, rana, zorro]
+
+@onready var cebollas : Array[Sprite2D] = [$Cebollas/CebaBlanca, $Cebollas/CebaRoja, 
+$Cebollas/CebaVerde]
+@onready var pollo: Sprite2D = $Cebollas/Pollo
+
+@onready var lagrima = load("res://Minigames/Lloreria/Escenas/lagrima.tscn")
+@onready var brillito = load("res://Minigames/Lloreria/Escenas/vfx_brillito_ojos.tscn")
+@onready var fuegoGanadore = load("res://Minigames/Lloreria/Escenas/vfx_ganadore.tscn")
 
 var porcentaje_de_tiempo
 var current_players
@@ -24,7 +37,7 @@ signal tearBeat
 
 func Initialize(miniGame : minigameLloreria) -> void:
 	miniGameLloreria = miniGame
-	current_players = PlayersController.GetCurrentPlayersIds()
+	#current_players = PlayersController.GetCurrentPlayersIds()
 	#crear_animalitos()
 	#sacar_matraces()
 	for player in current_players:
@@ -37,7 +50,7 @@ func _process(delta: float) -> void:
 		porcentaje_de_tiempo = (
 			(1 - temporizador.get_time_left() / temporizador.get_wait_time()))
 		timer_material.set_shader_parameter("DissolveValue", porcentaje_de_tiempo)
-		if porcentaje_de_tiempo < 0.25 && !acabando:
+		if porcentaje_de_tiempo > 0.70 && !acabando:
 			$vfx/vfx_fuego_tiempo.set_emitting(true)
 			acabando = true
 
@@ -77,17 +90,28 @@ func calcular_ganadore() -> int:
 	return ganador_id
 
 func crear_animalitos(): 
-	var animalScena = load("res://Minigames/Lloreria/Escenas/animalito.tscn")
+	var animalScena: PackedScene
+	var direccion: String
+	var cebolla: Sprite2D
 	for player in current_players:
-		players[player].crear_animalito(animalScena)
+		direccion = animalitos.pick_random()
+		animalitos.erase(direccion)
+		animalScena = load(direccion)
+		if (direccion == perro):
+			players[player].crear_animalito(animalScena, pollo)
+		else:
+			cebolla = cebollas.pick_random()
+			cebollas.erase(cebolla)
+			players[player].crear_animalito(animalScena, cebolla)
 
 func sacar_matraces(): 
 	var matrazScena = load("res://Minigames/Lloreria/Escenas/matraz.tscn")
 	for player in current_players:
-		players[player].sacar_matraz(matrazScena)
+		print (player)
+		print (colores[player])
+		players[player].sacar_matraz(matrazScena, colores[player])
 
 func _on_temporizador_timeout() -> void:
-	print ("se acabó el tiempo")
 	tick.stop()
 	seAcabo()
 
@@ -96,6 +120,5 @@ func _on_tick_timeout() -> void:
 		tick.stop()
 	if last_one_standing():
 		temporizador.stop()
-		print ("tick last one")
 		seAcabo()
 	tearBeat.emit()

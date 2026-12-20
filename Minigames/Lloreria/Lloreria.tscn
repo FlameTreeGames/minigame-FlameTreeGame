@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://c1b041teudnb4"]
+[gd_scene load_steps=26 format=3 uid="uid://c1b041teudnb4"]
 
 [ext_resource type="Script" uid="uid://cb2k8ud0arl3g" path="res://Minigames/Lloreria/Scripts/lloreria.gd" id="1_3qy4t"]
 [ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="2_autod"]
@@ -6,25 +6,17 @@
 [ext_resource type="Script" uid="uid://xkvipo4xemk" path="res://Minigames/Lloreria/Scripts/lloreria_coordinador.gd" id="4_mbsgq"]
 [ext_resource type="Script" uid="uid://bpaqbr34rqeg8" path="res://Minigames/Lloreria/Scripts/lloreria_jugador.gd" id="4_ym3xk"]
 [ext_resource type="Texture2D" uid="uid://bji4qob0lvmjl" path="res://Minigames/Lloreria/Sprites/Mano_Horizontal_izq.png" id="6_w0n0g"]
-[ext_resource type="PackedScene" uid="uid://bomjy74fyyjaa" path="res://Minigames/Lloreria/Escenas/matraz.tscn" id="7_p363w"]
-[ext_resource type="PackedScene" uid="uid://byjrmx7sqbgwn" path="res://Minigames/Lloreria/Escenas/zorro.tscn" id="7_rfqv2"]
-[ext_resource type="PackedScene" uid="uid://u7l6r0ga1a5y" path="res://Minigames/Lloreria/Escenas/marta.tscn" id="7_wsrxl"]
 [ext_resource type="Texture2D" uid="uid://bemhwpa7a08yp" path="res://Minigames/Lloreria/Sprites/Mano_vertical_dcha.png" id="8_o5nsi"]
 [ext_resource type="Texture2D" uid="uid://cqxfb0cgpxo8t" path="res://Minigames/Lloreria/Sprites/Mano_vertical_izq.png" id="9_fa0q5"]
 [ext_resource type="Texture2D" uid="uid://bi26qd6bplpfw" path="res://Minigames/Lloreria/Sprites/Mano_horizontal_dcha.png" id="10_rfqv2"]
-[ext_resource type="PackedScene" uid="uid://b3l1vgs53o07g" path="res://Minigames/Lloreria/Escenas/vfx_ganadore.tscn" id="10_scpd7"]
-[ext_resource type="PackedScene" uid="uid://d4kjjwew63djm" path="res://Minigames/Lloreria/Escenas/perro.tscn" id="10_wsrxl"]
-[ext_resource type="PackedScene" uid="uid://dhuvpicq1nt57" path="res://Minigames/Lloreria/Escenas/rana.tscn" id="12_614qu"]
 [ext_resource type="Material" uid="uid://rs2krie5w1hv" path="res://Minigames/Lloreria/VFX/timer/Material/dissolve_material.tres" id="17_cb2wk"]
-[ext_resource type="Texture2D" uid="uid://cvpnbmkin75nu" path="res://Minigames/Lloreria/VFX/textures/Nubes.png" id="18_4e4ub"]
 [ext_resource type="Texture2D" uid="uid://dtcmrouy7gk6d" path="res://Minigames/Lloreria/VFX/timer/textures/Timer.png" id="18_6nwqg"]
 [ext_resource type="Texture2D" uid="uid://ci0wgse8504qh" path="res://Minigames/Lloreria/VFX/textures/Timer_background.png" id="18_pd302"]
 [ext_resource type="Texture2D" uid="uid://cakkltw0twns7" path="res://Minigames/Lloreria/VFX/textures/Flames.png" id="20_ki26j"]
-[ext_resource type="Shader" uid="uid://bm6ueueoe18am" path="res://Minigames/Lloreria/VFX/vfx/material/shaders/vfx_liquid.tres" id="23_v8xem"]
-[ext_resource type="Texture2D" uid="uid://cin3efhxdbo5" path="res://Minigames/Lloreria/VFX/textures/T_StarGlowCenter.png" id="24_ngbtc"]
-[ext_resource type="Texture2D" uid="uid://c2wc7uub8jymb" path="res://Minigames/Lloreria/VFX/textures/Charco_mask.png" id="25_wticd"]
-[ext_resource type="Texture2D" uid="uid://bo32svl2yjilj" path="res://Minigames/Lloreria/VFX/textures/T_rainbowgradient.png" id="26_8yjp4"]
-[ext_resource type="Texture2D" uid="uid://d3fidin6kehp0" path="res://Minigames/Lloreria/VFX/textures/T_Caustics.png" id="27_6tdgh"]
+[ext_resource type="Texture2D" uid="uid://vxbl1kv0x8d1" path="res://Minigames/Lloreria/Sprites/Pollo.png" id="24_l71im"]
+[ext_resource type="Texture2D" uid="uid://bp8vju8kl7xri" path="res://Minigames/Lloreria/Sprites/Cebolla_blanca.png" id="25_1hxcf"]
+[ext_resource type="Texture2D" uid="uid://87ml8gdp7pej" path="res://Minigames/Lloreria/Sprites/Cebolla_roja.png" id="26_4e4ub"]
+[ext_resource type="Texture2D" uid="uid://kadntxgha8hy" path="res://Minigames/Lloreria/Sprites/Cebolla_verde.png" id="27_x6dym"]
 
 [sub_resource type="Resource" id="Resource_oybhb"]
 script = ExtResource("2_autod")
@@ -62,20 +54,6 @@ _data = {
 }
 point_count = 2
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lg73l"]
-particles_animation = true
-particles_anim_h_frames = 2
-particles_anim_v_frames = 2
-particles_anim_loop = false
-
-[sub_resource type="Curve" id="Curve_idwmm"]
-_data = [Vector2(0.27242523, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.06543528, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_1v5w0"]
-offsets = PackedFloat32Array(0, 0.13818182, 1)
-colors = PackedColorArray(0.93, 0.93, 0.93, 0, 1.1948105, 1.1948105, 1.1948105, 1, 0, 0, 0, 0)
-
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fapxb"]
 blend_mode = 1
 particles_animation = true
@@ -90,23 +68,6 @@ point_count = 2
 [sub_resource type="Gradient" id="Gradient_4o5oj"]
 offsets = PackedFloat32Array(0, 0.3828829, 1)
 colors = PackedColorArray(0, 0, 0, 1, 1.8984075, 0.7874649, 0, 1, 2.454227, 0, 0, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_b8sa5"]
-shader = ExtResource("23_v8xem")
-shader_parameter/Tint = Color(0.44, 0.44, 0, 1)
-shader_parameter/Direction_n_Speed = Vector3(-0.5, 0.2, 0)
-shader_parameter/Main_Texture = ExtResource("24_ngbtc")
-shader_parameter/Rainbow_Texture = ExtResource("26_8yjp4")
-shader_parameter/Texture_Transitions = 1.0
-shader_parameter/Texture_Alpha = 0.9870000468825
-shader_parameter/Color_Contrast = -0.03099997772250001
-shader_parameter/Mask = ExtResource("25_wticd")
-shader_parameter/Liquid_Amount = -0.22799977332999968
-shader_parameter/Liquid_Contrast = 50.0
-shader_parameter/Water_Speed_N_Direction = Vector3(0, -0.2, 0)
-shader_parameter/Texture2DParameter = ExtResource("27_6tdgh")
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_al5xv"]
 
 [node name="La Lloreria" type="Node2D"]
 script = ExtResource("1_3qy4t")
@@ -129,6 +90,8 @@ position = Vector2(351, 501)
 curve = SubResource("Curve2D_p363w")
 
 [node name="Mano" type="PathFollow2D" parent="CoordinadorLloreria/Jugador1/Camino"]
+visible = false
+z_index = 2
 position = Vector2(-271.0786, -394.07697)
 rotation = 0.7748166
 h_offset = -0.11
@@ -145,16 +108,15 @@ position = Vector2(-144.89426, -38.33597)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("6_w0n0g")
 
+[node name="PosCebolla" type="Node2D" parent="CoordinadorLloreria/Jugador1/Camino/Mano"]
+z_index = -1
+position = Vector2(40.929115, -48.361153)
+
 [node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador1"]
 position = Vector2(367, 400)
 
-[node name="MartaTrivelina" parent="CoordinadorLloreria/Jugador1/PosAnimalito" instance=ExtResource("7_wsrxl")]
-
 [node name="PosMatraz" type="Node2D" parent="CoordinadorLloreria/Jugador1"]
-position = Vector2(380, 894)
-
-[node name="Matraz" parent="CoordinadorLloreria/Jugador1/PosMatraz" instance=ExtResource("7_p363w")]
-position = Vector2(-23, 80)
+position = Vector2(367, 980)
 
 [node name="Bonk" type="Timer" parent="CoordinadorLloreria/Jugador1"]
 wait_time = 0.85
@@ -168,6 +130,8 @@ position = Vector2(740, 886)
 curve = SubResource("Curve2D_mbsgq")
 
 [node name="Mano" type="PathFollow2D" parent="CoordinadorLloreria/Jugador2/Camino"]
+visible = false
+z_index = 2
 position = Vector2(-272.07568, -821.07983)
 rotation = 0.8119406
 h_offset = -0.11
@@ -185,16 +149,14 @@ rotation = -1.5986047
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("8_o5nsi")
 
-[node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador2"]
-position = Vector2(758, 400)
+[node name="PosCebolla" type="Node2D" parent="CoordinadorLloreria/Jugador2/Camino/Mano"]
+position = Vector2(30.687572, -4.4538155)
 
-[node name="Candres" parent="CoordinadorLloreria/Jugador2/PosAnimalito" instance=ExtResource("10_wsrxl")]
+[node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador2"]
+position = Vector2(760, 400)
 
 [node name="PosMatraz" type="Node2D" parent="CoordinadorLloreria/Jugador2"]
-position = Vector2(757, 907)
-
-[node name="Matraz" parent="CoordinadorLloreria/Jugador2/PosMatraz" instance=ExtResource("7_p363w")]
-position = Vector2(-2, 71)
+position = Vector2(760, 980)
 
 [node name="Bonk" type="Timer" parent="CoordinadorLloreria/Jugador2"]
 wait_time = 0.85
@@ -208,6 +170,8 @@ position = Vector2(1180, 880)
 curve = SubResource("Curve2D_oybhb")
 
 [node name="Mano" type="PathFollow2D" parent="CoordinadorLloreria/Jugador3/Camino"]
+visible = false
+z_index = 2
 position = Vector2(320.08044, -811.075)
 rotation = 2.3909454
 h_offset = -0.11
@@ -225,16 +189,15 @@ rotation = -1.4560504
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("9_fa0q5")
 
-[node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador3"]
-position = Vector2(1174, 400)
+[node name="PosCebolla" type="Node2D" parent="CoordinadorLloreria/Jugador3/Camino/Mano"]
+position = Vector2(-36.336765, 30.27598)
+rotation = -3.1415927
 
-[node name="Sapuel" parent="CoordinadorLloreria/Jugador3/PosAnimalito" instance=ExtResource("12_614qu")]
+[node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador3"]
+position = Vector2(1175, 400)
 
 [node name="PosMatraz" type="Node2D" parent="CoordinadorLloreria/Jugador3"]
-position = Vector2(1143, 920)
-
-[node name="Matraz" parent="CoordinadorLloreria/Jugador3/PosMatraz" instance=ExtResource("7_p363w")]
-position = Vector2(21, 61)
+position = Vector2(1175, 980)
 
 [node name="Bonk" type="Timer" parent="CoordinadorLloreria/Jugador3"]
 wait_time = 0.85
@@ -248,6 +211,8 @@ position = Vector2(1620, 880)
 curve = SubResource("Curve2D_cnwpw")
 
 [node name="Mano" type="PathFollow2D" parent="CoordinadorLloreria/Jugador4/Camino"]
+visible = false
+z_index = 2
 position = Vector2(197.0599, -826.0923)
 rotation = 2.1466715
 h_offset = -0.11
@@ -265,16 +230,15 @@ rotation = -3.2711358
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("10_rfqv2")
 
-[node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador4"]
-position = Vector2(1566, 400)
+[node name="PosCebolla" type="Node2D" parent="CoordinadorLloreria/Jugador4/Camino/Mano"]
+position = Vector2(47.753826, -40.472958)
+rotation = -4.9165926
 
-[node name="Zorralex" parent="CoordinadorLloreria/Jugador4/PosAnimalito" instance=ExtResource("7_rfqv2")]
+[node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador4"]
+position = Vector2(1565, 400)
 
 [node name="PosMatraz" type="Node2D" parent="CoordinadorLloreria/Jugador4"]
-position = Vector2(1613, 1045)
-
-[node name="Matraz" parent="CoordinadorLloreria/Jugador4/PosMatraz" instance=ExtResource("7_p363w")]
-position = Vector2(-50, -64)
+position = Vector2(1565, 980)
 
 [node name="Bonk" type="Timer" parent="CoordinadorLloreria/Jugador4"]
 wait_time = 0.85
@@ -291,7 +255,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("18_6nwqg")
 
-[node name="BarraDeTiempo" type="TextureRect" parent="CoordinadorLloreria/Temporizador/BarraDeTiempo"]
+[node name="sombreado" type="TextureRect" parent="CoordinadorLloreria/Temporizador/BarraDeTiempo"]
 z_index = -1
 layout_mode = 0
 offset_right = 40.0
@@ -302,32 +266,6 @@ texture = ExtResource("18_pd302")
 wait_time = 0.33
 
 [node name="vfx" type="Node2D" parent="CoordinadorLloreria"]
-
-[node name="vfx_p_smoke_explosion" type="CPUParticles2D" parent="CoordinadorLloreria/vfx"]
-z_index = 20
-material = SubResource("CanvasItemMaterial_lg73l")
-position = Vector2(2345, 400.99997)
-rotation = -1.5695626
-amount = 25
-texture = ExtResource("18_4e4ub")
-lifetime = 0.75
-explosiveness = 1.0
-randomness = 0.25
-lifetime_randomness = 0.25
-emission_shape = 1
-emission_sphere_radius = 62.41
-gravity = Vector2(0, 0)
-initial_velocity_max = 500.0
-angular_velocity_min = -50.0
-angular_velocity_max = 50.0
-angle_min = -360.0
-angle_max = 360.0
-scale_amount_min = 0.15
-scale_amount_max = 0.25
-scale_amount_curve = SubResource("Curve_idwmm")
-color = Color(0.35906857, 0.35906935, 0.35906878, 1)
-color_ramp = SubResource("Gradient_1v5w0")
-anim_offset_max = 1.0
 
 [node name="vfx_fuego_tiempo" type="CPUParticles2D" parent="CoordinadorLloreria/vfx"]
 z_index = -1
@@ -351,15 +289,31 @@ color = Color(0.8727137, 0.8727137, 0.8727137, 1)
 color_ramp = SubResource("Gradient_4o5oj")
 anim_offset_max = 1.0
 
-[node name="vfx_ganadore" parent="CoordinadorLloreria/vfx" instance=ExtResource("10_scpd7")]
-z_index = -1
-position = Vector2(2324, -90)
+[node name="Cebollas" type="Node" parent="CoordinadorLloreria"]
 
-[node name="Charco_Glow" type="Sprite2D" parent="CoordinadorLloreria/vfx"]
-texture_repeat = 1
-material = SubResource("ShaderMaterial_b8sa5")
-position = Vector2(2407, 681)
-texture = SubResource("CompressedTexture2D_al5xv")
+[node name="Pollo" type="Sprite2D" parent="CoordinadorLloreria/Cebollas"]
+z_index = -1
+position = Vector2(-366.00003, -71.999985)
+scale = Vector2(0.07999999, 0.07999999)
+texture = ExtResource("24_l71im")
+
+[node name="CebaRoja" type="Sprite2D" parent="CoordinadorLloreria/Cebollas"]
+z_index = -1
+position = Vector2(-193, -102)
+scale = Vector2(0.089999996, 0.089999996)
+texture = ExtResource("26_4e4ub")
+
+[node name="CebaVerde" type="Sprite2D" parent="CoordinadorLloreria/Cebollas"]
+z_index = -1
+position = Vector2(-186, 86)
+scale = Vector2(0.09000001, 0.09000001)
+texture = ExtResource("27_x6dym")
+
+[node name="CebaBlanca" type="Sprite2D" parent="CoordinadorLloreria/Cebollas"]
+z_index = -1
+position = Vector2(-380.00006, 87.999985)
+scale = Vector2(0.08999999, 0.08999999)
+texture = ExtResource("25_1hxcf")
 
 [connection signal="timeout" from="CoordinadorLloreria/Temporizador" to="CoordinadorLloreria" method="_on_temporizador_timeout"]
 [connection signal="timeout" from="CoordinadorLloreria/Tick" to="CoordinadorLloreria" method="_on_tick_timeout"]
