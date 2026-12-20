@@ -138,7 +138,7 @@ func failed():
     MainCat.texture = sad_cats[mainCatStyle]
     sound_fail.play()
 
-func move_cats():
+func move_cats(remaining_cats:int):
     await get_tree().create_timer(0.5).timeout
 
     MainCat.texture = happy_cats[mainCatStyle]
@@ -186,6 +186,15 @@ func move_cats():
     
     SmallCatDummy.position = smallCatDummyPosition
     SmallCatDummy.rotation = 0.0
+    
+    if remaining_cats < 4:
+        SmallCatDummy.visible = false
+        
+    if  remaining_cats <3:
+        SmallCat2.visible = false
+    
+    if remaining_cats <2: 
+        SmallCat1.visible = false
     
 func _wobble_cats(progress: float) -> void:
     var envelope := sin(progress * PI)

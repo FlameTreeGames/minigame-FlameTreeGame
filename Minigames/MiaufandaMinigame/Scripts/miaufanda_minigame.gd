@@ -62,7 +62,7 @@ func OnMinigameStarted() -> void:
     background_music.play()
     InputController.playerButtonPressed.connect(_playerButtonIsPressed)
     InputController.playerButtonReleased.connect(_playerButtonIsReleased)
-
+    $Snow.visible = true
     for player in PlayersController.GetCurrentPlayersIds():
         started_pressing_time[player] = 0
         players_to_positions[player] = PlayerSequencePosition.new(player)

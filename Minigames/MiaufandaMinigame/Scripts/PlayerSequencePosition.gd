@@ -1,7 +1,7 @@
 class_name PlayerSequencePosition
 
 signal player_won(player:int)
-signal cat_finished()
+signal cat_finished(remaining_cats: int)
 signal start_sequence(sequence:Array[CatSequence.PressType])
 signal complete_press(press_position:int)
 signal complete_sequence()
@@ -43,15 +43,17 @@ func next_position(cat_queue: CatQueue):
 
     if sequence_position == cat_queue.queue[cat_position].sequences.size():
         print("  Gato %d completado" % (cat_position + 1))
-        cat_finished.emit()
         cat_position += 1
+        cat_finished.emit(cat_queue.queue.size() - cat_position)
         sequence_position = 0
+        
+    if has_sequence_completed:
+        complete_sequence.emit()
 
     if cat_position == cat_queue.queue.size():
         print("Se hiso la ganasión")
         player_won.emit(player)
     elif has_sequence_completed:
-        complete_sequence.emit()
         set_wait_for_view()
         start_sequence.emit(cat_queue.queue[cat_position].sequences[sequence_position].press_sequence)
     

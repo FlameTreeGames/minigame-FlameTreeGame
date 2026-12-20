@@ -79,24 +79,28 @@ grow_vertical = 2
 texture = ExtResource("2_ahyn1")
 
 [node name="MainCat" type="Sprite2D" parent="Control" unique_id=1096041407]
+z_index = 5
 material = ExtResource("36_w2chi")
 position = Vector2(787, 339)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_iwn4i")
 
 [node name="Small Cat 1" type="Sprite2D" parent="Control" unique_id=939284402]
+z_index = 5
 material = ExtResource("36_w2chi")
 position = Vector2(373, 416)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_iwn4i")
 
 [node name="Small Cat 2" type="Sprite2D" parent="Control" unique_id=2093454415]
+z_index = 5
 material = ExtResource("36_w2chi")
 position = Vector2(161, 416)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("4_0pjdb")
 
 [node name="Small Cat (Dummy)" type="Sprite2D" parent="Control" unique_id=436886486]
+z_index = 5
 material = ExtResource("36_w2chi")
 position = Vector2(-80.999985, 409)
 scale = Vector2(0.4, 0.4)
