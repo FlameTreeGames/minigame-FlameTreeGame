@@ -8,7 +8,19 @@ extends Control
 
 
 func _on_players_manager_new_player_mult(multiplier: float, playerId: int) -> void:
-	multiplier_labels[playerId].text = "x" + str(multiplier)
+	var frame: int
+	match multiplier:
+		1.0:
+			frame = 1
+		1.5:
+			frame = 2
+		2.0:
+			frame = 3
+		3.0:
+			frame = 4
+		_:
+			frame = 0
+	multiplier_labels[playerId].frame = frame
 
 func _on_pezdetes_minigame_game_starts(activePlayerIds: Array[int]) -> void:
 	for id in activePlayerIds:
@@ -16,4 +28,4 @@ func _on_pezdetes_minigame_game_starts(activePlayerIds: Array[int]) -> void:
 		score_labels[id].visible = true
 
 func _on_players_manager_new_player_score(score: float, playerId: int) -> void:
-	score_labels[playerId].text = str(score)
+	score_labels[playerId].text = str(int(score))

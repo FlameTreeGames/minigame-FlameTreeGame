@@ -7,13 +7,42 @@
 [ext_resource type="PackedScene" uid="uid://crbsj1ulf4gkx" path="res://Minigames/Pezdetes/Scenes/GachasPlayer.tscn" id="5_64dwl"]
 [ext_resource type="Script" uid="uid://ds7pqe3cq56xy" path="res://Minigames/Pezdetes/Scripts/multiplier_labels.gd" id="5_kknu2"]
 [ext_resource type="PackedScene" uid="uid://dc5bcxkv13s8t" path="res://Minigames/Pezdetes/Scenes/lobster.tscn" id="5_lcdo6"]
+[ext_resource type="Texture2D" uid="uid://bko7tbcuq633v" path="res://Minigames/Pezdetes/Sprites/Numbers/0-0.png" id="6_05nln"]
 [ext_resource type="Shader" uid="uid://cu258cbu0su3w" path="res://Minigames/Pezdetes/waterShaderBackground.gdshader" id="7_neoth"]
+[ext_resource type="Texture2D" uid="uid://bywwp6uwvujo4" path="res://Minigames/Pezdetes/Sprites/Numbers/1-0.png" id="7_un6wu"]
+[ext_resource type="Texture2D" uid="uid://dx5olkodfrppd" path="res://Minigames/Pezdetes/Sprites/Numbers/1-5.png" id="8_uox3q"]
+[ext_resource type="Texture2D" uid="uid://jvyvosj7g6ay" path="res://Minigames/Pezdetes/Sprites/Numbers/2-0.png" id="9_in3aa"]
 [ext_resource type="AudioStream" uid="uid://c2gjg6keha4jy" path="res://Minigames/Pezdetes/Sounds/leo_music.mp3" id="9_kknu2"]
+[ext_resource type="Texture2D" uid="uid://dl2yvkui53h65" path="res://Minigames/Pezdetes/Sprites/Numbers/3-0.png" id="10_jybbd"]
+[ext_resource type="FontFile" uid="uid://54caqu4lcx4j" path="res://Minigames/Pezdetes/sharkheavyabc.ttf" id="11_un6wu"]
 
 [sub_resource type="Resource" id="Resource_gmbbq"]
 script = ExtResource("2_o6ni8")
 minigameName = "Pezdetes"
 metadata/_custom_type_script = "uid://drgtpugs7dwxs"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vyua3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_05nln")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_un6wu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_uox3q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_in3aa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jybbd")
+}],
+"loop": 1,
+"name": &"multipliers",
+"speed": 5.0
+}]
 
 [sub_resource type="Gradient" id="Gradient_kknu2"]
 colors = PackedColorArray(0, 0.17098561, 0.2957589, 1, 0, 0.7924106, 1, 1)
@@ -111,44 +140,93 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Label1" type="Label" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=1724705525]
-layout_mode = 0
-offset_left = 439.0
-offset_top = 446.0
-offset_right = 542.0
-offset_bottom = 533.0
-theme_override_font_sizes/font_size = 45
-text = "x1.0"
+[node name="multiplier1" type="AnimatedSprite2D" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=1567168238]
+modulate = Color(0.8117647, 1, 1, 1)
+position = Vector2(246.99998, 432)
+rotation = -0.5235988
+scale = Vector2(0.095171645, 0.07453708)
+sprite_frames = SubResource("SpriteFrames_vyua3")
+animation = &"multipliers"
+frame = 1
+frame_progress = 0.56390554
 
-[node name="Label2" type="Label" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=2111447350]
-visible = false
-layout_mode = 0
-offset_left = 709.0
-offset_top = 578.0
-offset_right = 911.0
-offset_bottom = 718.0
-theme_override_font_sizes/font_size = 45
-text = "x1.0"
+[node name="Label" type="Label" parent="CanvasLayer/Labels/MultiplierLabels/multiplier1" unique_id=2093035373]
+offset_left = -948.52246
+offset_top = -451.3674
+offset_right = -520.52246
+offset_bottom = 607.63257
+theme_override_colors/font_color = Color(0.6866236, 0.68662363, 0.6866236, 1)
+theme_override_constants/outline_size = 130
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 1025
+text = "x"
+metadata/_edit_use_anchors_ = true
 
-[node name="Label3" type="Label" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=1511516870]
-visible = false
-layout_mode = 0
-offset_left = 1177.0
-offset_top = 578.0
-offset_right = 1344.0
-offset_bottom = 684.0
-theme_override_font_sizes/font_size = 45
-text = "x1.0"
+[node name="multiplier2" type="AnimatedSprite2D" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=637909874]
+modulate = Color(0.32156864, 1, 0.58431375, 1)
+position = Vector2(784, 555)
+rotation = 0.5235988
+scale = Vector2(0.095171645, 0.07453708)
+sprite_frames = SubResource("SpriteFrames_vyua3")
+animation = &"multipliers"
+frame = 1
+frame_progress = 0.56390554
 
-[node name="Label4" type="Label" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=1127211394]
-visible = false
-layout_mode = 0
-offset_left = 1500.0
-offset_top = 450.0
-offset_right = 1626.0
-offset_bottom = 537.0
-theme_override_font_sizes/font_size = 45
-text = "x1.0"
+[node name="Label" type="Label" parent="CanvasLayer/Labels/MultiplierLabels/multiplier2" unique_id=24197742]
+offset_left = -948.52246
+offset_top = -451.3674
+offset_right = -520.52246
+offset_bottom = 607.63257
+theme_override_colors/font_color = Color(0.6866236, 0.68662363, 0.6866236, 1)
+theme_override_constants/outline_size = 130
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 1025
+text = "x"
+metadata/_edit_use_anchors_ = true
+
+[node name="multiplier3" type="AnimatedSprite2D" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=252702337]
+modulate = Color(1, 1, 0.3764706, 1)
+position = Vector2(1136.0001, 554.99994)
+rotation = -0.5235988
+scale = Vector2(0.095171645, 0.07453708)
+sprite_frames = SubResource("SpriteFrames_vyua3")
+animation = &"multipliers"
+frame = 1
+frame_progress = 0.56390554
+
+[node name="Label" type="Label" parent="CanvasLayer/Labels/MultiplierLabels/multiplier3" unique_id=154004069]
+offset_left = -948.52246
+offset_top = -451.3674
+offset_right = -520.52246
+offset_bottom = 607.63257
+theme_override_colors/font_color = Color(0.6866236, 0.68662363, 0.6866236, 1)
+theme_override_constants/outline_size = 130
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 1025
+text = "x"
+metadata/_edit_use_anchors_ = true
+
+[node name="multiplier4" type="AnimatedSprite2D" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=1201624988]
+modulate = Color(1, 0.63529414, 0.7254902, 1)
+position = Vector2(1648, 423.99997)
+rotation = 0.5235988
+scale = Vector2(0.095171645, 0.07453708)
+sprite_frames = SubResource("SpriteFrames_vyua3")
+animation = &"multipliers"
+frame = 1
+frame_progress = 0.56390554
+
+[node name="Label" type="Label" parent="CanvasLayer/Labels/MultiplierLabels/multiplier4" unique_id=992617108]
+offset_left = -948.52246
+offset_top = -451.3674
+offset_right = -520.52246
+offset_bottom = 607.63257
+theme_override_colors/font_color = Color(0.6866236, 0.68662363, 0.6866236, 1)
+theme_override_constants/outline_size = 130
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 1025
+text = "x"
+metadata/_edit_use_anchors_ = true
 
 [node name="ScoreLabels" type="Control" parent="CanvasLayer/Labels" unique_id=901320268]
 anchors_preset = 0
@@ -156,49 +234,53 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Label1" type="Label" parent="CanvasLayer/Labels/ScoreLabels" unique_id=1431982992]
-visible = false
 layout_mode = 0
-offset_left = 289.0
+offset_left = 272.0
 offset_top = 832.0
-offset_right = 451.0
+offset_right = 434.0
 offset_bottom = 1162.0
-theme_override_font_sizes/font_size = 45
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 90
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="CanvasLayer/Labels/ScoreLabels" unique_id=1031035910]
-visible = false
+[node name="Label2" type="Label" parent="CanvasLayer/Labels/ScoreLabels" unique_id=661545399]
 layout_mode = 0
-offset_left = 467.0
-offset_top = 912.0
-offset_right = 1079.0
-offset_bottom = 1140.0
-theme_override_font_sizes/font_size = 45
+offset_left = 712.0
+offset_top = 832.0
+offset_right = 874.0
+offset_bottom = 1162.0
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 90
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label3" type="Label" parent="CanvasLayer/Labels/ScoreLabels" unique_id=1092043982]
-visible = false
+[node name="Label3" type="Label" parent="CanvasLayer/Labels/ScoreLabels" unique_id=473359860]
 layout_mode = 0
-offset_left = 1008.0
-offset_top = 968.0
-offset_right = 1156.0
-offset_bottom = 1099.0
-theme_override_font_sizes/font_size = 45
+offset_left = 1048.0
+offset_top = 832.0
+offset_right = 1210.0
+offset_bottom = 1162.0
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 90
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label4" type="Label" parent="CanvasLayer/Labels/ScoreLabels" unique_id=647780252]
-visible = false
+[node name="Label4" type="Label" parent="CanvasLayer/Labels/ScoreLabels" unique_id=595527820]
 layout_mode = 0
-offset_left = 1375.0
-offset_top = 895.0
-offset_right = 1581.0
-offset_bottom = 1080.0
-theme_override_font_sizes/font_size = 45
+offset_left = 1488.0
+offset_top = 832.0
+offset_right = 1650.0
+offset_bottom = 1162.0
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 90
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -213,34 +295,34 @@ script = ExtResource("3_45ass")
 
 [node name="Player1" parent="CanvasLayer/PlayersManager" unique_id=1754842317 instance=ExtResource("5_64dwl")]
 layout_mode = 0
-offset_left = 313.0
-offset_top = 645.0
-offset_right = 313.0
-offset_bottom = 645.0
+offset_left = 320.0
+offset_top = 640.0
+offset_right = 320.0
+offset_bottom = 640.0
 
 [node name="Player2" parent="CanvasLayer/PlayersManager" unique_id=1014521436 instance=ExtResource("5_64dwl")]
 layout_mode = 0
-offset_left = 668.0
-offset_top = 802.0
-offset_right = 668.0
-offset_bottom = 802.0
+offset_left = 672.0
+offset_top = 768.0
+offset_right = 672.0
+offset_bottom = 768.0
 player_color = 1
 
 [node name="Player3" parent="CanvasLayer/PlayersManager" unique_id=2038213031 instance=ExtResource("5_64dwl")]
 layout_mode = 0
-offset_left = 1234.0
-offset_top = 806.0
-offset_right = 1234.0
-offset_bottom = 806.0
+offset_left = 1248.0
+offset_top = 768.0
+offset_right = 1248.0
+offset_bottom = 768.0
 scale = Vector2(-1, 1)
 player_color = 3
 
 [node name="Player4" parent="CanvasLayer/PlayersManager" unique_id=247614621 instance=ExtResource("5_64dwl")]
 layout_mode = 0
-offset_left = 1590.0
-offset_top = 638.0
-offset_right = 1590.0
-offset_bottom = 638.0
+offset_left = 1600.0
+offset_top = 640.0
+offset_right = 1600.0
+offset_bottom = 640.0
 scale = Vector2(-1, 1)
 player_color = 2
 
