@@ -5,11 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://0n7bmb0tgbp0" path="res://Minigames/MiaufandaMinigame/Sprites/cat_placeholder.png" id="2_iwn4i"]
 [ext_resource type="Material" uid="uid://ck5wgqc50xahq" path="res://Minigames/MiaufandaMinigame/Material/stiker_material.tres" id="2_j86k4"]
 [ext_resource type="Script" uid="uid://cbqvbtchpm5np" path="res://Minigames/MiaufandaMinigame/Scripts/SequenceHolder.gd" id="3_iwn4i"]
-[ext_resource type="Texture2D" uid="uid://dpdy67r5l2euu" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Brown/brown_base.png" id="3_s7tb7"]
+[ext_resource type="Texture2D" uid="uid://dpdy67r5l2euu" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Brown/brown_base.png" id="3_uj1ol"]
 [ext_resource type="Texture2D" uid="uid://dwso5wctrvmb8" path="res://Minigames/MiaufandaMinigame/Sprites/cat_base.png" id="4_0pjdb"]
-[ext_resource type="Texture2D" uid="uid://dfme2vkhote7s" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Calcetin/calcetin_base.png" id="4_w2chi"]
-[ext_resource type="Texture2D" uid="uid://0y6l6k1sjpxp" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Calico/calico_base.png" id="5_40cvj"]
-[ext_resource type="Texture2D" uid="uid://c7wpwksym4pxm" path="res://Minigames/MiaufandaMinigame/Sprites/icon.png" id="6_lrwam"]
+[ext_resource type="Texture2D" uid="uid://dfme2vkhote7s" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Calcetin/calcetin_base.png" id="4_j5jks"]
+[ext_resource type="Texture2D" uid="uid://0y6l6k1sjpxp" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Calico/calico_base.png" id="5_fcps8"]
+[ext_resource type="Texture2D" uid="uid://xdlahaiotdxk" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/LBrown/lbrown_base.png" id="6_64w3t"]
 [ext_resource type="Texture2D" uid="uid://dkb60564nds82" path="res://Minigames/MiaufandaMinigame/Sprites/cartonsito.png" id="6_r7gpj"]
 [ext_resource type="Texture2D" uid="uid://xdlahaiotdxk" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/LBrown/lbrown_base.png" id="6_uj1ol"]
 [ext_resource type="Texture2D" uid="uid://chhbty4kgfeoh" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Micha/micha_base.png" id="7_j5jks"]
@@ -54,10 +54,10 @@ script = ExtResource("1_3kg38")
 mainCatOutOfBoundsPosition = Vector2(1207, 317)
 move_cats_duration = 1.0
 sticker_mat = ExtResource("2_j86k4")
-normal_cats = Array[Texture2D]([ExtResource("3_s7tb7"), ExtResource("4_w2chi"), ExtResource("5_40cvj"), ExtResource("6_uj1ol"), ExtResource("7_j5jks"), ExtResource("8_fcps8"), ExtResource("9_64w3t"), ExtResource("10_fc54c")])
-sad_cats = Array[Texture2D]([ExtResource("11_f651p"), ExtResource("12_80opr"), ExtResource("13_cvvba"), ExtResource("14_srfwb"), ExtResource("15_8nsuq"), ExtResource("16_rw8s1"), ExtResource("17_n44rf"), ExtResource("18_stcae")])
-happy_cats = Array[Texture2D]([ExtResource("19_u4vb0"), ExtResource("20_jy3ul"), ExtResource("21_lcga7"), ExtResource("22_cxh53"), ExtResource("23_f13c5"), ExtResource("24_3ydxb"), ExtResource("25_h8024"), ExtResource("26_exhy0")])
-askings_cats = Array[Texture2D]([ExtResource("27_eh2vt"), ExtResource("28_fkfhd"), ExtResource("29_mhpp6"), ExtResource("30_8n454"), ExtResource("31_055g4"), ExtResource("32_1adct"), ExtResource("33_5cma2"), ExtResource("34_6ecmo")])
+normal_cats = Array[Texture2D]([ExtResource("3_uj1ol"), ExtResource("4_j5jks"), ExtResource("5_fcps8"), ExtResource("6_64w3t"), ExtResource("7_fc54c"), ExtResource("8_f651p"), ExtResource("9_80opr"), ExtResource("10_cvvba")])
+sad_cats = Array[Texture2D]([ExtResource("11_srfwb"), ExtResource("12_8nsuq"), ExtResource("13_rw8s1"), ExtResource("14_n44rf"), ExtResource("15_stcae"), ExtResource("16_u4vb0"), ExtResource("17_jy3ul"), ExtResource("18_lcga7")])
+happy_cats = Array[Texture2D]([ExtResource("19_cxh53"), ExtResource("20_f13c5"), ExtResource("21_3ydxb"), ExtResource("22_h8024"), ExtResource("23_exhy0"), ExtResource("24_eh2vt"), ExtResource("25_fkfhd"), ExtResource("26_mhpp6")])
+askings_cats = Array[Texture2D]([ExtResource("27_8n454"), ExtResource("28_055g4"), ExtResource("29_1adct"), ExtResource("30_5cma2"), ExtResource("31_6ecmo"), ExtResource("32_dliur"), ExtResource("33_8c7up"), ExtResource("34_wyna0")])
 
 [node name="Control" type="Control" parent="." unique_id=2096182582]
 clip_contents = true
@@ -107,10 +107,10 @@ texture = ExtResource("4_0pjdb")
 position = Vector2(354, 122)
 rotation = -0.04363323
 script = ExtResource("3_iwn4i")
-dot_sprite = SubResource("CompressedTexture2D_iwn4i")
-dash_sprite = SubResource("CompressedTexture2D_ahyn1")
-dot_sprite_pressed = ExtResource("6_lrwam")
-dash_sprite_pressed = ExtResource("6_lrwam")
+dot_sprite = ExtResource("7_nmyt1")
+dash_sprite = ExtResource("8_nmyt1")
+dot_sprite_pressed = ExtResource("7_243cn")
+dash_sprite_pressed = ExtResource("8_wm5x3")
 spacing = 150.0
 
 [node name="Cardboard" type="Sprite2D" parent="Control/Sequence holder" unique_id=741172418]

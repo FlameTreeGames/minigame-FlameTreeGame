@@ -6,28 +6,10 @@ var press_threshold = 200
 var players_to_positions: Dictionary[int, PlayerSequencePosition] = {}
 
 var PlayerViewPrefab = preload("res://Minigames/MiaufandaMinigame/player_view.tscn")
+var player_to_color: Array[String] = ["blue", "green", "yellow", "pink"]
 
 # Demo
-var cat_sequence: CatQueue = CatQueue.new([
-    # Gato 1: dos secuencias
-    Cat.new([
-        CatSequence.new([CatSequence.PressType.LONG, CatSequence.PressType.LONG]),
-    ]),
-      Cat.new([
-        CatSequence.new([CatSequence.PressType.SHORT, CatSequence.PressType.SHORT]),
-    ]),
-
-    # Gato 2: una secuencia
-    Cat.new([
-        CatSequence.new([CatSequence.PressType.LONG, CatSequence.PressType.SHORT, CatSequence.PressType.LONG, CatSequence.PressType.SHORT]),
-    ]),
-    # Gato 3: tres secuencias
-    Cat.new([
-        CatSequence.new([CatSequence.PressType.SHORT]),
-        CatSequence.new([CatSequence.PressType.LONG, CatSequence.PressType.LONG]),
-        CatSequence.new([CatSequence.PressType.SHORT, CatSequence.PressType.LONG, CatSequence.PressType.SHORT]),
-    ]),
-])
+var cat_sequence: CatQueue = CatQueueGenerator.new().generate_cat_queue()
 
 
 
@@ -62,7 +44,7 @@ func _playerButtonIsReleased(player_id: int) -> void:
 
     var player_press_type: CatSequence.PressType = CatSequence.PressType.LONG if time_pressed > press_threshold else CatSequence.PressType.SHORT
 
-    var expected_press_type : CatSequence.PressType = cat_sequence.get_current_press_type(players_to_positions[player_id])
+    var expected_press_type: CatSequence.PressType = cat_sequence.get_current_press_type(players_to_positions[player_id])
 
     if player_press_type == expected_press_type:
         print("J%d OK: %s" % [player_id, CatSequence.PressType.keys()[player_press_type]])
@@ -86,7 +68,7 @@ func OnMinigameStarted() -> void:
         var y_base_position: int = 275
 
         if player % 2 == 1:
-            x_base_position+= 960
+            x_base_position += 960
 
         if player > 1:
             y_base_position += 540
@@ -94,6 +76,10 @@ func OnMinigameStarted() -> void:
         var view: PlayerView = PlayerViewPrefab.instantiate()
         view.position = Vector2(x_base_position, y_base_position)
         add_child(view)
+
+        var color: String = player_to_color[player]
+        view.sequenceHolder.dot_sprite = load("res://Minigames/MiaufandaMinigame/Sprites/Presses/Dots/dot_idle_%s.png" % color)
+        view.sequenceHolder.dash_sprite = load("res://Minigames/MiaufandaMinigame/Sprites/Presses/Dashes/dash_idle_%s.png" % color)
 
         players_to_positions[player].cat_finished.connect(view.move_cats)
         players_to_positions[player].start_sequence.connect(view.sequenceHolder.display_sequence)

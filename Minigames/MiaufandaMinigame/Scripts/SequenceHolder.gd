@@ -9,11 +9,21 @@ extends Node2D
 
 signal new_sequence_animation_complete()
 
-@export var dot_scale_vector:Vector2 = Vector2(0.5, 0.5)
-@export var dash_scale_vector:Vector2 = Vector2(1, 0.5)
+@export var dot_scale_vector:Vector2 = Vector2(0.7, 0.7)
+@export var dash_scale_vector:Vector2 = Vector2(1, 1)
 
 @onready var sequenceNode: Node2D = $Sequence
 var press_tween: Tween
+
+@export var shake_strength: float = 12.0
+@export var shake_steps: int = 5   
+@export var shake_step_time: float = 0.05
+
+var shake_tween: Tween
+var original_position: Vector2
+
+func _ready():
+    original_position = self.position
 
 func display_sequence(sequence:Array[CatSequence.PressType]):
     if press_tween and press_tween.is_running():
@@ -50,7 +60,9 @@ func complete_press(press_position:int):
         .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func reset_pressed():
+    fail_animation()
     if press_tween: press_tween.kill()
+    
     for node in sequenceNode.get_children():
         if node.texture == dot_sprite_pressed:
             node.texture = dot_sprite
@@ -61,6 +73,16 @@ func reset_pressed():
         elif node.texture == dash_sprite:
             node.scale = dash_scale_vector
         
-            
+func fail_animation():
+    if shake_tween: shake_tween.kill()
+    self.position = original_position
+
+    shake_tween = create_tween()
+    for i in shake_steps:
+        var direction := 1.0 if i % 2 == 0 else -1.0
+        var strength := shake_strength * (1.0 - float(i) / shake_steps)
+        shake_tween.tween_property(self, "position:x", original_position.x + direction * strength, shake_step_time)
+    shake_tween.tween_property(self, "position:x", original_position.x, shake_step_time)
+    
         
     
