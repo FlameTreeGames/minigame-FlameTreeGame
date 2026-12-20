@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://6berndosq2t5"]
+
+[ext_resource type="Script" uid="uid://c54k558sgc2fp" path="res://Scripts/RandomSpawner.gd" id="1_cj5ll"]
+[ext_resource type="PackedScene" uid="uid://c056q2msc20v4" path="res://Scenes/auxuliarSprites/falldownBase.tscn" id="2_f0750"]
+[ext_resource type="Script" uid="uid://8hel1bgv7ukf" path="res://Scripts/QueueSystem.gd" id="3_3ls55"]
+[ext_resource type="Texture2D" uid="uid://bu78d0hoys3qb" path="res://Assets/fondoJAM_kra_imported_files/serpentina2.png" id="3_lllli"]
+[ext_resource type="Texture2D" uid="uid://kvnfuigkdthp" path="res://Assets/fondoJAM_kra_imported_files/serpentina3.png" id="4_r61t3"]
+[ext_resource type="Texture2D" uid="uid://ksr6nmwofonl" path="res://Assets/fondoJAM_kra_imported_files/serpentina5.png" id="5_0q88m"]
+
+[sub_resource type="GDScript" id="GDScript_tq12k"]
+script/source = "extends Node2D
+
+func start_spawning():
+	$ReferenceRect.startSpawning()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ua1u"]
+size = Vector2(15000, 100)
+
+[node name="Foreground" type="Node2D" unique_id=82179227]
+script = SubResource("GDScript_tq12k")
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=2084126201 node_paths=PackedStringArray("runtimePool", "SpritePool")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -672.0
+offset_top = -366.0
+offset_right = 811.57495
+offset_bottom = -346.75
+grow_horizontal = 2
+script = ExtResource("1_cj5ll")
+class_to_spawn = ExtResource("2_f0750")
+texture_to_spawn = Array[CompressedTexture2D]([ExtResource("3_lllli"), ExtResource("4_r61t3"), ExtResource("5_0q88m")])
+runtimePool = NodePath("RuntimePool")
+SpritePool = NodePath("SpritePool")
+
+[node name="RuntimePool" type="Node2D" parent="ReferenceRect" unique_id=968796721]
+position = Vector2(434.25, 251)
+
+[node name="SpritePool" type="Node2D" parent="ReferenceRect" unique_id=673643834]
+position = Vector2(434.25, 251)
+
+[node name="QueueDetection" type="Area2D" parent="." unique_id=2146071073 node_paths=PackedStringArray("SpritePool")]
+position = Vector2(0, 1185)
+script = ExtResource("3_3ls55")
+SpritePool = NodePath("../ReferenceRect/SpritePool")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="QueueDetection" unique_id=2093502329]
+position = Vector2(0, 268.5)
+shape = SubResource("RectangleShape2D_1ua1u")

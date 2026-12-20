@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://chiyp2wqja6j0"]
+
+[ext_resource type="Texture2D" uid="uid://f455mdlhu0n5" path="res://Assets/fondoJAM_kra_imported_files/front wall.png" id="1_vsnxj"]
+[ext_resource type="Texture2D" uid="uid://wdthtdf7berm" path="res://Assets/fondoJAM_kra_imported_files/cartel3.png" id="2_ux8m6"]
+[ext_resource type="Texture2D" uid="uid://p6smglkkjbnb" path="res://Assets/fondoJAM_kra_imported_files/floor.png" id="3_6o40w"]
+[ext_resource type="Texture2D" uid="uid://4c8y8tg5rau1" path="res://Assets/fondoJAM_kra_imported_files/alfombra.png" id="4_rl5y7"]
+[ext_resource type="Texture2D" uid="uid://bbisxywkcswqi" path="res://Assets/fondoJAM_kra_imported_files/zocalo front wall.png" id="5_0yj1y"]
+[ext_resource type="Texture2D" uid="uid://b3piqdbe01pag" path="res://Assets/fondoJAM_kra_imported_files/left wall.png" id="6_tsn0i"]
+[ext_resource type="Texture2D" uid="uid://c5n7wx65dda4b" path="res://Assets/fondoJAM_kra_imported_files/zocalo left wall.png" id="7_4yqjk"]
+[ext_resource type="Texture2D" uid="uid://byrudxkt0vsqi" path="res://Assets/fondoJAM_kra_imported_files/cartel1.png" id="8_ptkca"]
+[ext_resource type="Texture2D" uid="uid://cdfxxjlevju51" path="res://Assets/fondoJAM_kra_imported_files/box1.png" id="9_kat5y"]
+[ext_resource type="Texture2D" uid="uid://d12dsx122rxes" path="res://Assets/fondoJAM_kra_imported_files/box 2.png" id="10_5n1fn"]
+[ext_resource type="Texture2D" uid="uid://bdcuoqntprmk0" path="res://Assets/fondoJAM_kra_imported_files/right wall.png" id="11_m0voo"]
+[ext_resource type="Texture2D" uid="uid://few1rwcvyx3v" path="res://Assets/fondoJAM_kra_imported_files/zocalo right wall.png" id="12_phn1u"]
+[ext_resource type="Texture2D" uid="uid://bag47pd2almjs" path="res://Assets/fondoJAM_kra_imported_files/cartel2.png" id="13_wick6"]
+[ext_resource type="Texture2D" uid="uid://bu4m6q806vaa" path="res://Assets/fondoJAM_kra_imported_files/gorro.png" id="14_6fklr"]
+[ext_resource type="Texture2D" uid="uid://dnlyilvbjagff" path="res://Assets/fondoJAM_kra_imported_files/box3.png" id="15_u877t"]
+[ext_resource type="Texture2D" uid="uid://dhauabhqaqrn0" path="res://Assets/fondoJAM_kra_imported_files/box4.png" id="16_i8jxw"]
+[ext_resource type="Texture2D" uid="uid://dscqv8vl8km6g" path="res://Assets/fondoJAM_kra_imported_files/box5.png" id="17_lxrq6"]
+[ext_resource type="Texture2D" uid="uid://cw5apnocij3ny" path="res://Assets/fondoJAM_kra_imported_files/ceiling.png" id="18_58owv"]
+[ext_resource type="Texture2D" uid="uid://cgfqodvdsse2s" path="res://Assets/fondoJAM_kra_imported_files/happy birthday.png" id="19_chu0d"]
+[ext_resource type="Texture2D" uid="uid://cm3vgrqe6jl4k" path="res://Assets/fondoJAM_kra_imported_files/globo1.png" id="20_8l4qh"]
+[ext_resource type="Texture2D" uid="uid://dgpsv383d7wj2" path="res://Assets/fondoJAM_kra_imported_files/Globo2.png" id="21_4ctbh"]
+[ext_resource type="Texture2D" uid="uid://kvnfuigkdthp" path="res://Assets/fondoJAM_kra_imported_files/serpentina3.png" id="23_bgp0a"]
+[ext_resource type="Texture2D" uid="uid://ksr6nmwofonl" path="res://Assets/fondoJAM_kra_imported_files/serpentina5.png" id="24_kt1nd"]
+
+[sub_resource type="Shader" id="Shader_wi0l6"]
+code = "
+shader_type canvas_item;
+
+uniform sampler2D screen_texture : 
+    hint_screen_texture, repeat_disable, filter_linear;
+
+uniform float blur_size : hint_range(0.0, 10.0) = 3.0;
+
+void fragment() {
+    vec2 pixel_size = SCREEN_PIXEL_SIZE * blur_size;
+
+    vec4 color = vec4(0.0);
+
+    for (int x = -2; x <= 2; x++) {
+        for (int y = -2; y <= 2; y++) {
+            vec2 offset = vec2(float(x), float(y)) * pixel_size;
+            color += texture(screen_texture, SCREEN_UV + offset);
+        }
+    }
+
+    COLOR = color / 25.0;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lcokh"]
+shader = SubResource("Shader_wi0l6")
+shader_parameter/blur_size = 0.4770000226575
+
+[node name="fondoJAM" type="Node2D" unique_id=167078838]
+
+[node name="front wall" type="Sprite2D" parent="." unique_id=1713114745]
+position = Vector2(400, 250)
+texture = ExtResource("1_vsnxj")
+
+[node name="cartel3" type="Sprite2D" parent="." unique_id=1024713053]
+position = Vector2(433, 152.5)
+texture = ExtResource("2_ux8m6")
+
+[node name="floor" type="Sprite2D" parent="." unique_id=1361149257]
+position = Vector2(400, 391.5)
+texture = ExtResource("3_6o40w")
+
+[node name="alfombra" type="Sprite2D" parent="." unique_id=1007718690]
+position = Vector2(399, 410)
+texture = ExtResource("4_rl5y7")
+
+[node name="Control" type="Control" parent="." unique_id=1579529589]
+custom_minimum_size = Vector2(798.92, 952.99)
+propagate_maximum_size = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -295.0
+offset_right = 801.92
+offset_bottom = 657.99
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1374189586]
+material = SubResource("ShaderMaterial_lcokh")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="zocalo front wall" type="Sprite2D" parent="." unique_id=1194017615]
+position = Vector2(401.5, 273)
+texture = ExtResource("5_0yj1y")
+
+[node name="left wall" type="Sprite2D" parent="." unique_id=192446672]
+position = Vector2(74, 247)
+texture = ExtResource("6_tsn0i")
+
+[node name="zocalo left wall" type="Sprite2D" parent="." unique_id=86695291]
+position = Vector2(75.5, 367)
+texture = ExtResource("7_4yqjk")
+
+[node name="cartel1" type="Sprite2D" parent="." unique_id=1320152177]
+position = Vector2(46, 170.5)
+texture = ExtResource("8_ptkca")
+
+[node name="box1" type="Sprite2D" parent="." unique_id=1740866469]
+position = Vector2(192.5, 301.5)
+texture = ExtResource("9_kat5y")
+
+[node name="box 2" type="Sprite2D" parent="." unique_id=1688182923]
+position = Vector2(101, 390.5)
+texture = ExtResource("10_5n1fn")
+
+[node name="right wall" type="Sprite2D" parent="." unique_id=2081743952]
+position = Vector2(400.5, 247)
+texture = ExtResource("11_m0voo")
+
+[node name="zocalo right wall" type="Sprite2D" parent="." unique_id=2085164030]
+position = Vector2(454.5, 370)
+texture = ExtResource("12_phn1u")
+
+[node name="cartel2" type="Sprite2D" parent="." unique_id=1468915531]
+position = Vector2(757, 127)
+texture = ExtResource("13_wick6")
+
+[node name="gorro" type="Sprite2D" parent="." unique_id=586624828]
+position = Vector2(680, 419)
+texture = ExtResource("14_6fklr")
+
+[node name="box3" type="Sprite2D" parent="." unique_id=565858228]
+position = Vector2(661.5, 265.5)
+texture = ExtResource("15_u877t")
+
+[node name="box4" type="Sprite2D" parent="." unique_id=240069315]
+position = Vector2(320, 304)
+texture = ExtResource("16_i8jxw")
+
+[node name="box5" type="Sprite2D" parent="." unique_id=1948303388]
+position = Vector2(518, 309)
+texture = ExtResource("17_lxrq6")
+
+[node name="ceiling" type="Sprite2D" parent="." unique_id=1506989100]
+position = Vector2(399, 37)
+texture = ExtResource("18_58owv")
+
+[node name="happy birthday" type="Sprite2D" parent="." unique_id=703941090]
+position = Vector2(414.5, 115)
+texture = ExtResource("19_chu0d")
+
+[node name="globo1" type="Sprite2D" parent="." unique_id=119120696]
+position = Vector2(722, 206.5)
+texture = ExtResource("20_8l4qh")
+
+[node name="Globo2" type="Sprite2D" parent="." unique_id=643010737]
+position = Vector2(94.5, 208.5)
+texture = ExtResource("21_4ctbh")
+
+[node name="serpentina3" type="Sprite2D" parent="." unique_id=1863391166]
+position = Vector2(622, 370)
+texture = ExtResource("23_bgp0a")
+
+[node name="serpentina5" type="Sprite2D" parent="." unique_id=320896040]
+position = Vector2(238, 369)
+texture = ExtResource("24_kt1nd")

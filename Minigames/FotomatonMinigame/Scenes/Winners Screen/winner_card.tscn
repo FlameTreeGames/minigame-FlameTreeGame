@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://6l0cb2ii6tgo"]
+
+[ext_resource type="Script" uid="uid://b0mbhv1c8lsyl" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/winner_card.gd" id="1_dy60f"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a3t08"]
+load_path = "res://.godot/imported/user.png-8b9f49c790d20bbc593cc8b2ad85ed1d.ctex"
+
+[sub_resource type="LabelSettings" id="LabelSettings_ty0te"]
+font_size = 50
+
+[node name="Winner Card" type="ColorRect" unique_id=1115104252 node_paths=PackedStringArray("label")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.15686275, 0.40392157, 0.7490196, 1)
+script = ExtResource("1_dy60f")
+label = NodePath("Content/Label")
+
+[node name="Content" type="Control" parent="." unique_id=1934168939]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="User Icon" type="TextureRect" parent="Content" unique_id=2098050000]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.25
+anchor_top = 0.05
+anchor_right = 0.75
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0)
+texture = SubResource("CompressedTexture2D_a3t08")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Content" unique_id=1562150808]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.7
+grow_horizontal = 2
+grow_vertical = 2
+text = "PLAYER X"
+label_settings = SubResource("LabelSettings_ty0te")
+horizontal_alignment = 1
+vertical_alignment = 1

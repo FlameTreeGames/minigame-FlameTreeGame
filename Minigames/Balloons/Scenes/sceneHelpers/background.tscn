@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ch786ogypw6c5"]
+
+[ext_resource type="PackedScene" uid="uid://chiyp2wqja6j0" path="res://Scenes/MODS/fondo_jam.tscn" id="1_sn1xx"]
+
+[node name="Background" type="Node2D" unique_id=583871832]
+
+[node name="fondoJAM2" parent="." unique_id=167078838 instance=ExtResource("1_sn1xx")]

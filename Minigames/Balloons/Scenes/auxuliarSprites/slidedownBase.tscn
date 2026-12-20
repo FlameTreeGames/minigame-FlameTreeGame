@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cmsta0vcyb611"]
+
+[ext_resource type="Script" uid="uid://c4xj2rxg8aegd" path="res://Scripts/slidedownEffect.gd" id="1_r1a1y"]
+
+[node name="SlidedownBase" type="Node2D" unique_id=462186935]
+script = ExtResource("1_r1a1y")
