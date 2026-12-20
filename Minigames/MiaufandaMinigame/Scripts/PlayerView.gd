@@ -39,6 +39,9 @@ var smallCatDummyStyle:int
 @export var happy_cats: Array[Texture2D]
 @export var askings_cats: Array[Texture2D]
 
+@onready var sound:= $"Sound"
+@onready var sound_fail:AudioStreamPlayer = $"Sound/FailedPressSound"
+@onready var sound_end_sequence:AudioStreamPlayer = $"Sound/EndSequenceSound"
 
 func generate_random_cat() ->int:
     return randi() % normal_cats.size()
@@ -90,6 +93,9 @@ func load_clothes():
 
 
 func add_sticker():
+    
+    sound_end_sequence.play()
+    
     MainCat.texture = askings_cats[mainCatStyle]
     if sticker_mat == null:
         push_error("sticker_mat is not assigned in the inspector")
@@ -130,10 +136,10 @@ func reset_stickers():
 
 func failed():
     MainCat.texture = sad_cats[mainCatStyle]
+    sound_fail.play()
 
 func move_cats():
     await get_tree().create_timer(0.5).timeout
-
 
     MainCat.texture = happy_cats[mainCatStyle]
     var tween = create_tween()
@@ -165,7 +171,6 @@ func move_cats():
     SmallCat1.texture = normal_cats[smallCat1Style]
     SmallCat2.texture = normal_cats[smallCat2Style]
     SmallCatDummy.texture = normal_cats[smallCatDummyStyle]
-    
 
     reset_stickers()
     MainCat.position = mainCatPosition

@@ -24,6 +24,8 @@ var original_position: Vector2
 
 var new_sequence_tween: Tween
 
+@onready var sound_correct_press:AudioStreamPlayer = $"../../Sound/CorrectPressSound"
+
 func _ready():
     original_position = self.position
 
@@ -58,6 +60,9 @@ func display_sequence(sequence:Array[CatSequence.PressType]):
     
         
 func complete_press(press_position:int):
+
+    sound_correct_press.play()
+    
     var nodeSprite = sequenceNode.get_child(press_position)
     var newTexture = dot_sprite_pressed if nodeSprite.texture == dot_sprite else dash_sprite_pressed
     
