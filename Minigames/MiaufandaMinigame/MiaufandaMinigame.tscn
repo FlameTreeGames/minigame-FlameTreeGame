@@ -2,7 +2,91 @@
 
 [ext_resource type="Script" uid="uid://dvrelf07gc5it" path="res://Minigames/MiaufandaMinigame/Scripts/miaufanda_minigame.gd" id="1_6b8tg"]
 [ext_resource type="Resource" uid="uid://d1pfqdn2lcvbw" path="res://Minigames/MiaufandaMinigame/MiaufandaMinigame.tres" id="2_plslt"]
+[ext_resource type="Texture2D" uid="uid://3lbwgvxoytv5" path="res://Minigames/MiaufandaMinigame/Sprites/borde.png" id="3_plslt"]
 
 [node name="MiaufandaMinigame" type="Node" unique_id=1140830467]
 script = ExtResource("1_6b8tg")
 minigameData = ExtResource("2_plslt")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=711941806]
+
+[node name="Borde" type="Sprite2D" parent="Node2D" unique_id=871727390]
+z_index = 10
+position = Vector2(443, 534)
+texture = ExtResource("3_plslt")
+
+[node name="Borde2" type="Sprite2D" parent="Node2D" unique_id=1559807714]
+z_index = 10
+position = Vector2(1288, 537)
+texture = ExtResource("3_plslt")
+
+[node name="Borde2" type="Sprite2D" parent="Node2D/Borde2" unique_id=2052328616]
+z_index = 10
+position = Vector2(629, -94)
+rotation = 1.5707964
+texture = ExtResource("3_plslt")
+
+[node name="Borde3" type="Sprite2D" parent="Node2D/Borde2" unique_id=195983410]
+z_index = 10
+position = Vector2(628, 565)
+rotation = 1.5707964
+texture = ExtResource("3_plslt")
+
+[node name="Borde4" type="Sprite2D" parent="Node2D/Borde2" unique_id=1221516212]
+z_index = 10
+position = Vector2(-327, -94)
+rotation = 1.5707964
+texture = ExtResource("3_plslt")
+
+[node name="Borde5" type="Sprite2D" parent="Node2D/Borde2" unique_id=1506572533]
+z_index = 10
+position = Vector2(-328, 565)
+rotation = 1.5707964
+texture = ExtResource("3_plslt")
+
+[node name="Borde6" type="Sprite2D" parent="Node2D/Borde2" unique_id=1492538739]
+z_index = 10
+position = Vector2(-1289, -94)
+rotation = 1.5707964
+texture = ExtResource("3_plslt")
+
+[node name="Borde7" type="Sprite2D" parent="Node2D/Borde2" unique_id=1206873425]
+z_index = 10
+position = Vector2(-1290, 565)
+rotation = 1.5707964
+texture = ExtResource("3_plslt")
+
+[node name="Borde3" type="Sprite2D" parent="Node2D" unique_id=1458366374]
+z_index = 10
+position = Vector2(2130, 540)
+texture = ExtResource("3_plslt")
+
+[node name="Borde4" type="Sprite2D" parent="Node2D" unique_id=1403710860]
+z_index = 10
+position = Vector2(381, 1079)
+texture = ExtResource("3_plslt")
+
+[node name="Borde5" type="Sprite2D" parent="Node2D" unique_id=353381344]
+z_index = 10
+position = Vector2(1226, 1082)
+texture = ExtResource("3_plslt")
+
+[node name="Borde6" type="Sprite2D" parent="Node2D" unique_id=1043379365]
+z_index = 10
+position = Vector2(2068, 1085)
+texture = ExtResource("3_plslt")
+
+[node name="Borde7" type="Sprite2D" parent="Node2D" unique_id=834655251]
+z_index = 10
+position = Vector2(397, -2)
+texture = ExtResource("3_plslt")
+
+[node name="Borde8" type="Sprite2D" parent="Node2D" unique_id=565018235]
+z_index = 10
+position = Vector2(1242, 1)
+texture = ExtResource("3_plslt")
+
+[node name="Borde9" type="Sprite2D" parent="Node2D" unique_id=1456415872]
+z_index = 10
+position = Vector2(2084, 4)
+texture = ExtResource("3_plslt")
