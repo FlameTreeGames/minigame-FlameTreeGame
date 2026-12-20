@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://54caqu4lcx4j"
-path="res://.godot/imported/sharkheavyabc.ttf-185e10999c42a9b038908f73a8c4fdd8.fontdata"
+path="res://.godot/imported/sharkheavyabc.ttf-942e63b7822d8fd4e93f2245b5d0c16c.fontdata"
 
 [deps]
 
-source_file="res://Minigames/Pezdetes/sharkheavyabc.ttf"
-dest_files=["res://.godot/imported/sharkheavyabc.ttf-185e10999c42a9b038908f73a8c4fdd8.fontdata"]
+source_file="res://Minigames/Pezdetes/Fonts/sharkheavyabc.ttf"
+dest_files=["res://.godot/imported/sharkheavyabc.ttf-942e63b7822d8fd4e93f2245b5d0c16c.fontdata"]
 
 [params]
 

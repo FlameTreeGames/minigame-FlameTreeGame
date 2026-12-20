@@ -3,23 +3,25 @@
 [ext_resource type="Script" uid="uid://kyaw3gahffmd" path="res://Minigames/Pezdetes/Scripts/minijuego_max_yago.gd" id="1_gmbbq"]
 [ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="2_o6ni8"]
 [ext_resource type="Script" uid="uid://c5xyfmsqck5rg" path="res://Minigames/Pezdetes/Scripts/fart_score_labels.gd" id="3_45ass"]
+[ext_resource type="Texture2D" uid="uid://c558d4wvixbse" path="res://Minigames/Pezdetes/Sprites/Tutofoto.jpg" id="3_uox3q"]
 [ext_resource type="Texture2D" uid="uid://vlbjn4ewkioi" path="res://Minigames/Pezdetes/Sprites/Background.png" id="3_v8csx"]
 [ext_resource type="PackedScene" uid="uid://crbsj1ulf4gkx" path="res://Minigames/Pezdetes/Scenes/GachasPlayer.tscn" id="5_64dwl"]
 [ext_resource type="Script" uid="uid://ds7pqe3cq56xy" path="res://Minigames/Pezdetes/Scripts/multiplier_labels.gd" id="5_kknu2"]
 [ext_resource type="PackedScene" uid="uid://dc5bcxkv13s8t" path="res://Minigames/Pezdetes/Scenes/lobster.tscn" id="5_lcdo6"]
 [ext_resource type="Texture2D" uid="uid://bko7tbcuq633v" path="res://Minigames/Pezdetes/Sprites/Numbers/0-0.png" id="6_05nln"]
-[ext_resource type="Shader" uid="uid://cu258cbu0su3w" path="res://Minigames/Pezdetes/waterShaderBackground.gdshader" id="7_neoth"]
+[ext_resource type="Shader" uid="uid://cu258cbu0su3w" path="res://Minigames/Pezdetes/Shaders/waterShaderBackground.gdshader" id="7_neoth"]
 [ext_resource type="Texture2D" uid="uid://bywwp6uwvujo4" path="res://Minigames/Pezdetes/Sprites/Numbers/1-0.png" id="7_un6wu"]
 [ext_resource type="Texture2D" uid="uid://dx5olkodfrppd" path="res://Minigames/Pezdetes/Sprites/Numbers/1-5.png" id="8_uox3q"]
 [ext_resource type="Texture2D" uid="uid://jvyvosj7g6ay" path="res://Minigames/Pezdetes/Sprites/Numbers/2-0.png" id="9_in3aa"]
 [ext_resource type="AudioStream" uid="uid://c2gjg6keha4jy" path="res://Minigames/Pezdetes/Sounds/leo_music.mp3" id="9_kknu2"]
 [ext_resource type="Texture2D" uid="uid://dl2yvkui53h65" path="res://Minigames/Pezdetes/Sprites/Numbers/3-0.png" id="10_jybbd"]
-[ext_resource type="FontFile" uid="uid://54caqu4lcx4j" path="res://Minigames/Pezdetes/sharkheavyabc.ttf" id="11_un6wu"]
+[ext_resource type="FontFile" uid="uid://54caqu4lcx4j" path="res://Minigames/Pezdetes/Fonts/sharkheavyabc.ttf" id="11_un6wu"]
 
 [sub_resource type="Resource" id="Resource_gmbbq"]
 script = ExtResource("2_o6ni8")
 minigameName = "Pezdetes"
 description = "Bajo el agua unos pequeños peces necesitan liberar gaseosas presiones sin que la langosta  cocinera se entere. El pez que más agusto se quede será el ganador."
+tutorialImage = ExtResource("3_uox3q")
 developersAndPosition = Dictionary[String, String]({
 "Leo": "Musica y sonidos",
 "Max": "Artista",
