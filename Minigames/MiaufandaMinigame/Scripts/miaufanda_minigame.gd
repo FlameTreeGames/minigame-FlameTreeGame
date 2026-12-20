@@ -95,13 +95,13 @@ func OnMinigameStarted() -> void:
         view.position = Vector2(x_base_position, y_base_position)
         add_child(view)
 
-
         players_to_positions[player].cat_finished.connect(view.move_cats)
         players_to_positions[player].start_sequence.connect(view.sequenceHolder.display_sequence)
         players_to_positions[player].complete_press.connect(view.sequenceHolder.complete_press)
         players_to_positions[player].complete_sequence.connect(view.add_sticker)
         view.sequenceHolder.new_sequence_animation_complete.connect(players_to_positions[player].stop_waiting_for_view)
         players_to_positions[player].failed.connect(view.sequenceHolder.reset_pressed)
+        players_to_positions[player].failed.connect(view.failed)
 
         players_to_positions[player].start_sequence.emit(cat_sequence.queue[0].sequences[0].press_sequence)
 
