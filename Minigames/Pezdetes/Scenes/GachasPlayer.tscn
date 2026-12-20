@@ -127,6 +127,7 @@ one_shot = true
 
 [node name="PezdoPlayer" type="AudioStreamPlayer" parent="." unique_id=1415950203]
 stream = ExtResource("3_hhote")
+volume_db = -2.0
 bus = &"SFX"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1185233621]

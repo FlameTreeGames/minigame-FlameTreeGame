@@ -7,8 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://crbsj1ulf4gkx" path="res://Minigames/Pezdetes/Scenes/GachasPlayer.tscn" id="5_64dwl"]
 [ext_resource type="Script" uid="uid://ds7pqe3cq56xy" path="res://Minigames/Pezdetes/Scripts/multiplier_labels.gd" id="5_kknu2"]
 [ext_resource type="PackedScene" uid="uid://dc5bcxkv13s8t" path="res://Minigames/Pezdetes/Scenes/lobster.tscn" id="5_lcdo6"]
-[ext_resource type="AudioStream" uid="uid://dhs8pqkytcp36" path="res://Minigames/Pezdetes/Sounds/restaurant.mp3" id="6_w64ei"]
 [ext_resource type="Shader" uid="uid://cu258cbu0su3w" path="res://Minigames/Pezdetes/waterShaderBackground.gdshader" id="7_neoth"]
+[ext_resource type="AudioStream" uid="uid://c2gjg6keha4jy" path="res://Minigames/Pezdetes/Sounds/leo_music.mp3" id="9_kknu2"]
 
 [sub_resource type="Resource" id="Resource_gmbbq"]
 script = ExtResource("2_o6ni8")
@@ -223,7 +223,8 @@ one_shot = true
 one_shot = true
 
 [node name="MusicStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=437254017]
-stream = ExtResource("6_w64ei")
+stream = ExtResource("9_kknu2")
+volume_db = -5.518
 autoplay = true
 bus = &"Music"
 

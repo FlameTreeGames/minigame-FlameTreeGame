@@ -113,7 +113,7 @@ func farting(delta: float, is_lobster_looking: bool) -> void:
 
 func no_more_farting() -> void:
 	trying_to_fart = false
-	if !stunned:
+	if !stunned && animated_sprite.animation != str(color_name[player_color], "_", "eating"):
 		print("transition_to_eating")
 		set_animation("transition_to_eating")
 	gpu_particles.emitting = false

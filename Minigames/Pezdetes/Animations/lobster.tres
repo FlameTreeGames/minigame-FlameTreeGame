@@ -88,7 +88,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 2.0,
+"duration": 1.0,
 "texture": ExtResource("5_1kklx")
 }, {
 "duration": 1.0,

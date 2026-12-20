@@ -221,9 +221,7 @@ script = ExtResource("1_ld3r0")
 position = Vector2(15, -6)
 scale = Vector2(0.65, 0.65)
 sprite_frames = ExtResource("2_ww2qu")
-animation = &"mad"
-frame = 2
-frame_progress = 0.015286099
+animation = &"front2back"
 
 [node name="NotLookingTimer" type="Timer" parent="." unique_id=301666755]
 one_shot = true
