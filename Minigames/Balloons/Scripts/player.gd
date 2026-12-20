@@ -42,6 +42,7 @@ func set_mirrored_character(mirrored: bool):
 	pass
 
 func on_exploded():
+	readyToBlow = false
 	play_dropdown_effect(gameover_scene)
 	eliminatedTime = Time.get_ticks_usec()
 	exploded.emit(playerId)
