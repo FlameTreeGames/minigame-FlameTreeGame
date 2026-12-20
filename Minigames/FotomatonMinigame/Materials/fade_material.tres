@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://fmkv6ultvdgp"]
+
+[ext_resource type="Shader" uid="uid://bgyi6lnvbfqm3" path="res://Minigames/FotomatonMinigame/Shaders/fade.gdshader" id="1_3oivb"]
+
+[resource]
+shader = ExtResource("1_3oivb")
+shader_parameter/direction = Vector2(1, 0)
+shader_parameter/speed = 0.1
+shader_parameter/softness = 0.1
+shader_parameter/reveal_progress = 0.0
+shader_parameter/reveal_direction = Vector2(-1, -1)

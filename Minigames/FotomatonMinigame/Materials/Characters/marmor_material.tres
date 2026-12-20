@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://kmv34w7yrpyl"]
+
+[ext_resource type="Shader" uid="uid://ck4cp43bcao5t" path="res://Minigames/FotomatonMinigame/Shaders/toon_shader.gdshader" id="1_jcoem"]
+[ext_resource type="Texture2D" uid="uid://dyftdrirxsv06" path="res://Minigames/FotomatonMinigame/Objects/Characters/Marmor/Marmor_character_Marmor_color.png" id="2_jauek"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_jcoem")
+shader_parameter/ToonRampOffset = 0.374000017765
+shader_parameter/ToonRampSmoothness = 0.2390000113525
+shader_parameter/ToonRampTinting = Color(0.21230483, 0.21230483, 0.21230483, 1)
+shader_parameter/RimPower = 1.0000000475
+shader_parameter/RimCutOff = 0.4210000199975
+shader_parameter/RimSmoothness = 0.57200002717
+shader_parameter/RimLightBrightness = 16.3770007779075
+shader_parameter/SubSurfDistortion = 1.0
+shader_parameter/SubSurfTint = Color(0, 0, 0, 1)
+shader_parameter/SubSurfBrightness = 3.0
+shader_parameter/SubSurfCutoff = 0.5
+shader_parameter/SubSurfSmoothness = 0.05
+shader_parameter/Texture = ExtResource("2_jauek")
