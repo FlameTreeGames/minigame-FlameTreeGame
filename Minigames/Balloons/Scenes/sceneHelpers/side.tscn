@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cxvvgbc7elft6"]
+
+[ext_resource type="Script" uid="uid://cjcytm8u6ue1d" path="res://Scripts/side.gd" id="1_7t3nk"]
+[ext_resource type="PackedScene" uid="uid://cuccrdgqlgxws" path="res://Scenes/editorUtils/editorMark.tscn" id="2_7t3nk"]
+
+[node name="Side" type="Node2D" unique_id=290810646]
+script = ExtResource("1_7t3nk")
+
+[node name="Duo" type="Node2D" parent="." unique_id=2046472259]
+
+[node name="Marker2D" type="Marker2D" parent="Duo" unique_id=94142169]
+position = Vector2(475.895, -203)
+
+[node name="VisualPlaceholder" parent="Duo/Marker2D" unique_id=398827548 instance=ExtResource("2_7t3nk")]
+
+[node name="Marker2D2" type="Marker2D" parent="Duo" unique_id=1196713480]
+position = Vector2(0, 180.97)
+
+[node name="VisualPlaceholder" parent="Duo/Marker2D2" unique_id=1337434296 instance=ExtResource("2_7t3nk")]
+
+[node name="Single" type="Node2D" parent="." unique_id=592298234]
+
+[node name="Marker2D" type="Marker2D" parent="Single" unique_id=62543824]
+
+[node name="VisualPlaceholder2" parent="Single/Marker2D" unique_id=822421737 instance=ExtResource("2_7t3nk")]

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://8r7m0vh0y7b2"]
+
+[ext_resource type="Script" uid="uid://4tv0kndsd4ee" path="res://Minigames/Balloons/Scripts/gameManager.gd" id="1_5tbl7"]
+[ext_resource type="PackedScene" uid="uid://ffhmsipvx2a2" path="res://Minigames/Balloons/Scenes/characterVariants/character_A.tscn" id="2_843ot"]
+[ext_resource type="PackedScene" uid="uid://j725bj3fnd3w" path="res://Minigames/Balloons/Scenes/player.tscn" id="2_yiaw5"]
+[ext_resource type="PackedScene" uid="uid://cxvvgbc7elft6" path="res://Minigames/Balloons/Scenes/sceneHelpers/side.tscn" id="3_7pql3"]
+[ext_resource type="PackedScene" uid="uid://ch786ogypw6c5" path="res://Minigames/Balloons/Scenes/sceneHelpers/background.tscn" id="3_85uis"]
+[ext_resource type="PackedScene" uid="uid://ccfxj3vm4w2dh" path="res://Minigames/Balloons/Scenes/characterVariants/character_B.tscn" id="3_k54i3"]
+[ext_resource type="PackedScene" uid="uid://b4faomkd6o1fn" path="res://Minigames/Balloons/Scenes/characterVariants/character_C.tscn" id="4_1ua1u"]
+[ext_resource type="Script" uid="uid://m7p085xvk36f" path="res://Minigames/Balloons/Scripts/countdownLabel.gd" id="4_yiaw5"]
+[ext_resource type="PackedScene" uid="uid://b5lvdedn4nifm" path="res://Minigames/Balloons/Scenes/characterVariants/character_D.tscn" id="5_o22yj"]
+[ext_resource type="PackedScene" uid="uid://byofvjafr7ter" path="res://Minigames/Balloons/Scenes/ballonVariants/balloon_A.tscn" id="7_w1733"]
+[ext_resource type="PackedScene" uid="uid://6f4ogpbwkl8t" path="res://Minigames/Balloons/Scenes/ballonVariants/balloon_B.tscn" id="8_m1pac"]
+[ext_resource type="PackedScene" uid="uid://b8etx2g2ry1vb" path="res://Minigames/Balloons/Scenes/ballonVariants/balloon_C.tscn" id="9_2uakr"]
+[ext_resource type="PackedScene" uid="uid://bmyi2uyce6jdd" path="res://Minigames/Balloons/Scenes/ballonVariants/balloon_D.tscn" id="10_sst0v"]
+[ext_resource type="PackedScene" uid="uid://6berndosq2t5" path="res://Minigames/Balloons/Scenes/sceneHelpers/foreground.tscn" id="13_w1733"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n6ib4"]
+font_size = 110
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Scene" type="Node2D" unique_id=329629484]
+script = ExtResource("1_5tbl7")
+player_scene = ExtResource("2_yiaw5")
+character_scenes = Array[PackedScene]([ExtResource("2_843ot"), ExtResource("3_k54i3"), ExtResource("4_1ua1u"), ExtResource("5_o22yj")])
+balloon_scenes = Array[PackedScene]([ExtResource("7_w1733"), ExtResource("8_m1pac"), ExtResource("9_2uakr"), ExtResource("10_sst0v")])
+
+[node name="Background" parent="." unique_id=583871832 instance=ExtResource("3_85uis")]
+position = Vector2(-1733.0001, -898)
+scale = Vector2(3.955, 3.955)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1881097746]
+position = Vector2(-153, 153.78)
+enabled = false
+zoom = Vector2(0.36, 0.36)
+
+[node name="Sides" type="Node2D" parent="." unique_id=1712796751]
+position = Vector2(-527, 810)
+scale = Vector2(0.855, 0.855)
+
+[node name="RightSide" parent="Sides" unique_id=290810646 instance=ExtResource("3_7pql3")]
+position = Vector2(878.36255, -306.4327)
+
+[node name="LeftSide" parent="Sides" unique_id=783152908 instance=ExtResource("3_7pql3")]
+position = Vector2(4.311, -314.62)
+scale = Vector2(-1, 1)
+
+[node name="Foreground" parent="." unique_id=82179227 instance=ExtResource("13_w1733")]
+z_index = 999
+
+[node name="Control" type="Control" parent="." unique_id=177599205]
+propagate_maximum_size = true
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -144.89
+offset_top = -707.0
+offset_right = -54.684998
+offset_bottom = -547.7
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CountdownLabel" type="Label" parent="Control" unique_id=1908126301]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.53800005
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 18.946007
+offset_top = 25.0
+offset_right = 23.5
+offset_bottom = 15.0
+grow_horizontal = 2
+text = "00"
+label_settings = SubResource("LabelSettings_n6ib4")
+horizontal_alignment = 1
+script = ExtResource("4_yiaw5")

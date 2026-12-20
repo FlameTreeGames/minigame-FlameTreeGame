@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b3xxywx0im132"]
+
+[ext_resource type="Script" uid="uid://blenf4r7tkd8q" path="res://Scripts/balloon/balloon.gd" id="1_e5bs3"]
+[ext_resource type="Texture2D" uid="uid://bng5dpab5nwpd" path="res://Assets/globos_kra_imported_files/globo1 fijo.png" id="2_5iodc"]
+[ext_resource type="Script" uid="uid://dnxj5k6isw7yl" path="res://Scripts/balloon/balloonView.gd" id="3_tkpoe"]
+[ext_resource type="Texture2D" uid="uid://bjbm8fb1n8q36" path="res://Assets/globos_kra_imported_files/globo1 movil.png" id="4_nrerx"]
+
+[node name="Balloon" type="Node2D" unique_id=1088529173]
+script = ExtResource("1_e5bs3")
+
+[node name="FixedSide" type="Sprite2D" parent="." unique_id=1458801906]
+z_index = 1
+z_as_relative = false
+texture = ExtResource("2_5iodc")
+
+[node name="Pivot" type="Marker2D" parent="." unique_id=1400799591]
+gizmo_extents = 0.0
+script = ExtResource("3_tkpoe")
+
+[node name="Movable" type="Node2D" parent="Pivot" unique_id=504290431]
+position = Vector2(-63.615, -21.925)
+scale = Vector2(0.38, 0.38)
+
+[node name="MovableSide" type="Sprite2D" parent="Pivot/Movable" unique_id=1361380207]
+z_as_relative = false
+texture = ExtResource("4_nrerx")
+centered = false
+
+[connection signal="ballon_state_changed" from="Pivot" to="." method="on_ballon_state_changed"]

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bbbceujsa5eqo"]
+
+[ext_resource type="Script" uid="uid://cp6cjdjsnmyo0" path="res://Minigames/Balloons/BalloonsEntrypoint.gd" id="1_h11vg"]
+[ext_resource type="PackedScene" uid="uid://8r7m0vh0y7b2" path="res://Minigames/Balloons/Scenes/_BalloonsGame.tscn" id="2_2avt7"]
+[ext_resource type="Resource" uid="uid://qohmhtbc0b7n" path="res://Minigames/Balloons/BalloonData.tres" id="3_vrnoc"]
+
+[node name="BallonsEntryPoint" type="Node2D" unique_id=461999063]
+script = ExtResource("1_h11vg")
+game_manager = ExtResource("2_2avt7")
+minigameData = ExtResource("3_vrnoc")
