@@ -11,6 +11,7 @@ var player_to_color: Array[String] = ["blue", "green", "yellow", "pink"]
 # Demo
 var cat_sequence: CatQueue = CatQueueGenerator.new().generate_cat_queue()
 
+@export var colors: Array[Color]
 
 
 func _playerButtonIsPressed(player_id: int) -> void:
@@ -90,6 +91,10 @@ func OnMinigameStarted() -> void:
         players_to_positions[player].failed.connect(view.failed)
 
         players_to_positions[player].start_sequence.emit(cat_sequence.queue[0].sequences[0].press_sequence)
+        
+        var color_rect  = view.get_node("Control/ColorRect")
+        color_rect.modulate = colors[player]
+
 
 func end_game(winner_id) -> void:
     has_game_started = false

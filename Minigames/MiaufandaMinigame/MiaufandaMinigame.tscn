@@ -11,6 +11,7 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="MiaufandaMinigame" type="Node" unique_id=1140830467]
 script = ExtResource("1_6b8tg")
+colors = Array[Color]([Color(0.53690004, 0.77319676, 0.91, 1), Color(0.57, 1, 0.88533336, 1), Color(0.94, 0.9199467, 0.63920003, 1), Color(0.8, 0.664, 0.7388, 1)])
 minigameData = ExtResource("2_plslt")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=711941806]

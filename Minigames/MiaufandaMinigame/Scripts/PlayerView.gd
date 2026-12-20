@@ -39,6 +39,7 @@ var smallCatDummyStyle:int
 @export var happy_cats: Array[Texture2D]
 @export var askings_cats: Array[Texture2D]
 
+
 func generate_random_cat() ->int:
     return randi() % normal_cats.size()
 
@@ -189,4 +190,3 @@ func _wobble_cats(progress: float) -> void:
         var phase := i * 0.8  # desfase para que no se muevan todos a la vez
         var wobble := sin(progress * PI * wobble_count + phase)
         cats[i].rotation = deg_to_rad(wobble_degrees) * envelope * wobble
-    
