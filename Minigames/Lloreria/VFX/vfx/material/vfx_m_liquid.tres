@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://dwuf7j8d8e7jx"]
+
+[ext_resource type="Shader" uid="uid://bm6ueueoe18am" path="res://Minigames/Lloreria/VFX/vfx/material/shaders/vfx_liquid.tres" id="1_2pjkx"]
+[ext_resource type="Texture2D" uid="uid://neqnh6hsy8dm" path="res://Minigames/Lloreria/VFX/textures/T_matraz_liquid.png" id="2_hu35x"]
+[ext_resource type="Texture2D" uid="uid://gvoytx1fob63" path="res://Minigames/Lloreria/VFX/textures/Matraz_mask.png" id="3_feuhq"]
+[ext_resource type="Texture2D" uid="uid://bo32svl2yjilj" path="res://Minigames/Lloreria/VFX/textures/T_rainbowgradient.png" id="4_hu35x"]
+[ext_resource type="Texture2D" uid="uid://d3fidin6kehp0" path="res://Minigames/Lloreria/VFX/textures/T_Caustics.png" id="5_yprj0"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_2pjkx")
+shader_parameter/Tint = Color(0.79394764, 0.25645572, 0.73116904, 1)
+shader_parameter/Direction_n_Speed = Vector3(0, 0.5, 0)
+shader_parameter/Main_Texture = ExtResource("2_hu35x")
+shader_parameter/Rainbow_Texture = ExtResource("4_hu35x")
+shader_parameter/Texture_Transitions = 0.926000043985
+shader_parameter/Texture_Alpha = 0.9070000430825
+shader_parameter/Color_Contrast = -0.5
+shader_parameter/Mask = ExtResource("3_feuhq")
+shader_parameter/Liquid_Amount = -2.8889998997275
+shader_parameter/Liquid_Contrast = 50.0
+shader_parameter/Water_Speed_N_Direction = Vector3(0, -0.2, 0)
+shader_parameter/Texture2DParameter = ExtResource("5_yprj0")

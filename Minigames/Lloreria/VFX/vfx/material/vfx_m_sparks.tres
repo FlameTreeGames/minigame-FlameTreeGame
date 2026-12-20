@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=0 format=3 uid="uid://b7ji5mq0owfxa"]
+
+[ext_resource type="Shader" uid="uid://d3ie7g686d673" path="res://Minigames/Lloreria/VFX/vfx/material/shaders/vfx_sh_alpha.tres" id="1_jk0rw"]
+[ext_resource type="Texture2D" uid="uid://cin3efhxdbo5" path="res://Minigames/Lloreria/VFX/textures/T_StarGlowCenter.png" id="2_mg3ep"]
+
+[resource]
+shader = ExtResource("1_jk0rw")
+shader_parameter/ColorParameter = Color(1.2676139e-05, 1.0567683, 1.3596165, 1)
+shader_parameter/Main_Texture = ExtResource("2_mg3ep")

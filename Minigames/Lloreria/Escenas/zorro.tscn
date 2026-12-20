@@ -1,0 +1,108 @@
+[gd_scene load_steps=9 format=3 uid="uid://byjrmx7sqbgwn"]
+
+[ext_resource type="Script" uid="uid://h1fpslp1fwgc" path="res://Minigames/Lloreria/Scripts/lloreria_animalito.gd" id="1_xmdj1"]
+[ext_resource type="Texture2D" uid="uid://h05kaa21lfs2" path="res://Minigames/Lloreria/Sprites/Zorro/Zorro_01.png" id="2_j32vc"]
+[ext_resource type="Texture2D" uid="uid://cpauybnysxyo5" path="res://Minigames/Lloreria/Sprites/Zorro/Zorro_02.png" id="3_xmdj1"]
+[ext_resource type="Texture2D" uid="uid://oxvt0lqnfa2c" path="res://Minigames/Lloreria/Sprites/Zorro/Zorro_03.png" id="4_t634n"]
+[ext_resource type="Texture2D" uid="uid://bh31bmvwqtpha" path="res://Minigames/Lloreria/Sprites/Zorro/Zorro_05.png" id="5_gloen"]
+[ext_resource type="Texture2D" uid="uid://i2thaum3k4ds" path="res://Minigames/Lloreria/Sprites/Zorro/Zorro_00.png" id="6_8qh4w"]
+[ext_resource type="Texture2D" uid="uid://cuib0t6gfkstc" path="res://Minigames/Lloreria/Sprites/Zorro/Zorro_04.png" id="7_0qkeo"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tph14"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_t634n")
+}],
+"loop": true,
+"name": &"bonk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("2_j32vc")
+}, {
+"duration": 10.0,
+"texture": ExtResource("3_xmdj1")
+}, {
+"duration": 3.0,
+"texture": ExtResource("2_j32vc")
+}, {
+"duration": 0.25,
+"texture": ExtResource("4_t634n")
+}, {
+"duration": 6.0,
+"texture": ExtResource("2_j32vc")
+}, {
+"duration": 3.0,
+"texture": ExtResource("3_xmdj1")
+}, {
+"duration": 12.0,
+"texture": ExtResource("2_j32vc")
+}, {
+"duration": 0.25,
+"texture": ExtResource("4_t634n")
+}, {
+"duration": 6.0,
+"texture": ExtResource("2_j32vc")
+}, {
+"duration": 3.0,
+"texture": ExtResource("3_xmdj1")
+}],
+"loop": true,
+"name": &"llora",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_gloen")
+}],
+"loop": true,
+"name": &"muerto",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 8.0,
+"texture": ExtResource("6_8qh4w")
+}, {
+"duration": 0.2,
+"texture": ExtResource("4_t634n")
+}, {
+"duration": 10.8,
+"texture": ExtResource("6_8qh4w")
+}, {
+"duration": 0.25,
+"texture": ExtResource("4_t634n")
+}],
+"loop": true,
+"name": &"normal",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_0qkeo")
+}],
+"loop": true,
+"name": &"win",
+"speed": 5.0
+}]
+
+[node name="Zorralex" type="Node2D"]
+script = ExtResource("1_xmdj1")
+
+[node name="AnimalitoSprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.12, 0.12)
+sprite_frames = SubResource("SpriteFrames_tph14")
+animation = &"normal"
+
+[node name="OjoIzq" type="Node2D" parent="."]
+position = Vector2(-29, 9)
+
+[node name="OjoIzqWin" type="Node2D" parent="OjoIzq"]
+position = Vector2(-11, -17)
+
+[node name="OjoDer" type="Node2D" parent="."]
+position = Vector2(26, 6)
+
+[node name="OjoDerWin" type="Node2D" parent="OjoDer"]
+position = Vector2(17, -15)

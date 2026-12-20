@@ -1,8 +1,9 @@
-[gd_scene format=3 uid="uid://dm5h73bs117jr"]
+[gd_scene load_steps=11 format=3 uid="uid://dm5h73bs117jr"]
 
 [ext_resource type="Texture2D" uid="uid://cpdei0c4gficn" path="res://Sprites/GenericButton.png" id="1_hqt01"]
 [ext_resource type="Script" uid="uid://dqd747do6jri1" path="res://Scripts/PlayerButton.gd" id="2_2ny7y"]
 [ext_resource type="Script" uid="uid://cogkluld14x1i" path="res://Scripts/Controllers/RoundController.gd" id="4_2ny7y"]
+[ext_resource type="PackedScene" uid="uid://c1b041teudnb4" path="res://Minigames/Lloreria/Lloreria.tscn" id="4_f5b1t"]
 [ext_resource type="Script" uid="uid://c8xhspffwdh2y" path="res://Scripts/Controllers/PlayerSelectionController.gd" id="4_mpou1"]
 [ext_resource type="Script" uid="uid://vehy28ho4b6n" path="res://Scripts/PlayerSelectionContent.gd" id="4_y4jts"]
 [ext_resource type="PackedScene" uid="uid://cjrtfysm3veyl" path="res://Minigames/ServingFoodMinigame/ServingFoodMinigame.tscn" id="5_f0lok"]
@@ -10,23 +11,23 @@
 [ext_resource type="Material" uid="uid://bo1xiuvw38hdc" path="res://Materials/UVMovementMaterial.tres" id="7_mpou1"]
 [ext_resource type="Texture2D" uid="uid://17dpn5lmdt4y" path="res://Sprites/fondoPlaceholder.png" id="8_eub5x"]
 
-[node name="PlayerSelection" type="Node2D" unique_id=1452936896]
+[node name="PlayerSelection" type="Node2D"]
 
-[node name="PlayerSelectionController" type="Node" parent="." unique_id=730089682 node_paths=PackedStringArray("pressSpaceToStartText")]
+[node name="PlayerSelectionController" type="Node" parent="." node_paths=PackedStringArray("pressSpaceToStartText")]
 script = ExtResource("4_mpou1")
 pressSpaceToStartText = NodePath("../PlayerSelectionContent/PressSpaceToStart")
 
-[node name="RoundController" type="Node" parent="." unique_id=1558029353]
+[node name="RoundController" type="Node" parent="."]
 script = ExtResource("4_2ny7y")
-availableMinigames = Array[PackedScene]([ExtResource("5_f0lok")])
+availableMinigames = Array[PackedScene]([ExtResource("5_f0lok"), ExtResource("4_f5b1t"), ExtResource("4_f5b1t")])
 winsNeededToFinish = 1
 
-[node name="MinigameContainer" type="Node" parent="." unique_id=741273415]
+[node name="MinigameContainer" type="Node" parent="."]
 
-[node name="PlayerSelectionContent" type="Node2D" parent="." unique_id=1639066307]
+[node name="PlayerSelectionContent" type="Node2D" parent="."]
 script = ExtResource("4_y4jts")
 
-[node name="PressToJoin" type="Label" parent="PlayerSelectionContent" unique_id=1416738455]
+[node name="PressToJoin" type="Label" parent="PlayerSelectionContent"]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -43,7 +44,7 @@ text = "Pulsa un botón para unirte"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PressSpaceToStart" type="Label" parent="PlayerSelectionContent" unique_id=1291979323]
+[node name="PressSpaceToStart" type="Label" parent="PlayerSelectionContent"]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -61,61 +62,61 @@ text = "Pulsa espacio para empezar"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Player 1" type="Node2D" parent="PlayerSelectionContent" unique_id=1454617281 node_paths=PackedStringArray("buttonSprite")]
+[node name="Player 1" type="Node2D" parent="PlayerSelectionContent" node_paths=PackedStringArray("buttonSprite")]
 position = Vector2(375, 641)
 script = ExtResource("2_2ny7y")
 buttonColor = Color(0.8156863, 0.28235295, 0.3372549, 1)
 buttonSprite = NodePath("Sprite")
 
-[node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 1" unique_id=1055041605]
+[node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 1"]
 modulate = Color(0.5071507, 0.4880826, 0.44954228, 1)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("1_hqt01")
 
-[node name="Player 2" type="Node2D" parent="PlayerSelectionContent" unique_id=1459564953 node_paths=PackedStringArray("buttonSprite")]
+[node name="Player 2" type="Node2D" parent="PlayerSelectionContent" node_paths=PackedStringArray("buttonSprite")]
 position = Vector2(769, 641)
 script = ExtResource("2_2ny7y")
 buttonColor = Color(0.16078432, 0.41568628, 0.76862746, 1)
 buttonSprite = NodePath("Sprite")
 playerId = 1
 
-[node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 2" unique_id=608958459]
+[node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 2"]
 modulate = Color(0.5071507, 0.4880826, 0.44954228, 1)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("1_hqt01")
 metadata/Color = Color(1, 1, 1, 1)
 
-[node name="Player 3" type="Node2D" parent="PlayerSelectionContent" unique_id=1279253964 node_paths=PackedStringArray("buttonSprite")]
+[node name="Player 3" type="Node2D" parent="PlayerSelectionContent" node_paths=PackedStringArray("buttonSprite")]
 position = Vector2(1152, 641)
 script = ExtResource("2_2ny7y")
 buttonColor = Color(0.3254902, 0.654902, 0.29803923, 1)
 buttonSprite = NodePath("Sprite")
 playerId = 2
 
-[node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 3" unique_id=1110995948]
+[node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 3"]
 modulate = Color(0.5071507, 0.4880826, 0.44954228, 1)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("1_hqt01")
 metadata/Color = Color(1, 1, 1, 1)
 
-[node name="Player 4" type="Node2D" parent="PlayerSelectionContent" unique_id=1368542756 node_paths=PackedStringArray("buttonSprite")]
+[node name="Player 4" type="Node2D" parent="PlayerSelectionContent" node_paths=PackedStringArray("buttonSprite")]
 position = Vector2(1518, 641)
 script = ExtResource("2_2ny7y")
 buttonColor = Color(0.6745098, 0.65882355, 0.27450982, 1)
 buttonSprite = NodePath("Sprite")
 playerId = 3
 
-[node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 4" unique_id=158976496]
+[node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 4"]
 modulate = Color(0.5071507, 0.4880826, 0.44954228, 1)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("1_hqt01")
 metadata/Color = Color(1, 1, 1, 1)
 
-[node name="TransitionEffect" type="Node" parent="." unique_id=448003498 node_paths=PackedStringArray("transitionTextureRect")]
+[node name="TransitionEffect" type="Node" parent="." node_paths=PackedStringArray("transitionTextureRect")]
 script = ExtResource("7_eub5x")
 transitionTextureRect = NodePath("TransitionSprite")
 
-[node name="TransitionSprite" type="TextureRect" parent="TransitionEffect" unique_id=1329845319]
+[node name="TransitionSprite" type="TextureRect" parent="TransitionEffect"]
 z_index = 90
 material = ExtResource("7_mpou1")
 anchors_preset = 15

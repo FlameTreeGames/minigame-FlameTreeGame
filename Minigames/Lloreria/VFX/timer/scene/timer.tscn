@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cu4jc0454j2h2"]
+
+[ext_resource type="Texture2D" uid="uid://dtcmrouy7gk6d" path="res://Minigames/Lloreria/VFX/timer/textures/Timer.png" id="1_qmwag"]
+[ext_resource type="Material" uid="uid://rs2krie5w1hv" path="res://Minigames/Lloreria/VFX/timer/Material/dissolve_material.tres" id="1_ucwqk"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+material = ExtResource("1_ucwqk")
+offset_right = 1163.0
+offset_bottom = 651.0
+texture = ExtResource("1_qmwag")
+expand_mode = 3
+stretch_mode = 5

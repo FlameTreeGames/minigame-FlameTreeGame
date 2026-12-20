@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://rs2krie5w1hv"]
+
+[ext_resource type="Shader" uid="uid://dg6xphh0lqwfe" path="res://Minigames/Lloreria/VFX/timer/Material/Shader/dissolve.tres" id="1_wnoxs"]
+[ext_resource type="Texture2D" uid="uid://ca3usupown6ig" path="res://Minigames/Lloreria/VFX/timer/textures/Timer_mask-03.png" id="2_na20r"]
+
+[resource]
+shader = ExtResource("1_wnoxs")
+shader_parameter/Color = Color(2.264112, 0.8380402, 0.36268303, 1)
+shader_parameter/Noise = ExtResource("2_na20r")
+shader_parameter/DissolveValue = 1.0

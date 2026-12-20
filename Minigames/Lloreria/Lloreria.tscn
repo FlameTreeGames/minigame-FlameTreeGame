@@ -1,0 +1,339 @@
+[gd_scene load_steps=29 format=3 uid="uid://c1b041teudnb4"]
+
+[ext_resource type="Script" uid="uid://cb2k8ud0arl3g" path="res://Minigames/Lloreria/Scripts/lloreria.gd" id="1_3qy4t"]
+[ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="2_autod"]
+[ext_resource type="Texture2D" uid="uid://cct8uf38nsj3g" path="res://Minigames/Lloreria/Sprites/TutorialLloreria.png" id="3_hls51"]
+[ext_resource type="Texture2D" uid="uid://de3h1bkj1jiul" path="res://Minigames/Lloreria/Sprites/Fondo Lloreria.png" id="3_wsrxl"]
+[ext_resource type="Script" uid="uid://xkvipo4xemk" path="res://Minigames/Lloreria/Scripts/lloreria_coordinador.gd" id="4_mbsgq"]
+[ext_resource type="Script" uid="uid://bpaqbr34rqeg8" path="res://Minigames/Lloreria/Scripts/lloreria_jugador.gd" id="4_ym3xk"]
+[ext_resource type="Texture2D" uid="uid://bji4qob0lvmjl" path="res://Minigames/Lloreria/Sprites/Mano_Horizontal_izq.png" id="6_w0n0g"]
+[ext_resource type="Texture2D" uid="uid://bemhwpa7a08yp" path="res://Minigames/Lloreria/Sprites/Mano_vertical_dcha.png" id="8_o5nsi"]
+[ext_resource type="Texture2D" uid="uid://cqxfb0cgpxo8t" path="res://Minigames/Lloreria/Sprites/Mano_vertical_izq.png" id="9_fa0q5"]
+[ext_resource type="Texture2D" uid="uid://bi26qd6bplpfw" path="res://Minigames/Lloreria/Sprites/Mano_horizontal_dcha.png" id="10_rfqv2"]
+[ext_resource type="Material" uid="uid://rs2krie5w1hv" path="res://Minigames/Lloreria/VFX/timer/Material/dissolve_material.tres" id="17_cb2wk"]
+[ext_resource type="Texture2D" uid="uid://dtcmrouy7gk6d" path="res://Minigames/Lloreria/VFX/timer/textures/Timer.png" id="18_6nwqg"]
+[ext_resource type="AudioStream" uid="uid://b311npn5k0tqw" path="res://Minigames/Lloreria/Músicas/758021__audiocoffee__halloween-time-97bpm-loop-ver3.wav" id="18_cb2wk"]
+[ext_resource type="Texture2D" uid="uid://ci0wgse8504qh" path="res://Minigames/Lloreria/VFX/textures/Timer_background.png" id="18_pd302"]
+[ext_resource type="AudioStream" uid="uid://cvekci7xtlxr2" path="res://Minigames/Lloreria/Músicas/417826__antumdeluge__witch-cackle.ogg" id="19_6nwqg"]
+[ext_resource type="Texture2D" uid="uid://cakkltw0twns7" path="res://Minigames/Lloreria/VFX/textures/Flames.png" id="20_ki26j"]
+[ext_resource type="Texture2D" uid="uid://vxbl1kv0x8d1" path="res://Minigames/Lloreria/Sprites/Pollo.png" id="24_l71im"]
+[ext_resource type="Texture2D" uid="uid://bp8vju8kl7xri" path="res://Minigames/Lloreria/Sprites/Cebolla_blanca.png" id="25_1hxcf"]
+[ext_resource type="Texture2D" uid="uid://87ml8gdp7pej" path="res://Minigames/Lloreria/Sprites/Cebolla_roja.png" id="26_4e4ub"]
+[ext_resource type="Texture2D" uid="uid://kadntxgha8hy" path="res://Minigames/Lloreria/Sprites/Cebolla_verde.png" id="27_x6dym"]
+
+[sub_resource type="Resource" id="Resource_oybhb"]
+script = ExtResource("2_autod")
+minigameName = "La Llorería"
+description = "Para el hechizo completar
+las lágrimas debes recolectar
+pero ¡cuidado!, sin rebosar
+o algo malo puede pasar..."
+tutorialImage = ExtResource("3_hls51")
+developersAndPosition = Dictionary[String, String]({
+"Joel Pantaleón": "Programación e Implementación",
+"Luis Giraldo": "Arte y Concepto",
+"Marc Perelló": "VFX y Arte",
+"SFX/Música": "Freesound.org (qubodup, Bricklover, AntumDeluge / AudioCoffee)"
+})
+metadata/_custom_type_script = "uid://drgtpugs7dwxs"
+
+[sub_resource type="Curve2D" id="Curve2D_p363w"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -271, -394, 0, 0, 0, 0, -80, -207)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_mbsgq"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -272, -821, 0, 0, 0, 0, -52, -589)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_oybhb"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 216, -798, 0, 0, 0, 0, 67, -575)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_cnwpw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 197, -826, 0, 0, 0, 0, 60, -615)
+}
+point_count = 2
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fapxb"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_n56gy"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.2569202, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_4o5oj"]
+offsets = PackedFloat32Array(0, 0.3828829, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1.8984075, 0.7874649, 0, 1, 2.454227, 0, 0, 1)
+
+[node name="La Lloreria" type="Node2D"]
+script = ExtResource("1_3qy4t")
+minigameData = SubResource("Resource_oybhb")
+
+[node name="Fondo" type="TextureRect" parent="."]
+z_index = -1
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_wsrxl")
+
+[node name="CoordinadorLloreria" type="Node" parent="."]
+script = ExtResource("4_mbsgq")
+
+[node name="Jugador1" type="Node" parent="CoordinadorLloreria"]
+script = ExtResource("4_ym3xk")
+
+[node name="Camino" type="Path2D" parent="CoordinadorLloreria/Jugador1"]
+position = Vector2(351, 501)
+curve = SubResource("Curve2D_p363w")
+
+[node name="Mano" type="PathFollow2D" parent="CoordinadorLloreria/Jugador1/Camino"]
+visible = false
+z_index = 2
+position = Vector2(-271.0786, -394.07697)
+rotation = 0.7748166
+h_offset = -0.11
+
+[node name="Porcentaje" type="RichTextLabel" parent="CoordinadorLloreria/Jugador1/Camino/Mano"]
+offset_top = -58.27472
+offset_right = 188.41449
+offset_bottom = 40.0
+text = "{}"
+tab_size = 7
+
+[node name="ManoSprite" type="Sprite2D" parent="CoordinadorLloreria/Jugador1/Camino/Mano"]
+position = Vector2(-144.89426, -38.33597)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_w0n0g")
+
+[node name="PosCebolla" type="Node2D" parent="CoordinadorLloreria/Jugador1/Camino/Mano"]
+z_index = -1
+position = Vector2(40.929115, -48.361153)
+
+[node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador1"]
+position = Vector2(367, 400)
+
+[node name="PosMatraz" type="Node2D" parent="CoordinadorLloreria/Jugador1"]
+position = Vector2(367, 980)
+
+[node name="Bonk" type="Timer" parent="CoordinadorLloreria/Jugador1"]
+wait_time = 0.85
+one_shot = true
+
+[node name="Jugador2" type="Node" parent="CoordinadorLloreria"]
+script = ExtResource("4_ym3xk")
+
+[node name="Camino" type="Path2D" parent="CoordinadorLloreria/Jugador2"]
+position = Vector2(740, 886)
+curve = SubResource("Curve2D_mbsgq")
+
+[node name="Mano" type="PathFollow2D" parent="CoordinadorLloreria/Jugador2/Camino"]
+visible = false
+z_index = 2
+position = Vector2(-272.07568, -821.07983)
+rotation = 0.8119406
+h_offset = -0.11
+
+[node name="Porcentaje" type="RichTextLabel" parent="CoordinadorLloreria/Jugador2/Camino/Mano"]
+offset_top = -58.27472
+offset_right = 188.41449
+offset_bottom = 40.0
+text = "{}"
+tab_size = 7
+
+[node name="ManoSprite" type="Sprite2D" parent="CoordinadorLloreria/Jugador2/Camino/Mano"]
+position = Vector2(-214.71921, 8.568283)
+rotation = -1.5986047
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("8_o5nsi")
+
+[node name="PosCebolla" type="Node2D" parent="CoordinadorLloreria/Jugador2/Camino/Mano"]
+position = Vector2(30.687572, -4.4538155)
+
+[node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador2"]
+position = Vector2(760, 400)
+
+[node name="PosMatraz" type="Node2D" parent="CoordinadorLloreria/Jugador2"]
+position = Vector2(760, 980)
+
+[node name="Bonk" type="Timer" parent="CoordinadorLloreria/Jugador2"]
+wait_time = 0.85
+one_shot = true
+
+[node name="Jugador3" type="Node" parent="CoordinadorLloreria"]
+script = ExtResource("4_ym3xk")
+
+[node name="Camino" type="Path2D" parent="CoordinadorLloreria/Jugador3"]
+position = Vector2(1180, 880)
+curve = SubResource("Curve2D_oybhb")
+
+[node name="Mano" type="PathFollow2D" parent="CoordinadorLloreria/Jugador3/Camino"]
+visible = false
+z_index = 2
+position = Vector2(216.06111, -798.0915)
+rotation = 2.159833
+h_offset = -0.11
+
+[node name="Porcentaje" type="RichTextLabel" parent="CoordinadorLloreria/Jugador3/Camino/Mano"]
+offset_top = -58.27472
+offset_right = 188.41449
+offset_bottom = 40.0
+text = "{}"
+tab_size = 7
+
+[node name="ManoSprite" type="Sprite2D" parent="CoordinadorLloreria/Jugador3/Camino/Mano"]
+position = Vector2(-255.61682, -8.907016)
+rotation = -1.4560504
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("9_fa0q5")
+
+[node name="PosCebolla" type="Node2D" parent="CoordinadorLloreria/Jugador3/Camino/Mano"]
+position = Vector2(-36.336765, 30.27598)
+rotation = -3.1415927
+
+[node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador3"]
+position = Vector2(1175, 400)
+
+[node name="PosMatraz" type="Node2D" parent="CoordinadorLloreria/Jugador3"]
+position = Vector2(1175, 980)
+
+[node name="Bonk" type="Timer" parent="CoordinadorLloreria/Jugador3"]
+wait_time = 0.85
+one_shot = true
+
+[node name="Jugador4" type="Node" parent="CoordinadorLloreria"]
+script = ExtResource("4_ym3xk")
+
+[node name="Camino" type="Path2D" parent="CoordinadorLloreria/Jugador4"]
+position = Vector2(1620, 880)
+curve = SubResource("Curve2D_cnwpw")
+
+[node name="Mano" type="PathFollow2D" parent="CoordinadorLloreria/Jugador4/Camino"]
+visible = false
+z_index = 2
+position = Vector2(197.0599, -826.0923)
+rotation = 2.1466715
+h_offset = -0.11
+
+[node name="Porcentaje" type="RichTextLabel" parent="CoordinadorLloreria/Jugador4/Camino/Mano"]
+offset_top = -58.27472
+offset_right = 188.41449
+offset_bottom = 40.0
+text = "{}"
+tab_size = 7
+
+[node name="ManoSprite" type="Sprite2D" parent="CoordinadorLloreria/Jugador4/Camino/Mano"]
+position = Vector2(-122.77358, -92.43725)
+rotation = -3.2711358
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("10_rfqv2")
+
+[node name="PosCebolla" type="Node2D" parent="CoordinadorLloreria/Jugador4/Camino/Mano"]
+position = Vector2(47.753826, -40.472958)
+rotation = -4.9165926
+
+[node name="PosAnimalito" type="Node2D" parent="CoordinadorLloreria/Jugador4"]
+position = Vector2(1565, 400)
+
+[node name="PosMatraz" type="Node2D" parent="CoordinadorLloreria/Jugador4"]
+position = Vector2(1565, 980)
+
+[node name="Bonk" type="Timer" parent="CoordinadorLloreria/Jugador4"]
+wait_time = 0.85
+one_shot = true
+
+[node name="Temporizador" type="Timer" parent="CoordinadorLloreria"]
+wait_time = 11.0
+one_shot = true
+
+[node name="BarraDeTiempo" type="TextureRect" parent="CoordinadorLloreria/Temporizador"]
+z_index = 1
+material = ExtResource("17_cb2wk")
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("18_6nwqg")
+
+[node name="sombreado" type="TextureRect" parent="CoordinadorLloreria/Temporizador/BarraDeTiempo"]
+modulate = Color(1, 1, 1, 0.6117647)
+z_index = -1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("18_pd302")
+
+[node name="Tick" type="Timer" parent="CoordinadorLloreria"]
+wait_time = 0.33
+
+[node name="vfx" type="Node2D" parent="CoordinadorLloreria"]
+
+[node name="vfx_fuego_tiempo" type="CPUParticles2D" parent="CoordinadorLloreria/vfx"]
+z_index = -1
+material = SubResource("CanvasItemMaterial_fapxb")
+position = Vector2(1797, 1002)
+amount = 18
+texture = ExtResource("20_ki26j")
+randomness = 0.25
+emission_shape = 3
+emission_rect_extents = Vector2(50, 1)
+gravity = Vector2(0, -250)
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+angle_min = -360.0
+angle_max = 360.0
+scale_amount_min = 0.0
+scale_amount_max = 0.15
+scale_amount_curve = SubResource("Curve_n56gy")
+color = Color(0.8727137, 0.8727137, 0.8727137, 1)
+color_ramp = SubResource("Gradient_4o5oj")
+anim_offset_max = 1.0
+
+[node name="Cebollas" type="Node" parent="CoordinadorLloreria"]
+
+[node name="Pollo" type="Sprite2D" parent="CoordinadorLloreria/Cebollas"]
+z_index = -1
+position = Vector2(-366.00003, -71.999985)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("24_l71im")
+
+[node name="CebaRoja" type="Sprite2D" parent="CoordinadorLloreria/Cebollas"]
+z_index = -1
+position = Vector2(-193, -102)
+scale = Vector2(0.089999996, 0.089999996)
+texture = ExtResource("26_4e4ub")
+
+[node name="CebaVerde" type="Sprite2D" parent="CoordinadorLloreria/Cebollas"]
+z_index = -1
+position = Vector2(-186, 86)
+scale = Vector2(0.09000001, 0.09000001)
+texture = ExtResource("27_x6dym")
+
+[node name="CebaBlanca" type="Sprite2D" parent="CoordinadorLloreria/Cebollas"]
+z_index = -1
+position = Vector2(-380.00006, 87.999985)
+scale = Vector2(0.08999999, 0.08999999)
+texture = ExtResource("25_1hxcf")
+
+[node name="Escuchador" type="AudioListener2D" parent="CoordinadorLloreria"]
+current = true
+
+[node name="Musiquita" type="AudioStreamPlayer" parent="CoordinadorLloreria/Escuchador"]
+stream = ExtResource("18_cb2wk")
+volume_db = -15.0
+
+[node name="Yay" type="AudioStreamPlayer2D" parent="CoordinadorLloreria/Escuchador"]
+stream = ExtResource("19_6nwqg")
+volume_db = 3.985
+attenuation = 0.43527526
+panning_strength = 1.27
+
+[connection signal="timeout" from="CoordinadorLloreria/Temporizador" to="CoordinadorLloreria" method="_on_temporizador_timeout"]
+[connection signal="timeout" from="CoordinadorLloreria/Tick" to="CoordinadorLloreria" method="_on_tick_timeout"]

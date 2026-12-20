@@ -1,0 +1,98 @@
+[gd_scene load_steps=17 format=3 uid="uid://bomjy74fyyjaa"]
+
+[ext_resource type="Script" uid="uid://ixyotxxutgyq" path="res://Minigames/Lloreria/Scripts/lloreria_matraz.gd" id="1_pwi7k"]
+[ext_resource type="AudioStream" uid="uid://bywqbrcgig5t0" path="res://Minigames/Lloreria/Músicas/560768__bricklover__breaking-glass-3.mp3" id="4_egii6"]
+[ext_resource type="Material" uid="uid://dwuf7j8d8e7jx" path="res://Minigames/Lloreria/VFX/vfx/material/vfx_m_liquid.tres" id="5_1l72r"]
+[ext_resource type="AudioStream" uid="uid://bv2oeenjvxv1q" path="res://Minigames/Lloreria/Músicas/714257__qubodup__puff-of-smoke.wav" id="5_rm8ny"]
+[ext_resource type="Texture2D" uid="uid://iiai70t2fdef" path="res://Minigames/Lloreria/VFX/textures/Liquid_mask.png" id="6_1s0n4"]
+[ext_resource type="Texture2D" uid="uid://4b7p03fymhhe" path="res://Minigames/Lloreria/Sprites/Matraz.png" id="7_nyv3x"]
+[ext_resource type="Texture2D" uid="uid://wqqdifax8lec" path="res://Minigames/Lloreria/Sprites/Matraz_roto.png" id="8_mj78e"]
+[ext_resource type="Shader" uid="uid://bm6ueueoe18am" path="res://Minigames/Lloreria/VFX/vfx/material/shaders/vfx_liquid.tres" id="9_lwrh1"]
+[ext_resource type="Texture2D" uid="uid://cin3efhxdbo5" path="res://Minigames/Lloreria/VFX/textures/T_StarGlowCenter.png" id="10_egii6"]
+[ext_resource type="Texture2D" uid="uid://c2wc7uub8jymb" path="res://Minigames/Lloreria/VFX/textures/Charco_mask.png" id="11_rm8ny"]
+[ext_resource type="Texture2D" uid="uid://bo32svl2yjilj" path="res://Minigames/Lloreria/VFX/textures/T_rainbowgradient.png" id="12_ct5v3"]
+[ext_resource type="Texture2D" uid="uid://d3fidin6kehp0" path="res://Minigames/Lloreria/VFX/textures/T_Caustics.png" id="13_n7oky"]
+
+[sub_resource type="Curve2D" id="Curve2D_1l72r"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1, -21, 0, 0, 0, 0, -1, -306)
+}
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1s0n4"]
+size = Vector2(27.43961, 369.66718)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lwrh1"]
+resource_local_to_scene = true
+shader = ExtResource("9_lwrh1")
+shader_parameter/Tint = Color(0.44, 0.44, 0, 1)
+shader_parameter/Direction_n_Speed = Vector3(-0.5, 0.2, 0)
+shader_parameter/Main_Texture = ExtResource("10_egii6")
+shader_parameter/Rainbow_Texture = ExtResource("12_ct5v3")
+shader_parameter/Texture_Transitions = 1.0
+shader_parameter/Texture_Alpha = 0.9870000468825
+shader_parameter/Color_Contrast = -0.03099997772250001
+shader_parameter/Mask = ExtResource("11_rm8ny")
+shader_parameter/Liquid_Amount = -0.22799977332999968
+shader_parameter/Liquid_Contrast = 50.0
+shader_parameter/Water_Speed_N_Direction = Vector3(0, -0.2, 0)
+shader_parameter/Texture2DParameter = ExtResource("13_n7oky")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_egii6"]
+load_path = "res://.godot/imported/Charco_mask.png-1266d81efd1db12f0d3cac71a665d16f.ctex"
+
+[node name="Matraz" type="Node2D"]
+script = ExtResource("1_pwi7k")
+metadata/_edit_horizontal_guides_ = [-503.0]
+
+[node name="Recorrido" type="Path2D" parent="."]
+curve = SubResource("Curve2D_1l72r")
+
+[node name="Nivel" type="PathFollow2D" parent="Recorrido"]
+position = Vector2(-1, -21)
+rotation = -1.5707964
+
+[node name="Area" type="Area2D" parent="Recorrido/Nivel"]
+
+[node name="Collider" type="CollisionShape2D" parent="Recorrido/Nivel/Area"]
+position = Vector2(2.2801952, 0)
+shape = SubResource("RectangleShape2D_1s0n4")
+
+[node name="Crack" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_egii6")
+volume_db = 5.2
+bus = &"Music"
+
+[node name="Poof" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_rm8ny")
+volume_db = 7.511
+pitch_scale = 0.67
+bus = &"Music"
+
+[node name="Liquido" type="Sprite2D" parent="."]
+material = ExtResource("5_1l72r")
+position = Vector2(0, -174)
+scale = Vector2(0.2, 0.17)
+texture = ExtResource("6_1s0n4")
+
+[node name="Matraz" type="Sprite2D" parent="Liquido"]
+modulate = Color(1, 1, 1, 0.62352943)
+position = Vector2(0, 5.882263)
+scale = Vector2(0.99999994, 0.9999999)
+texture = ExtResource("7_nyv3x")
+
+[node name="MatrazRoto" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -173.00002)
+scale = Vector2(0.2, 0.17)
+texture = ExtResource("8_mj78e")
+
+[node name="Charco_Glow" type="Sprite2D" parent="MatrazRoto"]
+z_index = -1
+texture_repeat = 1
+material = SubResource("ShaderMaterial_lwrh1")
+position = Vector2(-9.999998, 988.23535)
+scale = Vector2(1.1, 1.1)
+texture = SubResource("CompressedTexture2D_egii6")
+
+[connection signal="body_entered" from="Recorrido/Nivel/Area" to="." method="_on_area_body_entered"]

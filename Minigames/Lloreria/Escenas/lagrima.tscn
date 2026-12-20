@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3 uid="uid://yl4tttvbt58g"]
+
+[ext_resource type="Script" uid="uid://dyr6dsuud06x5" path="res://Minigames/Lloreria/Scripts/lloreria_lagrima.gd" id="1_tsy8n"]
+[ext_resource type="Material" uid="uid://b7ji5mq0owfxa" path="res://Minigames/Lloreria/VFX/vfx/material/vfx_m_sparks.tres" id="2_0s8dh"]
+[ext_resource type="Texture2D" uid="uid://ccgie1ntqs3ar" path="res://Minigames/Lloreria/Sprites/Lagrima.png" id="2_sy4qa"]
+
+[sub_resource type="Curve" id="Curve_v1w0q"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.2569202, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7m2wu"]
+radius = 6.0
+
+[node name="Lágrima" type="CharacterBody2D"]
+script = ExtResource("1_tsy8n")
+velocidad = 400
+
+[node name="vfx_p_sparks_lagrimas" type="CPUParticles2D" parent="."]
+visibility_layer = 9
+material = ExtResource("2_0s8dh")
+lifetime = 0.25
+emission_shape = 1
+emission_sphere_radius = 5.12
+gravity = Vector2(0, 0)
+angle_max = 720.0
+scale_amount_min = 2.0
+scale_amount_max = 16.38
+scale_amount_curve = SubResource("Curve_v1w0q")
+color = Color(4.1879063, 3.3887136, 0, 1)
+
+[node name="LágrimaSprite" type="Sprite2D" parent="."]
+position = Vector2(0.99999994, -3)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("2_sy4qa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_7m2wu")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_7m2wu")
+
+[node name="Expiración" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Expiración" to="." method="_on_expiración_timeout"]

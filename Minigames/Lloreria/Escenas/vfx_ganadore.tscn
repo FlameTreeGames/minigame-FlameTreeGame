@@ -1,0 +1,105 @@
+[gd_scene load_steps=12 format=3 uid="uid://b3l1vgs53o07g"]
+
+[ext_resource type="Texture2D" uid="uid://dadkos6om51bu" path="res://Minigames/Lloreria/VFX/textures/T_flares.png" id="1_tv4g4"]
+[ext_resource type="Texture2D" uid="uid://cakkltw0twns7" path="res://Minigames/Lloreria/VFX/textures/Flames.png" id="2_qa6kh"]
+[ext_resource type="Texture2D" uid="uid://brojeoael8j3q" path="res://Minigames/Lloreria/VFX/textures/T_FireWhisps.png" id="3_wihp2"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_mcu0x"]
+
+[sub_resource type="Gradient" id="Gradient_0ewtb"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0, 0, 0, 0, 3.1672676, 3.0834246, 1.5502946, 0.3372549, 1.7757884, 2.5032542, 0, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_001gs"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_slhqs"]
+_data = [Vector2(0, 0.5333333), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.2569202, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_83w5k"]
+offsets = PackedFloat32Array(0, 0.14414415, 0.4234234, 0.7792793, 0.9414414)
+colors = PackedColorArray(0, 0, 0, 0, 1.3807716, 1.3447073, 0.65948355, 1, 3.4255767, 2.54581, 0, 1, 6.1484733, 0, 0, 1, 0.22, 0, 0, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pe46r"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_gi86n"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.5617978), -0.39365077, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_shgkt"]
+offsets = PackedFloat32Array(0, 0.14414415, 0.4234234, 0.7792793, 0.9414414)
+colors = PackedColorArray(0, 0, 0, 0, 1.3807716, 1.3447073, 0.65948355, 1, 3.4255767, 2.54581, 0, 1, 6.1484733, 0, 0, 1, 0.22, 0, 0, 1)
+
+[node name="vfx_ganadore" type="Node2D"]
+z_index = -1
+
+[node name="vfx_p_winner_flares" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_mcu0x")
+amount = 5
+texture = ExtResource("1_tv4g4")
+lifetime = 1.5
+lifetime_randomness = 0.15
+gravity = Vector2(0, 0)
+angular_velocity_min = -25.0
+angular_velocity_max = 25.0
+angle_min = -360.0
+angle_max = 360.0
+scale_amount_min = 0.15
+scale_amount_max = 0.2
+color_ramp = SubResource("Gradient_0ewtb")
+
+[node name="vfx_p_winner_fire" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_001gs")
+amount = 75
+texture = ExtResource("2_qa6kh")
+lifetime = 1.25
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 59.61
+direction = Vector2(1, 1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 139.56
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+orbit_velocity_min = -0.1
+orbit_velocity_max = 0.1
+radial_accel_min = 20.4
+radial_accel_max = 20.4
+angle_min = -360.0
+angle_max = 360.0
+scale_amount_min = 0.0
+scale_amount_max = 0.2
+scale_amount_curve = SubResource("Curve_slhqs")
+color_ramp = SubResource("Gradient_83w5k")
+anim_offset_max = 1.0
+
+[node name="vfx_p_winner_flames" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_pe46r")
+texture = ExtResource("3_wihp2")
+lifetime = 1.5
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 59.61
+direction = Vector2(1, 1)
+gravity = Vector2(0, 0)
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+orbit_velocity_min = -0.1
+orbit_velocity_max = 0.1
+radial_accel_min = 20.4
+radial_accel_max = 20.4
+angle_min = -360.0
+angle_max = 360.0
+scale_amount_curve = SubResource("Curve_gi86n")
+color_ramp = SubResource("Gradient_shgkt")
