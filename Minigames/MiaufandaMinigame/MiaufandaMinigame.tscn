@@ -17,89 +17,89 @@ minigameData = ExtResource("2_plslt")
 [node name="Node2D" type="Node2D" parent="." unique_id=711941806]
 
 [node name="Borde" type="Sprite2D" parent="Node2D" unique_id=871727390]
-z_index = 10
+z_index = 2
 position = Vector2(443, 534)
 texture = ExtResource("3_plslt")
 
 [node name="Borde2" type="Sprite2D" parent="Node2D" unique_id=1559807714]
-z_index = 10
+z_index = 2
 position = Vector2(1288, 537)
 texture = ExtResource("3_plslt")
 
 [node name="Borde2" type="Sprite2D" parent="Node2D/Borde2" unique_id=2052328616]
-z_index = 10
+z_index = 2
 position = Vector2(629, -94)
 rotation = 1.5707964
 texture = ExtResource("3_plslt")
 
 [node name="Borde3" type="Sprite2D" parent="Node2D/Borde2" unique_id=195983410]
-z_index = 10
+z_index = 2
 position = Vector2(628, 565)
 rotation = 1.5707964
 texture = ExtResource("3_plslt")
 
 [node name="Borde4" type="Sprite2D" parent="Node2D/Borde2" unique_id=1221516212]
-z_index = 10
+z_index = 2
 position = Vector2(-327, -94)
 rotation = 1.5707964
 texture = ExtResource("3_plslt")
 
 [node name="Borde5" type="Sprite2D" parent="Node2D/Borde2" unique_id=1506572533]
-z_index = 10
+z_index = 2
 position = Vector2(-328, 565)
 rotation = 1.5707964
 texture = ExtResource("3_plslt")
 
 [node name="Borde6" type="Sprite2D" parent="Node2D/Borde2" unique_id=1492538739]
-z_index = 10
+z_index = 2
 position = Vector2(-1289, -94)
 rotation = 1.5707964
 texture = ExtResource("3_plslt")
 
 [node name="Borde7" type="Sprite2D" parent="Node2D/Borde2" unique_id=1206873425]
-z_index = 10
+z_index = 2
 position = Vector2(-1290, 565)
 rotation = 1.5707964
 texture = ExtResource("3_plslt")
 
 [node name="Borde3" type="Sprite2D" parent="Node2D" unique_id=1458366374]
-z_index = 10
+z_index = 2
 position = Vector2(2130, 540)
 texture = ExtResource("3_plslt")
 
 [node name="Borde4" type="Sprite2D" parent="Node2D" unique_id=1403710860]
-z_index = 10
+z_index = 2
 position = Vector2(381, 1079)
 texture = ExtResource("3_plslt")
 
 [node name="Borde5" type="Sprite2D" parent="Node2D" unique_id=353381344]
-z_index = 10
+z_index = 2
 position = Vector2(1226, 1082)
 texture = ExtResource("3_plslt")
 
 [node name="Borde6" type="Sprite2D" parent="Node2D" unique_id=1043379365]
-z_index = 10
+z_index = 2
 position = Vector2(2068, 1085)
 texture = ExtResource("3_plslt")
 
 [node name="Borde7" type="Sprite2D" parent="Node2D" unique_id=834655251]
-z_index = 10
+z_index = 2
 position = Vector2(397, -2)
 texture = ExtResource("3_plslt")
 
 [node name="Borde8" type="Sprite2D" parent="Node2D" unique_id=565018235]
-z_index = 10
+z_index = 2
 position = Vector2(1242, 1)
 texture = ExtResource("3_plslt")
 
 [node name="Borde9" type="Sprite2D" parent="Node2D" unique_id=1456415872]
-z_index = 10
+z_index = 2
 position = Vector2(2084, 4)
 texture = ExtResource("3_plslt")
 
 [node name="Snow" type="CPUParticles2D" parent="." unique_id=1072217354]
 visible = false
-z_index = 100
+z_index = 3
 amount = 300
 texture = ExtResource("4_y75lr")
 lifetime = 20.0
