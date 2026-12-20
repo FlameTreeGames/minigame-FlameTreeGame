@@ -28,6 +28,7 @@ var color: Color:
 @onready var gpu_particles: GPUParticles2D = $GPUParticles2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var pezdo_sound_player: AudioStreamPlayer = $PezdoPlayer
+@onready var pezdo_burbujas_player: AudioStreamPlayer = $PezdoBurbujasPlayer
 @onready var label_multiplier: Label = $LabelMultiplier
 @onready var label_multiplier_text_size: int = label_multiplier.get_theme_font_size("font_size")
 @onready var sprite: Sprite2D = $Sprite
@@ -91,8 +92,11 @@ func start_farting() -> void:
 	timer_farting.start(WAIT_TIME)
 	set_animation("farting")
 	gpu_particles.emitting = true
-	pezdo_sound_player.pitch_scale = randf_range(0.5, 1.5)
+	var rand: float = randf_range(0.5, 1.5)
+	pezdo_sound_player.pitch_scale = rand
+	pezdo_burbujas_player.pitch_scale = rand
 	pezdo_sound_player.play()
+	pezdo_burbujas_player.play()
 	sprite.modulate = Color(
 						initial_color.r / 2,
 						initial_color.g / 2,
@@ -121,6 +125,7 @@ func no_more_farting() -> void:
 	acumulated_score = 0.0
 	multiplayer_index = 0
 	pezdo_sound_player.stop()
+	pezdo_burbujas_player.stop()
 	sprite.modulate = initial_color
 	#print("Te has peio %s segundos" % _time_farting())
 	timer_farting.stop()

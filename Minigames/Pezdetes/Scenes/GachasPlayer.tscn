@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cpdei0c4gficn" path="res://Sprites/GenericButton.png" id="2_aec2o"]
 [ext_resource type="AudioStream" uid="uid://c5125gr135lvx" path="res://Minigames/Pezdetes/Sounds/pezdo.mp3" id="3_hhote"]
 [ext_resource type="SpriteFrames" uid="uid://b5gv75lrcavdr" path="res://Minigames/Pezdetes/Animations/fish.tres" id="4_yjl1k"]
+[ext_resource type="AudioStream" uid="uid://bnpebwippn4kd" path="res://Minigames/Pezdetes/Sounds/PEDETE ACUATICO.mp3" id="5_ms20a"]
 [ext_resource type="PackedScene" uid="uid://b5gn72jho07n" path="res://Minigames/Pezdetes/Scenes/Particles/Bubble_Particle.tscn" id="5_orcu4"]
 [ext_resource type="Texture2D" uid="uid://c0g3meuxehlie" path="res://Minigames/Pezdetes/Sprites/FishAnimations/SurpriseIcon.png" id="6_gu1fj"]
 
@@ -127,7 +128,13 @@ one_shot = true
 
 [node name="PezdoPlayer" type="AudioStreamPlayer" parent="." unique_id=1415950203]
 stream = ExtResource("3_hhote")
-volume_db = -2.0
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="PezdoBurbujasPlayer" type="AudioStreamPlayer" parent="." unique_id=2057905468]
+stream = ExtResource("5_ms20a")
+volume_db = 13.048
+max_polyphony = 5
 bus = &"SFX"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1185233621]

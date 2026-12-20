@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0d0dba0wcj64" path="res://Minigames/Pezdetes/Scenes/lobster.gd" id="1_ld3r0"]
 [ext_resource type="SpriteFrames" uid="uid://cu2xerrpugwl0" path="res://Minigames/Pezdetes/Animations/lobster.tres" id="2_ww2qu"]
-[ext_resource type="AudioStream" uid="uid://ckrtb02c48r43" path="res://Minigames/Pezdetes/Sounds/SurprisedEffect.mp3" id="3_nqdsf"]
+[ext_resource type="AudioStream" uid="uid://46vt45bqewwh" path="res://Minigames/Pezdetes/Sounds/LANGOSTA EMPUTADA.mp3" id="3_a3ued"]
 [ext_resource type="Texture2D" uid="uid://bjc0oc4eorteh" path="res://Minigames/Pezdetes/Sprites/FishAnimations/AngryIcon.png" id="4_a3ued"]
 
 [sub_resource type="Animation" id="Animation_ww2qu"]
@@ -233,7 +233,7 @@ one_shot = true
 libraries/ = SubResource("AnimationLibrary_nqdsf")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1458278023]
-stream = ExtResource("3_nqdsf")
+stream = ExtResource("3_a3ued")
 volume_db = -13.0
 max_polyphony = 5
 
