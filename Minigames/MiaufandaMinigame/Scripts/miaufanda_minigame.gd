@@ -9,28 +9,8 @@ var PlayerViewPrefab = preload("res://Minigames/MiaufandaMinigame/player_view.ts
 var player_to_color: Array[String] = ["blue", "green", "yellow", "pink"]
 
 # Demo
-var cat_sequence: CatQueue = CatQueue.new([
-    # Gato 1: dos secuencias
-    Cat.new([
-        CatSequence.new([CatSequence.PressType.LONG, CatSequence.PressType.LONG, CatSequence.PressType.LONG, CatSequence.PressType.LONG]),
-        CatSequence.new([CatSequence.PressType.SHORT, CatSequence.PressType.SHORT, CatSequence.PressType.SHORT]),
-        CatSequence.new([CatSequence.PressType.LONG, CatSequence.PressType.SHORT, CatSequence.PressType.LONG, CatSequence.PressType.LONG]),
-    ]),
-      Cat.new([
-        CatSequence.new([CatSequence.PressType.SHORT, CatSequence.PressType.SHORT]),
-    ]),
+var cat_sequence: CatQueue = CatQueueGenerator.new().generate_cat_queue()
 
-    # Gato 2: una secuencia
-    Cat.new([
-        CatSequence.new([CatSequence.PressType.LONG, CatSequence.PressType.SHORT, CatSequence.PressType.LONG, CatSequence.PressType.SHORT]),
-    ]),
-    # Gato 3: tres secuencias
-    Cat.new([
-        CatSequence.new([CatSequence.PressType.SHORT]),
-        CatSequence.new([CatSequence.PressType.LONG, CatSequence.PressType.LONG]),
-        CatSequence.new([CatSequence.PressType.SHORT, CatSequence.PressType.LONG, CatSequence.PressType.SHORT]),
-    ]),
-])
 
 
 func _playerButtonIsPressed(player_id: int) -> void:
