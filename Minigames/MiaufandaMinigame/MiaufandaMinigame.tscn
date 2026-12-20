@@ -130,7 +130,8 @@ color_ramp = SubResource("Gradient_ttjwk")
 
 [node name="Music" type="AudioStreamPlayer" parent="Sound" unique_id=1953386694]
 stream = SubResource("AudioStreamOggVorbis_y75lr")
-volume_db = -7.8
+volume_db = -18.0
 
 [node name="End" type="AudioStreamPlayer" parent="Sound" unique_id=507265737]
 stream = ExtResource("5_ttjwk")
+volume_db = -20.0

@@ -50,10 +50,8 @@ func _playerButtonIsReleased(player_id: int) -> void:
     var expected_press_type: CatSequence.PressType = cat_sequence.get_current_press_type(players_to_positions[player_id])
 
     if player_press_type == expected_press_type:
-        print("J%d OK: %s" % [player_id, CatSequence.PressType.keys()[player_press_type]])
         players_to_positions[player_id].next_position(cat_sequence)
     else:
-        print("J%d FALLO: %s, se esperaba %s" % [player_id, CatSequence.PressType.keys()[player_press_type], CatSequence.PressType.keys()[expected_press_type]])
         players_to_positions[player_id].reset_position()
 
 

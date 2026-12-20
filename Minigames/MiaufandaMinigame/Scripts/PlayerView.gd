@@ -89,8 +89,6 @@ func load_clothes():
         if not textures.is_empty():
             clothes[folder_name] = textures
 
-    print("Loaded clothes categories: ", clothes.keys())
-
 
 func add_sticker():
     
@@ -107,7 +105,6 @@ func add_sticker():
             available_keys.append(key)
 
     if available_keys.is_empty():
-        print("All stickers have been used!")
         return
 
     var random_key: String = available_keys.pick_random()

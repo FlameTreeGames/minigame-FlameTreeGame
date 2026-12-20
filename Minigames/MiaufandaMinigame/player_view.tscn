@@ -126,7 +126,10 @@ texture = ExtResource("6_r7gpj")
 script = ExtResource("45_80opr")
 
 [node name="CorrectPressSound" type="AudioStreamPlayer" parent="Sound" unique_id=1163259319]
+volume_db = -8.0
 
 [node name="FailedPressSound" type="AudioStreamPlayer" parent="Sound" unique_id=1554070635]
+volume_db = -15.0
 
 [node name="EndSequenceSound" type="AudioStreamPlayer" parent="Sound" unique_id=1003828776]
+volume_db = -15.0
