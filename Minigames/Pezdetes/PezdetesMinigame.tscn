@@ -19,6 +19,12 @@
 [sub_resource type="Resource" id="Resource_gmbbq"]
 script = ExtResource("2_o6ni8")
 minigameName = "Pezdetes"
+description = "Bajo el agua unos pequeños peces necesitan liberar gaseosas presiones sin que la langosta  cocinera se entere. El pez que más agusto se quede será el ganador."
+developersAndPosition = Dictionary[String, String]({
+"Leo": "Musica y sonidos",
+"Max": "Artista",
+"Yago": "Programador"
+})
 metadata/_custom_type_script = "uid://drgtpugs7dwxs"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vyua3"]
