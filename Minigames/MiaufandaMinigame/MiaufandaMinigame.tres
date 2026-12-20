@@ -6,11 +6,13 @@
 [resource]
 script = ExtResource("1_kvnwc")
 minigameName = "Miaufanda"
-description = "Completa la secuencia de pulsaciones cortas (bolita) y largas (madejas con hilo largo) para vestir a los gatitos"
+description = "Es invierno, hace mucho frío y los gatitos del barrio están arrecíos. ¡Ayúdales poniéndoles ropa de abrigo!
+Sigue la secuencia de pulsaciones largas y cortas que aparecen en la caja de cartón para abrigar a los mininos."
 tutorialImage = ExtResource("2_1kf22")
 developersAndPosition = Dictionary[String, String]({
-"Emilio": "Desarrollador y Artista",
-"Guillermo": "Artista y Músico",
-"María": "Desarrolladora"
+"Emilio": "Desarrollador, Artista",
+"Guillermo": "Artista, Músico",
+"María": "Desarrolladora",
+"Pepe": "Desarrollador"
 })
 metadata/_custom_type_script = "uid://drgtpugs7dwxs"
