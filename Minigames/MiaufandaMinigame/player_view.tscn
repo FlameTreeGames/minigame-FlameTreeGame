@@ -15,7 +15,6 @@
 [ext_resource type="Texture2D" uid="uid://chhbty4kgfeoh" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Micha/micha_base.png" id="7_fc54c"]
 [ext_resource type="Texture2D" uid="uid://b6r4llicn5p08" path="res://Minigames/MiaufandaMinigame/Sprites/Presses/Dots/dot_idle_blue.png" id="7_nmyt1"]
 [ext_resource type="Texture2D" uid="uid://cfy8ep4hg7rxm" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Midnight/midnight_base.png" id="8_f651p"]
-[ext_resource type="Texture2D" uid="uid://ck3216btllk80" path="res://Minigames/MiaufandaMinigame/Sprites/cat_base_long.png" id="8_nmyt1"]
 [ext_resource type="Texture2D" uid="uid://cvlei021mp6rv" path="res://Minigames/MiaufandaMinigame/Sprites/Presses/Dashes/dash_clicked.png" id="8_wm5x3"]
 [ext_resource type="Texture2D" uid="uid://bhu5pi38kwarq" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Spotty/spotty_base.png" id="9_80opr"]
 [ext_resource type="Texture2D" uid="uid://0h4e2kbf3fhm" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/White/white_base.png" id="10_cvvba"]
@@ -44,6 +43,8 @@
 [ext_resource type="Texture2D" uid="uid://0ggqwrexfnae" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Spotty/spotty_ask.png" id="33_8c7up"]
 [ext_resource type="Texture2D" uid="uid://d3600wob3kl2j" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/White/white_ask.png" id="34_wyna0"]
 [ext_resource type="Material" uid="uid://baieqj6jqe3aw" path="res://Minigames/MiaufandaMinigame/Material/shadow_material.tres" id="36_w2chi"]
+[ext_resource type="Texture2D" uid="uid://blxwqrk6sbl3y" path="res://Minigames/MiaufandaMinigame/Sprites/Presses/Dashes/dash_idle_blue.png" id="41_fc54c"]
+[ext_resource type="Script" uid="uid://c31xmwontevy3" path="res://Minigames/MiaufandaMinigame/Scripts/sound.gd" id="45_80opr"]
 
 [node name="PlayerView" type="Node2D" unique_id=886327402]
 position = Vector2(0, 12)
@@ -110,7 +111,7 @@ position = Vector2(354, 122)
 rotation = -0.04363323
 script = ExtResource("3_iwn4i")
 dot_sprite = ExtResource("7_nmyt1")
-dash_sprite = ExtResource("8_nmyt1")
+dash_sprite = ExtResource("41_fc54c")
 dot_sprite_pressed = ExtResource("7_243cn")
 dash_sprite_pressed = ExtResource("8_wm5x3")
 spacing = 150.0
@@ -120,3 +121,12 @@ scale = Vector2(0.75, 0.75)
 texture = ExtResource("6_r7gpj")
 
 [node name="Sequence" type="Node2D" parent="Control/Sequence holder" unique_id=1714453137]
+
+[node name="Sound" type="Node" parent="." unique_id=56077811]
+script = ExtResource("45_80opr")
+
+[node name="CorrectPressSound" type="AudioStreamPlayer" parent="Sound" unique_id=1163259319]
+
+[node name="FailedPressSound" type="AudioStreamPlayer" parent="Sound" unique_id=1554070635]
+
+[node name="EndSequenceSound" type="AudioStreamPlayer" parent="Sound" unique_id=1003828776]

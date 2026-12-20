@@ -7,12 +7,14 @@ var players_to_positions: Dictionary[int, PlayerSequencePosition] = {}
 
 var PlayerViewPrefab = preload("res://Minigames/MiaufandaMinigame/player_view.tscn")
 var player_to_color: Array[String] = ["blue", "green", "yellow", "pink"]
+var player_to_sound: Array[String] = ["p0", "p1", "p2", "p3"]
 
-# Demo
 var cat_sequence: CatQueue = CatQueueGenerator.new().generate_cat_queue()
 
 @export var colors: Array[Color]
 
+@onready var background_music:AudioStreamPlayer = $"Sound/Music"
+@onready var end_music:AudioStreamPlayer = $"Sound/End"
 
 func _playerButtonIsPressed(player_id: int) -> void:
     if !has_game_started:
@@ -57,6 +59,7 @@ func _playerButtonIsReleased(player_id: int) -> void:
 
 func OnMinigameStarted() -> void:
     has_game_started = true
+    background_music.play()
     InputController.playerButtonPressed.connect(_playerButtonIsPressed)
     InputController.playerButtonReleased.connect(_playerButtonIsReleased)
     $Snow.visible = true
@@ -82,6 +85,11 @@ func OnMinigameStarted() -> void:
         view.sequenceHolder.dot_sprite = load("res://Minigames/MiaufandaMinigame/Sprites/Presses/Dots/dot_idle_%s.png" % color)
         view.sequenceHolder.dash_sprite = load("res://Minigames/MiaufandaMinigame/Sprites/Presses/Dashes/dash_idle_%s.png" % color)
 
+        var sound: String = player_to_sound[player]
+        view.sound.correct_press_sound.stream = load("res://Minigames/MiaufandaMinigame/Sounds/correct/correct_press_%s.wav" % sound)
+        view.sound.failed_press_sound.stream = load("res://Minigames/MiaufandaMinigame/Sounds/failed/failed_press_%s.wav" % sound)
+        view.sound.sequence_end_sound.stream = load("res://Minigames/MiaufandaMinigame/Sounds/end_sequence/end_sequence_%s.wav" % sound)
+
         players_to_positions[player].cat_finished.connect(view.move_cats)
         players_to_positions[player].start_sequence.connect(view.sequenceHolder.display_sequence)
         players_to_positions[player].complete_press.connect(view.sequenceHolder.complete_press)
@@ -98,6 +106,8 @@ func OnMinigameStarted() -> void:
 
 func end_game(winner_id) -> void:
     has_game_started = false
+    background_music.stop()
     ScoreManager.AddVictoryToPlayer(winner_id)
-    await get_tree().create_timer(1.0).timeout
+    await get_tree().create_timer(1.0).timeout  
+    end_music.stop()
     TransitionToNextMinigame()
