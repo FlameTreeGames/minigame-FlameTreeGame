@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cl5oiteodnf7x"
-path="res://.godot/imported/PlatoRojo.png-a1aa5587bef5a38039127a4dc711c135.ctex"
+uid="uid://cct8uf38nsj3g"
+path="res://.godot/imported/TutorialLloreria.png-fc45b057bcd02852aad335f1d1206e83.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Minigames/Lloreria/Sprites/PlatoRojo.png"
-dest_files=["res://.godot/imported/PlatoRojo.png-a1aa5587bef5a38039127a4dc711c135.ctex"]
+source_file="res://Minigames/Lloreria/Sprites/TutorialLloreria.png"
+dest_files=["res://.godot/imported/TutorialLloreria.png-fc45b057bcd02852aad335f1d1206e83.ctex"]
 
 [params]
 

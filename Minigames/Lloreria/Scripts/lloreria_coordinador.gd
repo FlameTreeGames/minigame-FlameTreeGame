@@ -5,7 +5,6 @@ class_name coordinadorLloreria
 @onready var barra_de_tiempo: TextureRect = $Temporizador/BarraDeTiempo
 @onready var timer_material: Material = barra_de_tiempo.get_material()
 @onready var tick: Timer = $Tick
-# gracias al señor Guizz por el tutorial de proyectiles
 
 @onready var players : Dictionary[int, LloreriaJugador] = {
 	0 : $Jugador1, 1 : $Jugador2, 2 : $Jugador3, 3 : $Jugador4}
@@ -37,11 +36,9 @@ signal tearBeat
 
 func Initialize(miniGame : minigameLloreria) -> void:
 	miniGameLloreria = miniGame
-	#current_players = PlayersController.GetCurrentPlayersIds()
-	#crear_animalitos()
-	#sacar_matraces()
 	for player in current_players:
 		players[player].comienza()
+		$Escuchador/Musiquita.play(16.8)
 	temporizador.start()
 	tick.start()
 	
@@ -67,26 +64,34 @@ func last_one_standing() -> bool:
 
 func seAcabo() -> void:
 	tick.stop()
+	var tween_out = get_tree().create_tween()
+	tween_out.tween_property($Escuchador/Musiquita, "volume_db", -50, 4)
 	for player in current_players:
 		players[player].seAcabo()
 	var ganadore = calcular_ganadore()
-	players[ganadore].ganadore()
+	if ganadore:
+		players[ganadore].ganadore()
+		$Escuchador/Yay.play()
 	await get_tree().create_timer(1).timeout
 	miniGameLloreria.GameEnded(ganadore)
 
-func calcular_ganadore() -> int:
-	var highest_score: float = 0.1
-	var ganador_id: int = 0 #####ver el asunto de si no gana nadie klk
+func calcular_ganadore():
+	var highest_score: float = 0.01
+	var ganador_id
 	var player_score: float
+	var lowest_tick
 	for player in current_players:
-		print ("player is " + str(player))
 		player_score = players[player].reportar_score()
 		if player_score > highest_score:
 			ganador_id = player
 			highest_score = player_score
-			print ("es mas alto")
-	print ("gana "+ str(ganador_id) + "con " +str(highest_score))
-	players[ganador_id].ganadore()
+			lowest_tick = players[player].reportar_ontick()
+		elif player_score == highest_score:
+			var player_ontick = players[player].reportar_ontick()
+			if (player_ontick < lowest_tick):
+				ganador_id = player
+				highest_score = player_score
+				lowest_tick = player_ontick
 	return ganador_id
 
 func crear_animalitos(): 
@@ -107,8 +112,6 @@ func crear_animalitos():
 func sacar_matraces(): 
 	var matrazScena = load("res://Minigames/Lloreria/Escenas/matraz.tscn")
 	for player in current_players:
-		print (player)
-		print (colores[player])
 		players[player].sacar_matraz(matrazScena, colores[player])
 
 func _on_temporizador_timeout() -> void:

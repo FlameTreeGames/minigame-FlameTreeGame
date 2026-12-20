@@ -15,7 +15,6 @@ var ojoBool : bool = randi() % 2 #elige un ojo para comenzar
 var ojo: Node2D
 
 func _ready() -> void:
-	print(self)
 	get_parent().get_parent().animalito = self #chapuza
 
 func animar(estadoAnimalito):

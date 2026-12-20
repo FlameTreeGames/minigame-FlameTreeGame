@@ -1,4 +1,5 @@
 extends CharacterBody2D
+# gracias al señor Guizz por el tutorial de proyectiles
 
 @export var velocidad = 200
 

@@ -1,7 +1,8 @@
-[gd_scene load_steps=26 format=3 uid="uid://c1b041teudnb4"]
+[gd_scene load_steps=29 format=3 uid="uid://c1b041teudnb4"]
 
 [ext_resource type="Script" uid="uid://cb2k8ud0arl3g" path="res://Minigames/Lloreria/Scripts/lloreria.gd" id="1_3qy4t"]
 [ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="2_autod"]
+[ext_resource type="Texture2D" uid="uid://cct8uf38nsj3g" path="res://Minigames/Lloreria/Sprites/TutorialLloreria.png" id="3_hls51"]
 [ext_resource type="Texture2D" uid="uid://de3h1bkj1jiul" path="res://Minigames/Lloreria/Sprites/Fondo Lloreria.png" id="3_wsrxl"]
 [ext_resource type="Script" uid="uid://xkvipo4xemk" path="res://Minigames/Lloreria/Scripts/lloreria_coordinador.gd" id="4_mbsgq"]
 [ext_resource type="Script" uid="uid://bpaqbr34rqeg8" path="res://Minigames/Lloreria/Scripts/lloreria_jugador.gd" id="4_ym3xk"]
@@ -11,7 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://bi26qd6bplpfw" path="res://Minigames/Lloreria/Sprites/Mano_horizontal_dcha.png" id="10_rfqv2"]
 [ext_resource type="Material" uid="uid://rs2krie5w1hv" path="res://Minigames/Lloreria/VFX/timer/Material/dissolve_material.tres" id="17_cb2wk"]
 [ext_resource type="Texture2D" uid="uid://dtcmrouy7gk6d" path="res://Minigames/Lloreria/VFX/timer/textures/Timer.png" id="18_6nwqg"]
+[ext_resource type="AudioStream" uid="uid://b311npn5k0tqw" path="res://Minigames/Lloreria/Músicas/758021__audiocoffee__halloween-time-97bpm-loop-ver3.wav" id="18_cb2wk"]
 [ext_resource type="Texture2D" uid="uid://ci0wgse8504qh" path="res://Minigames/Lloreria/VFX/textures/Timer_background.png" id="18_pd302"]
+[ext_resource type="AudioStream" uid="uid://cvekci7xtlxr2" path="res://Minigames/Lloreria/Músicas/417826__antumdeluge__witch-cackle.ogg" id="19_6nwqg"]
 [ext_resource type="Texture2D" uid="uid://cakkltw0twns7" path="res://Minigames/Lloreria/VFX/textures/Flames.png" id="20_ki26j"]
 [ext_resource type="Texture2D" uid="uid://vxbl1kv0x8d1" path="res://Minigames/Lloreria/Sprites/Pollo.png" id="24_l71im"]
 [ext_resource type="Texture2D" uid="uid://bp8vju8kl7xri" path="res://Minigames/Lloreria/Sprites/Cebolla_blanca.png" id="25_1hxcf"]
@@ -21,12 +24,16 @@
 [sub_resource type="Resource" id="Resource_oybhb"]
 script = ExtResource("2_autod")
 minigameName = "La Llorería"
-description = "Llena el matraz, ¡sin rebosar!"
+description = "Para el hechizo completar
+las lágrimas debes recolectar
+pero ¡cuidado!, sin rebosar
+o algo malo puede pasar..."
+tutorialImage = ExtResource("3_hls51")
 developersAndPosition = Dictionary[String, String]({
-"CalamityKiddo": "Diseño, programación",
-"Luciel": "Diseño y arte",
-"Maruku": "Diseño, arte y VFX",
-"Vivakov": "Músicas probablemente"
+"Joel Pantaleón": "Programación e Implementación",
+"Luis Giraldo": "Arte y Concepto",
+"Marc Perelló": "VFX y Arte",
+"SFX/Música": "Freesound.org (qubodup, Bricklover, AntumDeluge / AudioCoffee)"
 })
 metadata/_custom_type_script = "uid://drgtpugs7dwxs"
 
@@ -44,7 +51,7 @@ point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_oybhb"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 320, -811, 0, 0, 0, 0, 67, -575)
+"points": PackedVector2Array(0, 0, 0, 0, 216, -798, 0, 0, 0, 0, 67, -575)
 }
 point_count = 2
 
@@ -172,8 +179,8 @@ curve = SubResource("Curve2D_oybhb")
 [node name="Mano" type="PathFollow2D" parent="CoordinadorLloreria/Jugador3/Camino"]
 visible = false
 z_index = 2
-position = Vector2(320.08044, -811.075)
-rotation = 2.3909454
+position = Vector2(216.06111, -798.0915)
+rotation = 2.159833
 h_offset = -0.11
 
 [node name="Porcentaje" type="RichTextLabel" parent="CoordinadorLloreria/Jugador3/Camino/Mano"]
@@ -256,6 +263,7 @@ offset_bottom = 40.0
 texture = ExtResource("18_6nwqg")
 
 [node name="sombreado" type="TextureRect" parent="CoordinadorLloreria/Temporizador/BarraDeTiempo"]
+modulate = Color(1, 1, 1, 0.6117647)
 z_index = -1
 layout_mode = 0
 offset_right = 40.0
@@ -271,7 +279,6 @@ wait_time = 0.33
 z_index = -1
 material = SubResource("CanvasItemMaterial_fapxb")
 position = Vector2(1797, 1002)
-emitting = false
 amount = 18
 texture = ExtResource("20_ki26j")
 randomness = 0.25
@@ -294,7 +301,7 @@ anim_offset_max = 1.0
 [node name="Pollo" type="Sprite2D" parent="CoordinadorLloreria/Cebollas"]
 z_index = -1
 position = Vector2(-366.00003, -71.999985)
-scale = Vector2(0.07999999, 0.07999999)
+scale = Vector2(0.1, 0.1)
 texture = ExtResource("24_l71im")
 
 [node name="CebaRoja" type="Sprite2D" parent="CoordinadorLloreria/Cebollas"]
@@ -314,6 +321,19 @@ z_index = -1
 position = Vector2(-380.00006, 87.999985)
 scale = Vector2(0.08999999, 0.08999999)
 texture = ExtResource("25_1hxcf")
+
+[node name="Escuchador" type="AudioListener2D" parent="CoordinadorLloreria"]
+current = true
+
+[node name="Musiquita" type="AudioStreamPlayer" parent="CoordinadorLloreria/Escuchador"]
+stream = ExtResource("18_cb2wk")
+volume_db = -15.0
+
+[node name="Yay" type="AudioStreamPlayer2D" parent="CoordinadorLloreria/Escuchador"]
+stream = ExtResource("19_6nwqg")
+volume_db = 3.985
+attenuation = 0.43527526
+panning_strength = 1.27
 
 [connection signal="timeout" from="CoordinadorLloreria/Temporizador" to="CoordinadorLloreria" method="_on_temporizador_timeout"]
 [connection signal="timeout" from="CoordinadorLloreria/Tick" to="CoordinadorLloreria" method="_on_tick_timeout"]

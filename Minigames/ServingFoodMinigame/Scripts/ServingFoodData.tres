@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="MinigameData" format=3 uid="uid://dxf84l2io7jxy"]
+[gd_resource type="Resource" script_class="MinigameData" load_steps=3 format=3 uid="uid://dxf84l2io7jxy"]
 
 [ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="1_hh6tl"]
 [ext_resource type="Texture2D" uid="uid://bi6ercdq2vvjf" path="res://icon.svg" id="2_424bi"]

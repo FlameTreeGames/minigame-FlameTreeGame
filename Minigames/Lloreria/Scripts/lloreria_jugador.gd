@@ -1,19 +1,18 @@
 extends Node
 class_name LloreriaJugador
 
-#@onready var label: RichTextLabel = $Camino/Mano/Porcentaje
 @onready var mano: PathFollow2D = $Camino/Mano
 @onready var posAnimalito: Node2D = $PosAnimalito
 @onready var posMatraz: Node2D = $PosMatraz
 @onready var posCebolla: Node2D = $Camino/Mano/PosCebolla
 @onready var bonkTimer: Timer = $Bonk
-@onready var coord = get_parent() #get_tree().get_root().get_node("CoordinadorLloreria") #arreglar esta vaina
+@onready var coord = get_parent() #chapuza pero bueno
 @export var retroceso: float = 0.005
 @export var avance: float = 0.1
 @export var limiteinferior: float = 0.4 #comienza a llorar
 @export var limitemedio: float = 0.7 #llora más fuerte
 @onready var estado: String = "normal" #super intestable, pero bueno
-	
+
 var ticktimer: int = 0
 var animalito: LloreriaAnimalito
 var is_bonked: bool = false
@@ -28,7 +27,6 @@ func _ready() -> void:
 	bonkTimer.timeout.connect(_on_bonktimer_timeout)
 
 func _process(delta: float) -> void:
-	#label.text = str(estado)
 	if (mano.progress_ratio > 0.01):
 		mano.progress_ratio -= retroceso
 
@@ -54,35 +52,30 @@ func seAcabo():
 
 	
 func boom():
-	#kill player, efectitos
 	dead = true
 
 func bonk():
-	#efecto BONK en animalito
-	#animalito is bonked animacion
+	TweenAnimator.ShakeNode2D(animalito, 0.3, 3)
 	bonkTimer.start()
 	self.is_bonked = true
 
 func ganadore():
-	print(self)
-	print("is running winner")
 	win = true
+	control_estado()
 	animalito.ganadore()
 
 func reportar_score():
 	control_estado()
 	animalito.animar(estado)
-	print (self)
 	if (not dead):
 		score = matraz.nivel
-		print ("not dead, score = " + str(score))
 		
 	elif (dead):
 		score = 0.0
-		print ("dead, score = " + str(score))
-	print (score)
 	return score
 
+func reportar_ontick():
+	return matraz.on_tick
 
 func control_estado():
 	if dead:
@@ -117,7 +110,6 @@ func crear_animalito(escenaAnimalito: PackedScene, cebolla: Sprite2D):
 	posAnimalito.add_child.call_deferred(animaInstancia)
 
 func sacar_matraz(escenaMatraz: PackedScene, tinte: Color):
-	print ("sacando matraces")
 	mano.show()
 	var matrazInstancia = escenaMatraz.instantiate()
 	matrazInstancia.tinteJugadore = tinte
@@ -129,7 +121,6 @@ func _on_bonktimer_timeout():
 func on_tearBeat():
 	if not running:
 		return
-	print ("TICK " + str(ticktimer))
 	ticktimer += 1
 	control_estado()
 	animalito.animar(estado)
