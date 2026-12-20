@@ -24,7 +24,7 @@ region = Rect2(0, 0, 428, 548)
 [resource]
 animations = [{
 "frames": [{
-"duration": 5.0,
+"duration": 3.0,
 "texture": ExtResource("1_cqymy")
 }, {
 "duration": 5.0,
