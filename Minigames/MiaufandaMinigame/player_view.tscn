@@ -1,13 +1,22 @@
 [gd_scene format=3 uid="uid://cjyxpaui07xgy"]
 
 [ext_resource type="Script" uid="uid://cue3yova8ttaq" path="res://Minigames/MiaufandaMinigame/Scripts/PlayerView.gd" id="1_3kg38"]
+[ext_resource type="Texture2D" uid="uid://2p5imgh56cbo" path="res://Minigames/MiaufandaMinigame/Sprites/papelito.png" id="2_ahyn1"]
 [ext_resource type="Texture2D" uid="uid://0n7bmb0tgbp0" path="res://Minigames/MiaufandaMinigame/Sprites/cat_placeholder.png" id="2_iwn4i"]
 [ext_resource type="Script" uid="uid://cbqvbtchpm5np" path="res://Minigames/MiaufandaMinigame/Scripts/SequenceHolder.gd" id="3_iwn4i"]
+[ext_resource type="Texture2D" uid="uid://dwso5wctrvmb8" path="res://Minigames/MiaufandaMinigame/Sprites/cat_base.png" id="4_0pjdb"]
+[ext_resource type="Texture2D" uid="uid://dkb60564nds82" path="res://Minigames/MiaufandaMinigame/Sprites/cartonsito.png" id="6_r7gpj"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_iwn4i"]
 load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ahyn1"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_r7gpj"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lrwam"]
 load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
 
 [node name="PlayerView" type="Node2D" unique_id=886327402]
@@ -25,7 +34,7 @@ offset_top = -270.0
 offset_right = 480.0
 offset_bottom = 270.0
 
-[node name="ColorRect" type="ColorRect" parent="Control" unique_id=159602193]
+[node name="ColorRect" type="TextureRect" parent="Control" unique_id=294485587]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,9 +43,10 @@ offset_left = 4.0
 offset_right = 4.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_ahyn1")
 
 [node name="MainCat" type="Sprite2D" parent="Control" unique_id=1096041407]
-position = Vector2(718, 347)
+position = Vector2(809, 344)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("2_iwn4i")
 
@@ -48,18 +58,25 @@ texture = ExtResource("2_iwn4i")
 [node name="Small Cat 2" type="Sprite2D" parent="Control" unique_id=2093454415]
 position = Vector2(161, 416)
 scale = Vector2(0.4, 0.4)
-texture = ExtResource("2_iwn4i")
+texture = ExtResource("4_0pjdb")
 
 [node name="Small Cat (Dummy)" type="Sprite2D" parent="Control" unique_id=436886486]
 position = Vector2(-80.999985, 409)
 scale = Vector2(0.4, 0.4)
-texture = ExtResource("2_iwn4i")
+texture = ExtResource("4_0pjdb")
 
 [node name="Sequence holder" type="Node2D" parent="Control" unique_id=1933497117]
-position = Vector2(300, 150)
+position = Vector2(354, 122)
+rotation = -0.04363323
 script = ExtResource("3_iwn4i")
 dot_sprite = SubResource("CompressedTexture2D_iwn4i")
 dash_sprite = SubResource("CompressedTexture2D_ahyn1")
+dot_sprite_pressed = SubResource("CompressedTexture2D_r7gpj")
+dash_sprite_pressed = SubResource("CompressedTexture2D_lrwam")
 spacing = 150.0
 
 [node name="Cardboard" type="Sprite2D" parent="Control/Sequence holder" unique_id=741172418]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("6_r7gpj")
+
+[node name="Sequence" type="Node2D" parent="Control/Sequence holder" unique_id=1714453137]

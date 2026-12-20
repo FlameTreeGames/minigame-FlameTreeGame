@@ -12,7 +12,7 @@ var PlayerViewPrefab = preload("res://Minigames/MiaufandaMinigame/player_view.ts
 var cat_sequence: CatQueue = CatQueue.new([
     # Gato 1: dos secuencias
     Cat.new([
-        CatSequence.new([CatSequence.PressType.LONG]),
+        CatSequence.new([CatSequence.PressType.LONG, CatSequence.PressType.LONG]),
     ]),
       Cat.new([
         CatSequence.new([CatSequence.PressType.SHORT, CatSequence.PressType.SHORT]),
@@ -87,10 +87,13 @@ func OnMinigameStarted() -> void:
         var view: PlayerView = PlayerViewPrefab.instantiate()
         view.position = Vector2(x_base_position, y_base_position)
         add_child(view)
-        players_to_positions[player].cat_finished.connect(view.move_cats)
-        players_to_positions[player].start_sequence.connect(view.new_sequence)
         
-        players_to_positions[player].start_sequence.emit(cat_sequence.queue[0].sequences[0].press_sequence)
+        
+        players_to_positions[player].cat_finished.connect(view.move_cats)
+        players_to_positions[player].start_sequence.connect(view.sequenceHolder.display_sequence)
+        players_to_positions[player].complete_press.connect(view.sequenceHolder.complete_press)
+        
+        players_to_positions[player].start_sequence.emit(cat_sequence.queue[0].sequences[0].press_sequence, true)
         
 func end_game(winner_id) -> void:
     ScoreManager.AddVictoryToPlayer(winner_id)
