@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3 uid="uid://qohmhtbc0b7n"]
+
+[ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="1_85l4f"]
+[ext_resource type="Texture2D" uid="uid://u08ryccp55mu" path="res://Minigames/Balloons/preview.png" id="2_k40it"]
+
+[resource]
+script = ExtResource("1_85l4f")
+minigameName = "Balloons"
+description = "Infla todo lo que puedas sin que explote, Ojo que se desinfla. (Soporta pulsaciones repetitivas/rapidas y estrategicas/prolongadas)"
+tutorialImage = ExtResource("2_k40it")
+developersAndPosition = Dictionary[String, String]({
+"2D Artist": "ByLiberty /  RedEye~",
+"Developer": "Otha Scarlet"
+})
+metadata/_custom_type_script = "uid://drgtpugs7dwxs"

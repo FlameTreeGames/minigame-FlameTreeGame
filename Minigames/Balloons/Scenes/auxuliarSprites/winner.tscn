@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://40wxmjpsot8p"]
+
+[ext_resource type="PackedScene" uid="uid://begcmuovnxhdo" path="res://Assets/winner.kra" id="1_ajgwe"]
+
+[node name="winner" unique_id=757016409 instance=ExtResource("1_ajgwe")]

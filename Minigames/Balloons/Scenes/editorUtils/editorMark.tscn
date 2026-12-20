@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cuccrdgqlgxws"]
+
+[ext_resource type="Script" uid="uid://58c2tn3exybw" path="res://Scripts/utils/editor_mark.gd" id="1_o3j1f"]
+[ext_resource type="Texture2D" uid="uid://ojg77va8x1v2" path="res://icon.svg" id="1_o4e0q"]
+
+[node name="EditorMark" type="Node2D" unique_id=398827548]
+script = ExtResource("1_o3j1f")
+
+[node name="Control" type="Control" parent="." unique_id=949603507]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=2107193259]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Icon" type="Sprite2D" parent="Control/VBoxContainer" unique_id=660539249]
+texture = ExtResource("1_o4e0q")
+offset = Vector2(0, -19.755)
+
+[node name="Label" type="Label" parent="Control/VBoxContainer" unique_id=1238974120]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+offset_transform_enabled = true
+offset_transform_position = Vector2(-55.47, 51.635)
+text = "EDITOR VISUAL
+ONLY"
+horizontal_alignment = 1
+vertical_alignment = 1

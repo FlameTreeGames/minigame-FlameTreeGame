@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://6f4ogpbwkl8t"]
+
+[ext_resource type="PackedScene" uid="uid://b3xxywx0im132" path="res://Scenes/balloon.tscn" id="1_sjwgt"]
+[ext_resource type="Texture2D" uid="uid://drm2x05e1weqj" path="res://Assets/globos_kra_imported_files/globo2 fijo.png" id="2_uiprt"]
+[ext_resource type="Texture2D" uid="uid://b6j0qstpkcfy3" path="res://Assets/globos_kra_imported_files/globo2 movil.png" id="3_mqn5m"]
+
+[node name="Balloon" unique_id=1088529173 instance=ExtResource("1_sjwgt")]
+
+[node name="FixedSide" parent="." index="0" unique_id=1458801906]
+texture = ExtResource("2_uiprt")
+
+[node name="MovableSide" parent="Pivot/Movable" parent_id_path=PackedInt32Array(504290431) index="0" unique_id=1361380207]
+texture = ExtResource("3_mqn5m")

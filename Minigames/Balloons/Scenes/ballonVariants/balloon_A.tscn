@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://byofvjafr7ter"]
+
+[ext_resource type="PackedScene" uid="uid://b3xxywx0im132" path="res://Scenes/balloon.tscn" id="1_kmimo"]
+
+[node name="Balloon" unique_id=1088529173 instance=ExtResource("1_kmimo")]
