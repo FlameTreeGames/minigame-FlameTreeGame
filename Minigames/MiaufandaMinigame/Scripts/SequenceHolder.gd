@@ -22,6 +22,8 @@ var press_tween: Tween
 var shake_tween: Tween
 var original_position: Vector2
 
+var new_sequence_tween: Tween
+
 func _ready():
     original_position = self.position
 
@@ -37,12 +39,20 @@ func display_sequence(sequence:Array[CatSequence.PressType]):
         var press = sequence[i]
         var sprite:Sprite2D = Sprite2D.new()
         
-        sprite.scale = dot_scale_vector if press == CatSequence.PressType.SHORT else dash_scale_vector
+        var target_scale := dot_scale_vector if press == CatSequence.PressType.SHORT else dash_scale_vector
+        sprite.scale = Vector2.ZERO
         sprite.texture = dot_sprite if press == CatSequence.PressType.SHORT else dash_sprite
         sprite.position.x = (i - (sequence.size() - 1) / 2.0) * spacing
         sprite.position.y = 0
         
         sequenceNode.add_child(sprite)
+        
+        new_sequence_tween = create_tween()
+        new_sequence_tween.tween_property(sprite, "scale", target_scale, 0.15) \
+            .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+            
+        await new_sequence_tween.finished
+        
         
     new_sequence_animation_complete.emit()
     
