@@ -142,7 +142,7 @@ offset_bottom = 40.0
 
 [node name="multiplier1" type="AnimatedSprite2D" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=1567168238]
 modulate = Color(0.8117647, 1, 1, 1)
-position = Vector2(246.99998, 432)
+position = Vector2(277.00006, 421)
 rotation = -0.5235988
 scale = Vector2(0.095171645, 0.07453708)
 sprite_frames = SubResource("SpriteFrames_vyua3")
