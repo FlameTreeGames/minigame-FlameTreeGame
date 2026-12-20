@@ -29,9 +29,32 @@ var playerSequencePosition: PlayerSequencePosition
 var clothes: Dictionary = {}
 var used_clothes: Array[String] = []
 
+var mainCatStyle: int
+var smallCat1Style: int
+var smallCat2Style: int
+var smallCatDummyStyle:int
+
+@export var normal_cats: Array[Texture2D]
+@export var sad_cats: Array[Texture2D]
+@export var happy_cats: Array[Texture2D]
+@export var askings_cats: Array[Texture2D]
+
+func generate_random_cat() ->int:
+    return randi() % normal_cats.size()
 
 func _ready():
     load_clothes()
+    mainCatStyle = generate_random_cat()
+    smallCat1Style = generate_random_cat()
+    smallCat2Style = generate_random_cat()
+    smallCatDummyStyle = generate_random_cat()
+    
+    MainCat.texture = normal_cats[mainCatStyle]
+    SmallCat1.texture = normal_cats[smallCat1Style]
+    SmallCat2.texture = normal_cats[smallCat2Style]
+    SmallCatDummy.texture = normal_cats[smallCatDummyStyle]
+    await get_tree().create_timer(0.7).timeout
+    MainCat.texture = askings_cats[mainCatStyle]
 
 func load_clothes():
     clothes.clear()
@@ -66,6 +89,7 @@ func load_clothes():
 
 
 func add_sticker():
+    MainCat.texture = askings_cats[mainCatStyle]
     if sticker_mat == null:
         push_error("sticker_mat is not assigned in the inspector")
         return
@@ -103,9 +127,14 @@ func reset_stickers():
 
     used_clothes.clear()
 
+func failed():
+    MainCat.texture = sad_cats[mainCatStyle]
+
 func move_cats():
     await get_tree().create_timer(0.5).timeout
 
+
+    MainCat.texture = happy_cats[mainCatStyle]
     var tween = create_tween()
     
     tween.set_trans(Tween.TRANS_SINE)
@@ -125,6 +154,17 @@ func move_cats():
     tween.tween_method(_wobble_cats, 0.0, 1.0, move_cats_duration).set_trans(Tween.TRANS_LINEAR)
     
     await tween.finished
+    
+    mainCatStyle = smallCat1Style
+    smallCat1Style = smallCat2Style
+    smallCat2Style = smallCatDummyStyle
+    smallCatDummyStyle = generate_random_cat()
+    
+    MainCat.texture = askings_cats[mainCatStyle]
+    SmallCat1.texture = normal_cats[smallCat1Style]
+    SmallCat2.texture = normal_cats[smallCat2Style]
+    SmallCatDummy.texture = normal_cats[smallCatDummyStyle]
+    
 
     reset_stickers()
     MainCat.position = mainCatPosition

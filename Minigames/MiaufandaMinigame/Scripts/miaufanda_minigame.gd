@@ -31,7 +31,6 @@ var cat_sequence: CatQueue = CatQueue.new([
 ])
 
 
-
 func _playerButtonIsPressed(player_id: int) -> void:
     if !has_game_started:
         return
@@ -63,7 +62,7 @@ func _playerButtonIsReleased(player_id: int) -> void:
 
     var player_press_type: CatSequence.PressType = CatSequence.PressType.LONG if time_pressed > press_threshold else CatSequence.PressType.SHORT
 
-    var expected_press_type : CatSequence.PressType = cat_sequence.get_current_press_type(players_to_positions[player_id])
+    var expected_press_type: CatSequence.PressType = cat_sequence.get_current_press_type(players_to_positions[player_id])
 
     if player_press_type == expected_press_type:
         print("J%d OK: %s" % [player_id, CatSequence.PressType.keys()[player_press_type]])
@@ -87,7 +86,7 @@ func OnMinigameStarted() -> void:
         var y_base_position: int = 275
 
         if player % 2 == 1:
-            x_base_position+= 960
+            x_base_position += 960
 
         if player > 1:
             y_base_position += 540
@@ -96,7 +95,7 @@ func OnMinigameStarted() -> void:
         view.position = Vector2(x_base_position, y_base_position)
         add_child(view)
 
-        var color:String = player_to_color[player]
+        var color: String = player_to_color[player]
         view.sequenceHolder.dot_sprite = load("res://Minigames/MiaufandaMinigame/Sprites/Presses/Dots/dot_idle_%s.png" % color)
         view.sequenceHolder.dash_sprite = load("res://Minigames/MiaufandaMinigame/Sprites/Presses/Dashes/dash_idle_%s.png" % color)
 
@@ -106,6 +105,7 @@ func OnMinigameStarted() -> void:
         players_to_positions[player].complete_sequence.connect(view.add_sticker)
         view.sequenceHolder.new_sequence_animation_complete.connect(players_to_positions[player].stop_waiting_for_view)
         players_to_positions[player].failed.connect(view.sequenceHolder.reset_pressed)
+        players_to_positions[player].failed.connect(view.failed)
 
         players_to_positions[player].start_sequence.emit(cat_sequence.queue[0].sequences[0].press_sequence)
 
