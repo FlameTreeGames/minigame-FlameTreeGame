@@ -2,19 +2,29 @@ class_name PlayerSequencePosition
 
 signal player_won(player:int)
 signal cat_finished()
-signal start_sequence(sequence:CatSequence)
+signal start_sequence(sequence:Array[CatSequence.PressType])
 signal complete_press(press_position:int)
+signal failed()
 
 var player: int
 var cat_position: int = 0
 var sequence_position: int = 0
 var press_position: int = 0
 
+var waiting_for_view:bool = false
+
 func _init(_player:int):
     player = _player
+    
+func set_wait_for_view():
+    waiting_for_view = true
+    
+func stop_waiting_for_view():
+    waiting_for_view = false
 
 func reset_position():
     press_position = 0
+    failed.emit()
     
 func next_position(cat_queue: CatQueue):
     
@@ -40,5 +50,5 @@ func next_position(cat_queue: CatQueue):
         print("Se hiso la ganasión")
         player_won.emit(player)
     elif has_sequence_completed:
+        set_wait_for_view()
         start_sequence.emit(cat_queue.queue[cat_position].sequences[sequence_position].press_sequence)
-        

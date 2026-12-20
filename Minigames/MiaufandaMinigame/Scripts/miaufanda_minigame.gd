@@ -7,7 +7,6 @@ var players_to_positions: Dictionary[int, PlayerSequencePosition] = {}
 
 var PlayerViewPrefab = preload("res://Minigames/MiaufandaMinigame/player_view.tscn")
 
-
 # Demo
 var cat_sequence: CatQueue = CatQueue.new([
     # Gato 1: dos secuencias
@@ -39,6 +38,9 @@ func _playerButtonIsPressed(player_id: int) -> void:
     if player_id not in PlayersController.GetCurrentPlayersIds():
         return
     
+    if players_to_positions[player_id].waiting_for_view:
+        return
+    
     started_pressing_time[player_id] = Time.get_ticks_msec()
 
 
@@ -51,8 +53,13 @@ func _playerButtonIsReleased(player_id: int) -> void:
         
     if started_pressing_time[player_id] == 0:
         return
+        
+    if players_to_positions[player_id].waiting_for_view:
+        return
     
     var time_pressed = Time.get_ticks_msec() - started_pressing_time[player_id]
+    started_pressing_time[player_id] = 0
+    
     var player_press_type: CatSequence.PressType = CatSequence.PressType.LONG if time_pressed > press_threshold else CatSequence.PressType.SHORT
     
     var expected_press_type : CatSequence.PressType = cat_sequence.get_current_press_type(players_to_positions[player_id])
@@ -92,10 +99,13 @@ func OnMinigameStarted() -> void:
         players_to_positions[player].cat_finished.connect(view.move_cats)
         players_to_positions[player].start_sequence.connect(view.sequenceHolder.display_sequence)
         players_to_positions[player].complete_press.connect(view.sequenceHolder.complete_press)
+        view.sequenceHolder.new_sequence_animation_complete.connect(players_to_positions[player].stop_waiting_for_view)
+        players_to_positions[player].failed.connect(view.sequenceHolder.reset_pressed)
         
-        players_to_positions[player].start_sequence.emit(cat_sequence.queue[0].sequences[0].press_sequence, true)
+        players_to_positions[player].start_sequence.emit(cat_sequence.queue[0].sequences[0].press_sequence)
         
 func end_game(winner_id) -> void:
+    has_game_started = false
     ScoreManager.AddVictoryToPlayer(winner_id)
     await get_tree().create_timer(1.0).timeout
     TransitionToNextMinigame()

@@ -7,26 +7,35 @@ extends Node2D
 @export var dash_sprite_pressed: Texture2D
 @export var spacing: float = 30.0
 
+signal new_sequence_animation_complete()
+
+@export var dot_scale_vector:Vector2 = Vector2(0.5, 0.5)
+@export var dash_scale_vector:Vector2 = Vector2(1, 0.5)
+
 @onready var sequenceNode: Node2D = $Sequence
 var press_tween: Tween
 
-func display_sequence(sequence:Array[CatSequence.PressType], is_first_sequence:bool=false): 
+func display_sequence(sequence:Array[CatSequence.PressType]):
     if press_tween and press_tween.is_running():
         await press_tween.finished
     
     for child in sequenceNode.get_children():
+        sequenceNode.remove_child(child)
         child.queue_free()
     
     for i in range(sequence.size()):
         var press = sequence[i]
         var sprite:Sprite2D = Sprite2D.new()
         
-        sprite.scale = Vector2(0.5, 0.5) if press == CatSequence.PressType.SHORT else Vector2(1, 0.5)
+        sprite.scale = dot_scale_vector if press == CatSequence.PressType.SHORT else dash_scale_vector
         sprite.texture = dot_sprite if press == CatSequence.PressType.SHORT else dash_sprite
         sprite.position.x = (i - (sequence.size() - 1) / 2.0) * spacing
         sprite.position.y = 0
         
         sequenceNode.add_child(sprite)
+        
+    new_sequence_animation_complete.emit()
+    
         
 func complete_press(press_position:int):
     var nodeSprite = sequenceNode.get_child(press_position)
@@ -39,4 +48,19 @@ func complete_press(press_position:int):
     press_tween.tween_callback(func(): nodeSprite.texture = newTexture)
     press_tween.tween_property(nodeSprite, "scale", base_scale, 0.15) \
         .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func reset_pressed():
+    if press_tween: press_tween.kill()
+    for node in sequenceNode.get_children():
+        if node.texture == dot_sprite_pressed:
+            node.texture = dot_sprite
+        elif node.texture == dash_sprite_pressed:
+            node.texture = dash_sprite
+        if node.texture == dot_sprite:
+            node.scale = dot_scale_vector
+        elif node.texture == dash_sprite:
+            node.scale = dash_scale_vector
+        
+            
+        
     
