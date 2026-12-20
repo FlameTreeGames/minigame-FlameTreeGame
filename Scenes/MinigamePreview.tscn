@@ -3,14 +3,16 @@
 [ext_resource type="Script" uid="uid://bohqav4p0t8rq" path="res://Scripts/Controllers/MinigamePreviewController.gd" id="1_1atff"]
 [ext_resource type="Script" uid="uid://c2iof7cfcdveo" path="res://Scripts/Minigames/MinigameReadyButton.gd" id="2_njhng"]
 [ext_resource type="Texture2D" uid="uid://cpdei0c4gficn" path="res://Sprites/GenericButton.png" id="3_hxbka"]
+[ext_resource type="AudioStream" uid="uid://c568rw0iv1b31" path="res://Sounds/TutorialSong.mp3" id="4_njhng"]
 
-[node name="Minigame Preview" type="Node2D" unique_id=26331430 node_paths=PackedStringArray("playerReadyButtons", "tutorialSprite", "titleLabel", "descriptionLabel", "developersLabel")]
+[node name="Minigame Preview" type="Node2D" unique_id=26331430 node_paths=PackedStringArray("playerReadyButtons", "tutorialSprite", "titleLabel", "descriptionLabel", "developersLabel", "tutorialSongPlayer")]
 script = ExtResource("1_1atff")
 playerReadyButtons = [NodePath("Player 1 Ready"), NodePath("Player 2 Ready"), NodePath("Player 3 Ready"), NodePath("Player 4 Ready")]
 tutorialSprite = NodePath("TextureRect")
 titleLabel = NodePath("Title")
 descriptionLabel = NodePath("Descripción")
 developersLabel = NodePath("DevelopBy")
+tutorialSongPlayer = NodePath("Tutorial Song")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1659633289]
 z_index = 99
@@ -162,3 +164,9 @@ offset_bottom = -31.0
 rotation = -0.39709458
 theme_override_font_sizes/font_size = 47
 text = "Ready!"
+
+[node name="Tutorial Song" type="AudioStreamPlayer2D" parent="." unique_id=1618976478]
+stream = ExtResource("4_njhng")
+bus = &"Music"
+playback_type = 1
+parameters/looping = true

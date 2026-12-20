@@ -41,6 +41,7 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://Audio/": "purple",
+"res://Fonts/": "green",
 "res://Graphics/": "pink",
 "res://Materials/": "orange",
 "res://Minigames/": "pink",
@@ -48,6 +49,7 @@ folder_colors={
 "res://Scenes/": "purple",
 "res://Scripts/": "teal",
 "res://Shaders/": "yellow",
+"res://Sounds/": "red",
 "res://Sprites/": "blue"
 }
 

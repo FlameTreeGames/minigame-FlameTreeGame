@@ -10,12 +10,15 @@ var minigameParent :MinigameBase
 @export var descriptionLabel: Label
 @export var developersLabel : Label
 
+@export var tutorialSongPlayer: AudioStreamPlayer2D
+
 
 func Initialize(minigame: MinigameBase, minigameData: MinigameData) -> void:
 	minigameParent = minigame
 	tutorialSprite.texture = minigameData.tutorialImage
 	titleLabel.text = minigameData.minigameName
 	descriptionLabel.text = minigameData.description
+	tutorialSongPlayer.play()
 	
 	developersLabel.text = ""
 	for developer in minigameData.developersAndPosition.keys():
@@ -43,4 +46,5 @@ func PlayerButtonPressed(playerId: int) -> void:
 
 func CheckIfEveryoneIsReady() -> void:
 	if readyNeededToStart == 0:
+		tutorialSongPlayer.stop()
 		minigameParent.HideGameTutorialAndStart()

@@ -1,0 +1,938 @@
+[gd_scene format=3 uid="uid://bapv3k3jsieas"]
+
+[ext_resource type="Script" uid="uid://d38r0fgeyphs3" path="res://Minigames/PescaEnredadaMinigame/Scripts/MinijuegoPescaEnredada.gd" id="1_00h5p"]
+[ext_resource type="Resource" uid="uid://b87lmm546cbrt" path="res://Minigames/PescaEnredadaMinigame/Scripts/PescaEnredadaData.tres" id="2_00h5p"]
+[ext_resource type="Texture2D" uid="uid://dj30k4ic6ijad" path="res://Minigames/PescaEnredadaMinigame/Sprites/CieloFondo.png" id="3_n1akb"]
+[ext_resource type="Shader" uid="uid://bhj4mgv7gjwuk" path="res://Minigames/PescaEnredadaMinigame/Shaders/Agua.gdshader" id="4_1ctx8"]
+[ext_resource type="Texture2D" uid="uid://c7la2shyj6f72" path="res://Minigames/PescaEnredadaMinigame/Sprites/PuertoFondo.png" id="4_p2af2"]
+[ext_resource type="PackedScene" uid="uid://ce8og8lulte0v" path="res://Minigames/PescaEnredadaMinigame/Escenas/Pescador.tscn" id="5_0jo2m"]
+[ext_resource type="Texture2D" uid="uid://7w30nan2taje" path="res://Minigames/PescaEnredadaMinigame/Sprites/AguaFondo.png" id="5_grpik"]
+[ext_resource type="Texture2D" uid="uid://bvqhiu1kcmcbs" path="res://Minigames/PescaEnredadaMinigame/Sprites/Godray1.png" id="6_grpik"]
+[ext_resource type="Texture2D" uid="uid://bmfohqhadrlsx" path="res://Minigames/PescaEnredadaMinigame/Sprites/Godray2.png" id="7_p2af2"]
+[ext_resource type="Texture2D" uid="uid://dgu5ey4ghfaoo" path="res://Minigames/PescaEnredadaMinigame/Sprites/Cuerdas1.png" id="10_ysp6j"]
+[ext_resource type="Texture2D" uid="uid://pctyx6rgvnrf" path="res://Minigames/PescaEnredadaMinigame/Sprites/Cuerdas2.png" id="11_lt7n7"]
+[ext_resource type="Texture2D" uid="uid://dg4apfdqo0d7i" path="res://Minigames/PescaEnredadaMinigame/Sprites/Cuerdas3.png" id="12_oe4xu"]
+[ext_resource type="Texture2D" uid="uid://cvc6livr0y0u8" path="res://Minigames/PescaEnredadaMinigame/Sprites/Cuerdas4.png" id="13_ow0ry"]
+[ext_resource type="Texture2D" uid="uid://hv0dbxwldcba" path="res://Minigames/PescaEnredadaMinigame/Sprites/Flecha.png" id="14_8dxm6"]
+[ext_resource type="Texture2D" uid="uid://6pqfo8m3ptwb" path="res://Minigames/PescaEnredadaMinigame/Sprites/Cuerdas5.png" id="14_vxy3l"]
+[ext_resource type="Texture2D" uid="uid://di183q11xr4ed" path="res://Minigames/PescaEnredadaMinigame/Sprites/Cuerdas6.png" id="15_4u4ux"]
+[ext_resource type="Script" uid="uid://cnfu4418eg7n1" path="res://Minigames/PescaEnredadaMinigame/Scripts/Caña.gd" id="15_lwxv2"]
+[ext_resource type="Texture2D" uid="uid://ch8pxdnw0jeej" path="res://Minigames/PescaEnredadaMinigame/Sprites/Cuerdas7.png" id="16_u636h"]
+[ext_resource type="Texture2D" uid="uid://dv1j8w88vtkb8" path="res://Minigames/PescaEnredadaMinigame/Sprites/Cuerdas8.png" id="17_2wiv0"]
+[ext_resource type="Texture2D" uid="uid://rlmssnaxfv5" path="res://Minigames/PescaEnredadaMinigame/Sprites/Anzuelo.png" id="18_ow0ry"]
+[ext_resource type="Texture2D" uid="uid://ml58xyv6mh3r" path="res://Minigames/PescaEnredadaMinigame/Sprites/Pescado.png" id="21_vxy3l"]
+[ext_resource type="Texture2D" uid="uid://deu3335yp25ff" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadoCerrado.png" id="22_4u4ux"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j6hjx"]
+shader = ExtResource("4_1ctx8")
+shader_parameter/snes_transparency = false
+shader_parameter/gba_transparency = false
+shader_parameter/horizontal_scan_line = false
+shader_parameter/vertical_scan_line = false
+shader_parameter/enable_palette_cycling = false
+shader_parameter/sprite_scroll_direction = Vector2(0, 0)
+shader_parameter/sprite_scroll_speed = 0.01
+shader_parameter/gba_transparency_scroll_direction = Vector2(0, 0)
+shader_parameter/gba_transparency_scroll_speed = 0.01
+shader_parameter/gba_transparency_value = 0.5
+shader_parameter/horizontal_wave_amplitude = 0.02
+shader_parameter/horizontal_wave_frequency = 15.0
+shader_parameter/horizontal_wave_speed = 1.0
+shader_parameter/vertical_wave_amplitude = 0.0
+shader_parameter/vertical_wave_frequency = 0.0
+shader_parameter/vertical_wave_speed = 1.0
+shader_parameter/horizontal_deform_amplitude = 0.0
+shader_parameter/horizontal_deform_frequency = 0.0
+shader_parameter/horizontal_deform_speed = 1.0
+shader_parameter/vertical_deform_amplitude = 0.0
+shader_parameter/vertical_deform_frequency = 0.0
+shader_parameter/vertical_deform_speed = 1.0
+shader_parameter/width = 0.0
+shader_parameter/height = 0.0
+shader_parameter/palette_cycling_speed = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r1a2s"]
+shader = ExtResource("4_1ctx8")
+shader_parameter/snes_transparency = false
+shader_parameter/gba_transparency = false
+shader_parameter/horizontal_scan_line = false
+shader_parameter/vertical_scan_line = false
+shader_parameter/enable_palette_cycling = false
+shader_parameter/sprite_scroll_direction = Vector2(0, 0)
+shader_parameter/sprite_scroll_speed = 0.01
+shader_parameter/gba_transparency_scroll_direction = Vector2(0, 0)
+shader_parameter/gba_transparency_scroll_speed = 0.01
+shader_parameter/gba_transparency_value = 0.5
+shader_parameter/horizontal_wave_amplitude = 0.05
+shader_parameter/horizontal_wave_frequency = 0.0
+shader_parameter/horizontal_wave_speed = 1.0
+shader_parameter/vertical_wave_amplitude = 0.0
+shader_parameter/vertical_wave_frequency = 0.0
+shader_parameter/vertical_wave_speed = 1.0
+shader_parameter/horizontal_deform_amplitude = 0.0
+shader_parameter/horizontal_deform_frequency = 0.0
+shader_parameter/horizontal_deform_speed = 1.0
+shader_parameter/vertical_deform_amplitude = 0.0
+shader_parameter/vertical_deform_frequency = 0.0
+shader_parameter/vertical_deform_speed = 1.0
+shader_parameter/width = 0.0
+shader_parameter/height = 0.0
+shader_parameter/palette_cycling_speed = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oi2tb"]
+shader = ExtResource("4_1ctx8")
+shader_parameter/snes_transparency = false
+shader_parameter/gba_transparency = false
+shader_parameter/horizontal_scan_line = false
+shader_parameter/vertical_scan_line = false
+shader_parameter/enable_palette_cycling = false
+shader_parameter/sprite_scroll_direction = Vector2(0, 0)
+shader_parameter/sprite_scroll_speed = 0.01
+shader_parameter/gba_transparency_scroll_direction = Vector2(0, 0)
+shader_parameter/gba_transparency_scroll_speed = 0.01
+shader_parameter/gba_transparency_value = 0.5
+shader_parameter/horizontal_wave_amplitude = 0.05
+shader_parameter/horizontal_wave_frequency = 0.0
+shader_parameter/horizontal_wave_speed = 1.69
+shader_parameter/vertical_wave_amplitude = 0.0
+shader_parameter/vertical_wave_frequency = 0.0
+shader_parameter/vertical_wave_speed = 1.0
+shader_parameter/horizontal_deform_amplitude = 0.0
+shader_parameter/horizontal_deform_frequency = 0.0
+shader_parameter/horizontal_deform_speed = 1.0
+shader_parameter/vertical_deform_amplitude = 0.0
+shader_parameter/vertical_deform_frequency = 0.0
+shader_parameter/vertical_deform_speed = 1.0
+shader_parameter/width = 0.0
+shader_parameter/height = 0.0
+shader_parameter/palette_cycling_speed = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4le8n"]
+shader = ExtResource("4_1ctx8")
+shader_parameter/snes_transparency = false
+shader_parameter/gba_transparency = false
+shader_parameter/horizontal_scan_line = false
+shader_parameter/vertical_scan_line = false
+shader_parameter/enable_palette_cycling = false
+shader_parameter/sprite_scroll_direction = Vector2(0, 0)
+shader_parameter/sprite_scroll_speed = 0.01
+shader_parameter/gba_transparency_scroll_direction = Vector2(0, 0)
+shader_parameter/gba_transparency_scroll_speed = 0.01
+shader_parameter/gba_transparency_value = 0.5
+shader_parameter/horizontal_wave_amplitude = 0.05
+shader_parameter/horizontal_wave_frequency = 0.0
+shader_parameter/horizontal_wave_speed = 0.2
+shader_parameter/vertical_wave_amplitude = 0.0
+shader_parameter/vertical_wave_frequency = 0.0
+shader_parameter/vertical_wave_speed = 1.0
+shader_parameter/horizontal_deform_amplitude = 0.0
+shader_parameter/horizontal_deform_frequency = 0.0
+shader_parameter/horizontal_deform_speed = 1.0
+shader_parameter/vertical_deform_amplitude = 0.0
+shader_parameter/vertical_deform_frequency = 0.0
+shader_parameter/vertical_deform_speed = 1.0
+shader_parameter/width = 0.0
+shader_parameter/height = 0.0
+shader_parameter/palette_cycling_speed = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8dxm6"]
+shader = ExtResource("4_1ctx8")
+shader_parameter/snes_transparency = false
+shader_parameter/gba_transparency = false
+shader_parameter/horizontal_scan_line = false
+shader_parameter/vertical_scan_line = false
+shader_parameter/enable_palette_cycling = false
+shader_parameter/sprite_scroll_direction = Vector2(0, 0)
+shader_parameter/sprite_scroll_speed = 0.01
+shader_parameter/gba_transparency_scroll_direction = Vector2(0, 0)
+shader_parameter/gba_transparency_scroll_speed = 0.01
+shader_parameter/gba_transparency_value = 0.5
+shader_parameter/horizontal_wave_amplitude = 0.09
+shader_parameter/horizontal_wave_frequency = 0.0
+shader_parameter/horizontal_wave_speed = 0.93
+shader_parameter/vertical_wave_amplitude = 0.0
+shader_parameter/vertical_wave_frequency = 0.0
+shader_parameter/vertical_wave_speed = 1.0
+shader_parameter/horizontal_deform_amplitude = 0.0
+shader_parameter/horizontal_deform_frequency = 0.0
+shader_parameter/horizontal_deform_speed = 1.0
+shader_parameter/vertical_deform_amplitude = 0.0
+shader_parameter/vertical_deform_frequency = 0.0
+shader_parameter/vertical_deform_speed = 1.0
+shader_parameter/width = 0.0
+shader_parameter/height = 0.0
+shader_parameter/palette_cycling_speed = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bu2vt"]
+shader = ExtResource("4_1ctx8")
+shader_parameter/snes_transparency = false
+shader_parameter/gba_transparency = false
+shader_parameter/horizontal_scan_line = false
+shader_parameter/vertical_scan_line = false
+shader_parameter/enable_palette_cycling = false
+shader_parameter/sprite_scroll_direction = Vector2(0, 0)
+shader_parameter/sprite_scroll_speed = 0.01
+shader_parameter/gba_transparency_scroll_direction = Vector2(0, 0)
+shader_parameter/gba_transparency_scroll_speed = 0.01
+shader_parameter/gba_transparency_value = 0.5
+shader_parameter/horizontal_wave_amplitude = 0.07
+shader_parameter/horizontal_wave_frequency = 0.0
+shader_parameter/horizontal_wave_speed = 1.3
+shader_parameter/vertical_wave_amplitude = 0.0
+shader_parameter/vertical_wave_frequency = 0.0
+shader_parameter/vertical_wave_speed = 1.0
+shader_parameter/horizontal_deform_amplitude = 0.0
+shader_parameter/horizontal_deform_frequency = 0.0
+shader_parameter/horizontal_deform_speed = 1.0
+shader_parameter/vertical_deform_amplitude = 0.0
+shader_parameter/vertical_deform_frequency = 0.0
+shader_parameter/vertical_deform_speed = 1.0
+shader_parameter/width = 0.0
+shader_parameter/height = 0.0
+shader_parameter/palette_cycling_speed = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gl5ss"]
+shader = ExtResource("4_1ctx8")
+shader_parameter/snes_transparency = false
+shader_parameter/gba_transparency = false
+shader_parameter/horizontal_scan_line = false
+shader_parameter/vertical_scan_line = false
+shader_parameter/enable_palette_cycling = false
+shader_parameter/sprite_scroll_direction = Vector2(0, 0)
+shader_parameter/sprite_scroll_speed = 0.01
+shader_parameter/gba_transparency_scroll_direction = Vector2(0, 0)
+shader_parameter/gba_transparency_scroll_speed = 0.01
+shader_parameter/gba_transparency_value = 0.5
+shader_parameter/horizontal_wave_amplitude = 0.07
+shader_parameter/horizontal_wave_frequency = 0.0
+shader_parameter/horizontal_wave_speed = 1.8
+shader_parameter/vertical_wave_amplitude = 0.0
+shader_parameter/vertical_wave_frequency = 0.0
+shader_parameter/vertical_wave_speed = 1.0
+shader_parameter/horizontal_deform_amplitude = 0.0
+shader_parameter/horizontal_deform_frequency = 0.0
+shader_parameter/horizontal_deform_speed = 1.0
+shader_parameter/vertical_deform_amplitude = 0.0
+shader_parameter/vertical_deform_frequency = 0.0
+shader_parameter/vertical_deform_speed = 1.0
+shader_parameter/width = 0.0
+shader_parameter/height = 0.0
+shader_parameter/palette_cycling_speed = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oeol6"]
+shader = ExtResource("4_1ctx8")
+shader_parameter/snes_transparency = false
+shader_parameter/gba_transparency = false
+shader_parameter/horizontal_scan_line = false
+shader_parameter/vertical_scan_line = false
+shader_parameter/enable_palette_cycling = false
+shader_parameter/sprite_scroll_direction = Vector2(0, 0)
+shader_parameter/sprite_scroll_speed = 0.01
+shader_parameter/gba_transparency_scroll_direction = Vector2(0, 0)
+shader_parameter/gba_transparency_scroll_speed = 0.01
+shader_parameter/gba_transparency_value = 0.5
+shader_parameter/horizontal_wave_amplitude = 0.0
+shader_parameter/horizontal_wave_frequency = 0.0
+shader_parameter/horizontal_wave_speed = 1.0
+shader_parameter/vertical_wave_amplitude = 0.04
+shader_parameter/vertical_wave_frequency = 20.0
+shader_parameter/vertical_wave_speed = 1.0
+shader_parameter/horizontal_deform_amplitude = 0.0
+shader_parameter/horizontal_deform_frequency = 0.0
+shader_parameter/horizontal_deform_speed = 1.0
+shader_parameter/vertical_deform_amplitude = 0.0
+shader_parameter/vertical_deform_frequency = 0.0
+shader_parameter/vertical_deform_speed = 1.0
+shader_parameter/width = 0.0
+shader_parameter/height = 0.0
+shader_parameter/palette_cycling_speed = 0.1
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q6o0f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_ysp6j")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_lt7n7")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_oe4xu")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_ow0ry")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_vxy3l")
+}],
+"loop": 1,
+"name": &"5",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_4u4ux")
+}],
+"loop": 1,
+"name": &"6",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_u636h")
+}],
+"loop": 1,
+"name": &"7",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_2wiv0")
+}],
+"loop": 1,
+"name": &"8",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8jtlm"]
+shader = ExtResource("4_1ctx8")
+shader_parameter/snes_transparency = false
+shader_parameter/gba_transparency = false
+shader_parameter/horizontal_scan_line = false
+shader_parameter/vertical_scan_line = false
+shader_parameter/enable_palette_cycling = false
+shader_parameter/sprite_scroll_direction = Vector2(0, 0)
+shader_parameter/sprite_scroll_speed = 0.01
+shader_parameter/gba_transparency_scroll_direction = Vector2(0, 0)
+shader_parameter/gba_transparency_scroll_speed = 0.01
+shader_parameter/gba_transparency_value = 0.5
+shader_parameter/horizontal_wave_amplitude = 0.0
+shader_parameter/horizontal_wave_frequency = 0.0
+shader_parameter/horizontal_wave_speed = 1.0
+shader_parameter/vertical_wave_amplitude = 0.04
+shader_parameter/vertical_wave_frequency = 20.0
+shader_parameter/vertical_wave_speed = 1.0
+shader_parameter/horizontal_deform_amplitude = 0.0
+shader_parameter/horizontal_deform_frequency = 0.0
+shader_parameter/horizontal_deform_speed = 1.0
+shader_parameter/vertical_deform_amplitude = 0.0
+shader_parameter/vertical_deform_frequency = 0.0
+shader_parameter/vertical_deform_speed = 1.0
+shader_parameter/width = 0.0
+shader_parameter/height = 0.0
+shader_parameter/palette_cycling_speed = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0jo2m"]
+shader = ExtResource("4_1ctx8")
+shader_parameter/snes_transparency = false
+shader_parameter/gba_transparency = false
+shader_parameter/horizontal_scan_line = false
+shader_parameter/vertical_scan_line = false
+shader_parameter/enable_palette_cycling = false
+shader_parameter/sprite_scroll_direction = Vector2(0, 0)
+shader_parameter/sprite_scroll_speed = 0.01
+shader_parameter/gba_transparency_scroll_direction = Vector2(0, 0)
+shader_parameter/gba_transparency_scroll_speed = 0.01
+shader_parameter/gba_transparency_value = 0.5
+shader_parameter/horizontal_wave_amplitude = 0.0
+shader_parameter/horizontal_wave_frequency = 0.0
+shader_parameter/horizontal_wave_speed = 1.0
+shader_parameter/vertical_wave_amplitude = 0.04
+shader_parameter/vertical_wave_frequency = 20.0
+shader_parameter/vertical_wave_speed = 1.0
+shader_parameter/horizontal_deform_amplitude = 0.0
+shader_parameter/horizontal_deform_frequency = 0.0
+shader_parameter/horizontal_deform_speed = 1.0
+shader_parameter/vertical_deform_amplitude = 0.0
+shader_parameter/vertical_deform_frequency = 0.0
+shader_parameter/vertical_deform_speed = 1.0
+shader_parameter/width = 0.0
+shader_parameter/height = 0.0
+shader_parameter/palette_cycling_speed = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lwxv2"]
+shader = ExtResource("4_1ctx8")
+shader_parameter/snes_transparency = false
+shader_parameter/gba_transparency = false
+shader_parameter/horizontal_scan_line = false
+shader_parameter/vertical_scan_line = false
+shader_parameter/enable_palette_cycling = false
+shader_parameter/sprite_scroll_direction = Vector2(0, 0)
+shader_parameter/sprite_scroll_speed = 0.01
+shader_parameter/gba_transparency_scroll_direction = Vector2(0, 0)
+shader_parameter/gba_transparency_scroll_speed = 0.01
+shader_parameter/gba_transparency_value = 0.5
+shader_parameter/horizontal_wave_amplitude = 0.0
+shader_parameter/horizontal_wave_frequency = 0.0
+shader_parameter/horizontal_wave_speed = 1.0
+shader_parameter/vertical_wave_amplitude = 0.05
+shader_parameter/vertical_wave_frequency = 20.0
+shader_parameter/vertical_wave_speed = 1.0
+shader_parameter/horizontal_deform_amplitude = 0.0
+shader_parameter/horizontal_deform_frequency = 0.0
+shader_parameter/horizontal_deform_speed = 1.0
+shader_parameter/vertical_deform_amplitude = 0.0
+shader_parameter/vertical_deform_frequency = 0.0
+shader_parameter/vertical_deform_speed = 1.0
+shader_parameter/width = 0.0
+shader_parameter/height = 0.0
+shader_parameter/palette_cycling_speed = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q6o0f"]
+radius = 20.024984
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lwxv2"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4x5sj"]
+radius = 3.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lxcwq"]
+shader = ExtResource("4_1ctx8")
+shader_parameter/snes_transparency = false
+shader_parameter/gba_transparency = false
+shader_parameter/horizontal_scan_line = false
+shader_parameter/vertical_scan_line = false
+shader_parameter/enable_palette_cycling = false
+shader_parameter/sprite_scroll_direction = Vector2(0, 0)
+shader_parameter/sprite_scroll_speed = 0.01
+shader_parameter/gba_transparency_scroll_direction = Vector2(0, 0)
+shader_parameter/gba_transparency_scroll_speed = 0.01
+shader_parameter/gba_transparency_value = 0.5
+shader_parameter/horizontal_wave_amplitude = 0.01
+shader_parameter/horizontal_wave_frequency = 5.0
+shader_parameter/horizontal_wave_speed = 1.0
+shader_parameter/vertical_wave_amplitude = 0.0
+shader_parameter/vertical_wave_frequency = 0.0
+shader_parameter/vertical_wave_speed = 1.0
+shader_parameter/horizontal_deform_amplitude = 0.0
+shader_parameter/horizontal_deform_frequency = 0.0
+shader_parameter/horizontal_deform_speed = 1.0
+shader_parameter/vertical_deform_amplitude = 0.0
+shader_parameter/vertical_deform_frequency = 0.0
+shader_parameter/vertical_deform_speed = 1.0
+shader_parameter/width = 0.0
+shader_parameter/height = 0.0
+shader_parameter/palette_cycling_speed = 0.1
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4x5sj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_vxy3l")
+}],
+"loop": 1,
+"name": &"BocaAbierta",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_4u4ux")
+}],
+"loop": 1,
+"name": &"BocaCerrada",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_ow0ry"]
+resource_name = "1"
+length = 2.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.5, 1.6999999),
+"transitions": PackedFloat32Array(0.5, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2038.9999, 532), Vector2(346, 50), Vector2(380, 15), Vector2(311, 65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.5, 1.6999999),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.5078908, 0.4729842272904637, 0.09075712110370494]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:animation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.3, 1.6999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"BocaCerrada", &"BocaAbierta", &"BocaCerrada"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.9, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 846.0]
+}
+
+[sub_resource type="Animation" id="Animation_vxy3l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"BocaCerrada"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vxy3l"]
+_data = {
+&"1": SubResource("Animation_ow0ry"),
+&"RESET": SubResource("Animation_vxy3l")
+}
+
+[node name="MinijuegoPescaEnredada" type="Node" unique_id=943979560]
+script = ExtResource("1_00h5p")
+minigameData = ExtResource("2_00h5p")
+
+[node name="Todo" type="Node2D" parent="." unique_id=129780791]
+
+[node name="Cielo" type="Sprite2D" parent="Todo" unique_id=423997679]
+position = Vector2(0, -846)
+texture = ExtResource("3_n1akb")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 456.454)
+
+[node name="Pescador0" parent="Todo" unique_id=1498071975 node_paths=PackedStringArray("flecha") instance=ExtResource("5_0jo2m")]
+position = Vector2(29, -561.9999)
+flecha = NodePath("../Flechas/Flecha J1")
+
+[node name="Pescador1" parent="Todo" unique_id=442802435 node_paths=PackedStringArray("flecha") instance=ExtResource("5_0jo2m")]
+position = Vector2(86, -561.9999)
+flecha = NodePath("../Flechas/Flecha J2")
+ID = 1
+
+[node name="Pescador2" parent="Todo" unique_id=1935992733 node_paths=PackedStringArray("flecha") instance=ExtResource("5_0jo2m")]
+position = Vector2(144, -561.9999)
+flecha = NodePath("../Flechas/Flecha J3")
+ID = 2
+
+[node name="Pescador3" parent="Todo" unique_id=42129325 node_paths=PackedStringArray("flecha") instance=ExtResource("5_0jo2m")]
+position = Vector2(200, -561.9999)
+flecha = NodePath("../Flechas/Flecha J4")
+ID = 3
+
+[node name="Puerto" type="Sprite2D" parent="Todo" unique_id=1504948391]
+position = Vector2(0, -775)
+texture = ExtResource("4_p2af2")
+centered = false
+
+[node name="FondoAgua" type="Sprite2D" parent="Todo" unique_id=1514293605]
+material = SubResource("ShaderMaterial_j6hjx")
+position = Vector2(0, -943)
+texture = ExtResource("5_grpik")
+centered = false
+
+[node name="Godrays" type="Node2D" parent="Todo" unique_id=1407152653]
+position = Vector2(61, -481)
+
+[node name="GodrayGordo" type="Sprite2D" parent="Todo/Godrays" unique_id=1181024232]
+material = SubResource("ShaderMaterial_r1a2s")
+texture = ExtResource("6_grpik")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="GodrayGordo2" type="Sprite2D" parent="Todo/Godrays" unique_id=268805001]
+material = SubResource("ShaderMaterial_oi2tb")
+position = Vector2(623.1242, 112.6615)
+rotation = -0.1308997
+scale = Vector2(0.62193096, 0.75074124)
+texture = ExtResource("6_grpik")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="GodrayGordo3" type="Sprite2D" parent="Todo/Godrays" unique_id=1406838647]
+material = SubResource("ShaderMaterial_4le8n")
+position = Vector2(726, 147)
+rotation = -0.18325958
+texture = ExtResource("6_grpik")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="GodrayGordo4" type="Sprite2D" parent="Todo/Godrays" unique_id=739168045]
+material = SubResource("ShaderMaterial_8dxm6")
+position = Vector2(-313.00003, 0)
+rotation = 0.17453294
+scale = Vector2(0.71931404, 0.7645601)
+texture = ExtResource("6_grpik")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="GodrayPequeño" type="Sprite2D" parent="Todo/Godrays" unique_id=1594426758]
+material = SubResource("ShaderMaterial_bu2vt")
+position = Vector2(67, 168)
+rotation = 0.06981316
+texture = ExtResource("7_p2af2")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="GodrayPequeño2" type="Sprite2D" parent="Todo/Godrays" unique_id=14133941]
+material = SubResource("ShaderMaterial_bu2vt")
+position = Vector2(1336.0001, 196)
+rotation = -0.2443461
+texture = ExtResource("7_p2af2")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="GodrayPequeño3" type="Sprite2D" parent="Todo/Godrays" unique_id=283985630]
+material = SubResource("ShaderMaterial_gl5ss")
+position = Vector2(1470.0001, 196)
+rotation = -0.27925268
+texture = ExtResource("7_p2af2")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="Cuerdas" type="Node2D" parent="Todo" unique_id=808005561]
+position = Vector2(957.5, -405.5)
+
+[node name="Cuerdas1" type="AnimatedSprite2D" parent="Todo/Cuerdas" unique_id=77486201]
+material = SubResource("ShaderMaterial_oeol6")
+sprite_frames = SubResource("SpriteFrames_q6o0f")
+animation = &"1"
+
+[node name="Cuerdas2" type="AnimatedSprite2D" parent="Todo/Cuerdas" unique_id=1741461550]
+material = SubResource("ShaderMaterial_8jtlm")
+position = Vector2(0, 116)
+sprite_frames = SubResource("SpriteFrames_q6o0f")
+animation = &"1"
+
+[node name="Cuerdas3" type="AnimatedSprite2D" parent="Todo/Cuerdas" unique_id=494373301]
+material = SubResource("ShaderMaterial_0jo2m")
+position = Vector2(0, 232)
+sprite_frames = SubResource("SpriteFrames_q6o0f")
+animation = &"1"
+
+[node name="Cuerdas4" type="AnimatedSprite2D" parent="Todo/Cuerdas" unique_id=1488125112]
+material = SubResource("ShaderMaterial_lwxv2")
+position = Vector2(0, 348)
+sprite_frames = SubResource("SpriteFrames_q6o0f")
+animation = &"1"
+
+[node name="Anzuelos" type="Node2D" parent="Todo" unique_id=1606247619]
+position = Vector2(0, -846)
+
+[node name="Anzuelo1" type="Sprite2D" parent="Todo/Anzuelos" unique_id=1458965548]
+position = Vector2(211, 904)
+texture = ExtResource("18_ow0ry")
+flip_h = true
+
+[node name="Anzuelo2" type="Sprite2D" parent="Todo/Anzuelos" unique_id=1050111108]
+position = Vector2(424, 904)
+texture = ExtResource("18_ow0ry")
+flip_h = true
+
+[node name="Anzuelo3" type="Sprite2D" parent="Todo/Anzuelos" unique_id=574171776]
+position = Vector2(639, 904)
+texture = ExtResource("18_ow0ry")
+flip_h = true
+
+[node name="Anzuelo4" type="Sprite2D" parent="Todo/Anzuelos" unique_id=1299728430]
+position = Vector2(850, 904)
+texture = ExtResource("18_ow0ry")
+flip_h = true
+
+[node name="Anzuelo5" type="Sprite2D" parent="Todo/Anzuelos" unique_id=1364837805]
+position = Vector2(1065, 904)
+texture = ExtResource("18_ow0ry")
+
+[node name="Anzuelo6" type="Sprite2D" parent="Todo/Anzuelos" unique_id=206741570]
+position = Vector2(1278, 904)
+texture = ExtResource("18_ow0ry")
+
+[node name="Anzuelo7" type="Sprite2D" parent="Todo/Anzuelos" unique_id=2069256669]
+position = Vector2(1490, 904)
+texture = ExtResource("18_ow0ry")
+
+[node name="Anzuelo8" type="Sprite2D" parent="Todo/Anzuelos" unique_id=2035391849]
+position = Vector2(1705, 904)
+texture = ExtResource("18_ow0ry")
+
+[node name="Flechas" type="Node2D" parent="Todo" unique_id=18577211]
+position = Vector2(0, -846)
+
+[node name="Flecha J1" type="Sprite2D" parent="Todo/Flechas" unique_id=1011951960]
+self_modulate = Color(0.3372549, 0.7058824, 0.9137255, 1)
+position = Vector2(214, 44)
+texture = ExtResource("14_8dxm6")
+
+[node name="Area2D" type="Area2D" parent="Todo/Flechas/Flecha J1" unique_id=1551477863]
+z_index = 1
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Flechas/Flecha J1/Area2D" unique_id=576496901]
+shape = SubResource("CircleShape2D_q6o0f")
+
+[node name="Flecha J2" type="Sprite2D" parent="Todo/Flechas" unique_id=1382833885]
+self_modulate = Color(0, 0.61960787, 0.4509804, 1)
+position = Vector2(427, 44)
+texture = ExtResource("14_8dxm6")
+
+[node name="Area2D" type="Area2D" parent="Todo/Flechas/Flecha J2" unique_id=2121567645]
+z_index = 2
+collision_layer = 2
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Flechas/Flecha J2/Area2D" unique_id=1810753945]
+shape = SubResource("CircleShape2D_q6o0f")
+
+[node name="Flecha J3" type="Sprite2D" parent="Todo/Flechas" unique_id=2069957477]
+self_modulate = Color(0.9411765, 0.89411765, 0.25882354, 1)
+position = Vector2(640, 44)
+texture = ExtResource("14_8dxm6")
+
+[node name="Area2D" type="Area2D" parent="Todo/Flechas/Flecha J3" unique_id=758544342]
+z_index = 3
+collision_layer = 4
+collision_mask = 16
+metadata/Id = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Flechas/Flecha J3/Area2D" unique_id=1252009464]
+shape = SubResource("CircleShape2D_q6o0f")
+
+[node name="Flecha J4" type="Sprite2D" parent="Todo/Flechas" unique_id=1246107759]
+self_modulate = Color(0.8, 0.4745098, 0.654902, 1)
+position = Vector2(853, 44)
+texture = ExtResource("14_8dxm6")
+
+[node name="Area2D" type="Area2D" parent="Todo/Flechas/Flecha J4" unique_id=1935696919]
+z_index = 4
+collision_layer = 8
+collision_mask = 16
+metadata/Id = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Flechas/Flecha J4/Area2D" unique_id=1943300005]
+shape = SubResource("CircleShape2D_q6o0f")
+
+[node name="Cañas" type="Node2D" parent="Todo" unique_id=325187245]
+position = Vector2(0, -846)
+
+[node name="Caña1" type="Area2D" parent="Todo/Cañas" unique_id=292408680]
+position = Vector2(308, 284)
+script = ExtResource("15_lwxv2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña1" unique_id=1211238408]
+shape = SubResource("CircleShape2D_lwxv2")
+debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="Flecha" type="Area2D" parent="Todo/Cañas/Caña1" unique_id=1595821467]
+position = Vector2(-94, -240)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña1/Flecha" unique_id=752873352]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Caña2" type="Area2D" parent="Todo/Cañas" unique_id=221311920]
+position = Vector2(489, 284)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("15_lwxv2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña2" unique_id=2055031305]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="Flecha" type="Area2D" parent="Todo/Cañas/Caña2" unique_id=1005618242]
+position = Vector2(-62, -240)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña2/Flecha" unique_id=1189475262]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Caña3" type="Area2D" parent="Todo/Cañas" unique_id=697548262]
+position = Vector2(682, 284)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("15_lwxv2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña3" unique_id=166637539]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="Flecha" type="Area2D" parent="Todo/Cañas/Caña3" unique_id=114149692]
+position = Vector2(-42, -240)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña3/Flecha" unique_id=454824645]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Caña4" type="Area2D" parent="Todo/Cañas" unique_id=190726673]
+position = Vector2(879, 284)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("15_lwxv2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña4" unique_id=831912155]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="Flecha" type="Area2D" parent="Todo/Cañas/Caña4" unique_id=139095332]
+position = Vector2(-26, -240)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña4/Flecha" unique_id=293165111]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Caña5" type="Area2D" parent="Todo/Cañas" unique_id=580997986]
+position = Vector2(1046, 284)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("15_lwxv2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña5" unique_id=863604537]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="Flecha" type="Area2D" parent="Todo/Cañas/Caña5" unique_id=1958033183]
+position = Vector2(20, -240)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña5/Flecha" unique_id=317066227]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Caña6" type="Area2D" parent="Todo/Cañas" unique_id=843650591]
+position = Vector2(1246, 284)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("15_lwxv2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña6" unique_id=900572874]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="Flecha" type="Area2D" parent="Todo/Cañas/Caña6" unique_id=2127325361]
+position = Vector2(33, -240)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña6/Flecha" unique_id=1541300807]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Caña7" type="Area2D" parent="Todo/Cañas" unique_id=854229634]
+position = Vector2(1442, 284)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("15_lwxv2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña7" unique_id=435307078]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="Flecha" type="Area2D" parent="Todo/Cañas/Caña7" unique_id=1107041491]
+position = Vector2(50, -240)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña7/Flecha" unique_id=314403980]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Caña8" type="Area2D" parent="Todo/Cañas" unique_id=1951377326]
+position = Vector2(1639, 284)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("15_lwxv2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña8" unique_id=626390459]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="Flecha" type="Area2D" parent="Todo/Cañas/Caña8" unique_id=663841272]
+position = Vector2(66, -240)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Todo/Cañas/Caña8/Flecha" unique_id=1642160686]
+shape = SubResource("CircleShape2D_4x5sj")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Pez" type="AnimatedSprite2D" parent="Todo" unique_id=1175919184]
+material = SubResource("ShaderMaterial_lxcwq")
+position = Vector2(2038.9999, 532)
+scale = Vector2(0.333, 0.333)
+sprite_frames = SubResource("SpriteFrames_4x5sj")
+animation = &"BocaCerrada"
+
+[node name="Animación entrar" type="AnimationPlayer" parent="Todo/Pez" unique_id=1050517630]
+libraries/ = SubResource("AnimationLibrary_vxy3l")

@@ -2,6 +2,7 @@ extends Node
 @onready var roundController = get_node("../RoundController")
 @export var pressSpaceToStartText: Label 
 var startTextShow: bool
+@export var menuAudioPlayer : AudioStreamPlayer2D
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -25,6 +26,7 @@ func CheckStartGame() -> void:
 		
 		TransitionController.MakeTransition(1,.3)
 		await get_tree().create_timer(.4).timeout
+		menuAudioPlayer.stop()
 		
 		MinigamesController.StartMinigames()
 		SceneManager.LoadCurrentMinigame()

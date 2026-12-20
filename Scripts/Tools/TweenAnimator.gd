@@ -29,3 +29,15 @@ func PunchNode2D(node : Node2D, targetSize: Vector2, duration: float) -> void:
 	var tween = create_tween()
 	tween.tween_property(node, "scale", targetSize, duration / 2.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(node, "scale", originalSize, duration / 2.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+
+func PunchControlNode(node: Control,targetSize: Vector2, duration: float) -> void:
+	var originalSize = node.scale
+	
+	var tween = create_tween()
+	tween.tween_property(node, "scale", targetSize, duration / 2.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(node, "scale", originalSize, duration / 2.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+
+func ScaleAndPunchControNode(node: Control,originalSize: Vector2,targetSize: Vector2, duration: float) -> void:
+	var tween = create_tween()
+	tween.tween_property(node, "scale", targetSize, duration / 2.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(node, "scale", originalSize, duration / 2.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
