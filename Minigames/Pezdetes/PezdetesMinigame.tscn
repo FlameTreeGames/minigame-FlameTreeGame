@@ -76,12 +76,11 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Label1" type="Label" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=1724705525]
-visible = false
 layout_mode = 0
-offset_left = 394.0
-offset_top = 450.0
-offset_right = 497.0
-offset_bottom = 537.0
+offset_left = 439.0
+offset_top = 446.0
+offset_right = 542.0
+offset_bottom = 533.0
 theme_override_font_sizes/font_size = 45
 text = "x1.0"
 

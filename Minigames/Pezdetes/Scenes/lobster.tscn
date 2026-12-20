@@ -101,13 +101,13 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.26666668, 0.46666667, 0.6666667),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0.14, 0.14), Vector2(0.095, 0.095), Vector2(0.13, 0.13)]
+"values": [Vector2(0, 0), Vector2(0.15, 0.15), Vector2(0.095, 0.095), Vector2(0.15, 0.15)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("AngryIcon:modulate")
-tracks/1/interp = 1
+tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.3, 1.1899999, 1.5),
@@ -119,7 +119,7 @@ tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("AngryIcon2:scale")
-tracks/2/interp = 1
+tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0.19999999, 0.46666664, 0.6666667, 0.86666673),
@@ -131,7 +131,7 @@ tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
 tracks/3/path = NodePath("AngryIcon2:modulate")
-tracks/3/interp = 1
+tracks/3/interp = 2
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0.19999999, 0.5, 1.1899999, 1.5),
@@ -143,7 +143,7 @@ tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/path = NodePath("AngryIcon3:scale")
-tracks/4/interp = 1
+tracks/4/interp = 2
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0.39999998, 0.6666666, 0.8666667, 1.0666667),
@@ -155,7 +155,7 @@ tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
 tracks/5/path = NodePath("AngryIcon3:modulate")
-tracks/5/interp = 1
+tracks/5/interp = 2
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0.39999998, 0.7, 1.1899999, 1.5),
@@ -221,7 +221,7 @@ script = ExtResource("1_ld3r0")
 position = Vector2(15, -6)
 scale = Vector2(0.65, 0.65)
 sprite_frames = ExtResource("2_ww2qu")
-animation = &"back"
+animation = &"mad"
 
 [node name="NotLookingTimer" type="Timer" parent="." unique_id=301666755]
 one_shot = true
@@ -247,7 +247,7 @@ texture = ExtResource("4_a3ued")
 [node name="AngryIcon2" type="Sprite2D" parent="." unique_id=768216615]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(1, 0, 0, 1)
-position = Vector2(-189.00002, -210)
+position = Vector2(-208.99998, -145)
 rotation = 1.0210177
 scale = Vector2(0.13, 0.13)
 texture = ExtResource("4_a3ued")
@@ -255,7 +255,7 @@ texture = ExtResource("4_a3ued")
 [node name="AngryIcon3" type="Sprite2D" parent="." unique_id=208363583]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(1, 0, 0, 1)
-position = Vector2(252, -210)
+position = Vector2(217.00002, -213)
 rotation = 0.18849556
 scale = Vector2(0.11483332, 0.11483332)
 texture = ExtResource("4_a3ued")
