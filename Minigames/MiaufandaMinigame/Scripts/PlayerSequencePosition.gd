@@ -46,12 +46,14 @@ func next_position(cat_queue: CatQueue):
         cat_position += 1
         cat_finished.emit(cat_queue.queue.size() - cat_position)
         sequence_position = 0
+        
+    if has_sequence_completed:
+        complete_sequence.emit()
 
     if cat_position == cat_queue.queue.size():
         print("Se hiso la ganasión")
         player_won.emit(player)
     elif has_sequence_completed:
-        complete_sequence.emit()
         set_wait_for_view()
         start_sequence.emit(cat_queue.queue[cat_position].sequences[sequence_position].press_sequence)
     

@@ -1,7 +1,7 @@
 class_name CatQueueGenerator
 
 @export var cats_amount: int = 5
-@export var max_difficulty: int = 3
+@export var max_difficulty: int = 2
 
 func generate_cat_queue():
     var short: CatSequence.PressType = CatSequence.PressType.SHORT

@@ -97,7 +97,8 @@ z_index = 10
 position = Vector2(2084, 4)
 texture = ExtResource("3_plslt")
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1072217354]
+[node name="Snow" type="CPUParticles2D" parent="." unique_id=1072217354]
+visible = false
 z_index = 100
 amount = 300
 texture = ExtResource("4_y75lr")
