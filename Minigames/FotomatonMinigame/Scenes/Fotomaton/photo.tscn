@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bkqij6wvii8ur"]
+
+[ext_resource type="PackedScene" uid="uid://ccpg70kkxp105" path="res://Minigames/FotomatonMinigame/Objects/Fotomaton/photo.glb" id="1_v61tc"]
+[ext_resource type="Material" uid="uid://bg4tij66h3yya" path="res://Minigames/FotomatonMinigame/Materials/Fotomaton/fotomaton_photo.tres" id="2_sv863"]
+
+[node name="photo2" unique_id=297297346 instance=ExtResource("1_v61tc")]
+
+[node name="photo" parent="." index="0" unique_id=300101748]
+surface_material_override/0 = ExtResource("2_sv863")

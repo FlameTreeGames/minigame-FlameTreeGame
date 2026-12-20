@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://blfva60jyscrt"]
+
+[ext_resource type="PackedScene" uid="uid://direleerlopb" path="res://Minigames/FotomatonMinigame/Objects/Characters/Runa/Runa_character.glb" id="1_wfuwr"]
+[ext_resource type="Script" uid="uid://bls72inm71vx4" path="res://Minigames/FotomatonMinigame/Scripts/Poses/fotomaton_character.gd" id="2_5q3xu"]
+[ext_resource type="Shader" uid="uid://dhly8i8ombst0" path="res://Minigames/FotomatonMinigame/Shaders/face_shader.gdshader" id="3_glntu"]
+[ext_resource type="Texture2D" uid="uid://b8b36sh6rtpr4" path="res://Minigames/FotomatonMinigame/Objects/Characters/Runa/Runa_character_Runa_Gestos.png.png" id="4_tg72f"]
+[ext_resource type="Material" uid="uid://85e8r8ggwfi6" path="res://Minigames/FotomatonMinigame/Materials/Characters/runa_material.tres" id="5_tg72f"]
+[ext_resource type="Material" uid="uid://cfi51memc06gx" path="res://Minigames/FotomatonMinigame/Materials/Characters/runa_outline.tres" id="6_et88p"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bmn2e"]
+render_priority = 0
+shader = ExtResource("3_glntu")
+shader_parameter/atlas = ExtResource("4_tg72f")
+shader_parameter/columns = 4
+
+[node name="Runa_character" unique_id=1892331711 node_paths=PackedStringArray("anim", "face_mesh") instance=ExtResource("1_wfuwr")]
+script = ExtResource("2_5q3xu")
+character_name = &"Runa"
+anim = NodePath("AnimationPlayer")
+face_mesh = NodePath("Runa_rig/Skeleton3D/face_2")
+
+[node name="Skeleton3D" parent="Runa_rig" parent_id_path=PackedInt32Array(926144377) index="0" unique_id=927782346]
+bones/1/position = Vector3(1.6215175e-08, 0.630713, 1.1514391e-07)
+bones/1/rotation = Quaternion(-3.47952e-15, 4.0856207e-14, -7.9602216e-08, 1)
+bones/2/position = Vector3(0.26630098, 1.3034735, 1.2397396e-07)
+bones/2/rotation = Quaternion(-5.1805837e-05, -3.0037992e-05, -0.86494035, 0.50187474)
+bones/3/position = Vector3(-0.266301, 1.3034734, 9.2935004e-08)
+bones/3/rotation = Quaternion(-5.185073e-05, 2.9960709e-05, 0.8649404, 0.50187457)
+bones/4/rotation = Quaternion(1.0197521e-15, 1.19209254e-07, -1.3507023e-08, 1)
+bones/5/rotation = Quaternion(-0.043859605, -0.006389031, -0.012228324, 0.99894243)
+bones/6/rotation = Quaternion(0.08841543, 0.0014988218, 0.26234168, 0.96091485)
+bones/7/position = Vector3(-0.5886652, 1.1422905, -1.3975188e-07)
+bones/8/rotation = Quaternion(0.08841539, -0.0014987792, -0.26234195, 0.9609148)
+bones/9/position = Vector3(0.28732458, 0.62304443, -1.998088e-07)
+bones/9/rotation = Quaternion(-0.249437, 0.6002446, 0.7281578, -0.2174254)
+bones/10/position = Vector3(-0.28732467, 0.6230444, 3.2554658e-07)
+bones/10/rotation = Quaternion(0.249437, 0.6002445, 0.7281579, 0.21742551)
+
+[node name="face_2" parent="Runa_rig/Skeleton3D" index="0" unique_id=1232541451]
+material_override = SubResource("ShaderMaterial_bmn2e")
+
+[node name="Runa_arms" parent="Runa_rig/Skeleton3D" index="1" unique_id=680702679]
+material_override = ExtResource("5_tg72f")
+material_overlay = ExtResource("6_et88p")
+
+[node name="Runa_chest" parent="Runa_rig/Skeleton3D" index="2" unique_id=1224235394]
+material_override = ExtResource("5_tg72f")
+material_overlay = ExtResource("6_et88p")
+
+[node name="Runa_earrings" parent="Runa_rig/Skeleton3D" index="3" unique_id=1784487242]
+material_override = ExtResource("5_tg72f")
+material_overlay = ExtResource("6_et88p")
+
+[node name="Runa_hands" parent="Runa_rig/Skeleton3D" index="4" unique_id=1422028023]
+material_override = ExtResource("5_tg72f")
+material_overlay = ExtResource("6_et88p")
+
+[node name="Runa_head" parent="Runa_rig/Skeleton3D" index="5" unique_id=935799633]
+material_override = ExtResource("5_tg72f")
+material_overlay = ExtResource("6_et88p")
+
+[node name="Runa_legs" parent="Runa_rig/Skeleton3D" index="6" unique_id=1751909375]
+material_override = ExtResource("5_tg72f")
+material_overlay = ExtResource("6_et88p")
+
+[node name="Runa_tie" parent="Runa_rig/Skeleton3D" index="7" unique_id=328998854]
+material_override = ExtResource("5_tg72f")
+material_overlay = ExtResource("6_et88p")

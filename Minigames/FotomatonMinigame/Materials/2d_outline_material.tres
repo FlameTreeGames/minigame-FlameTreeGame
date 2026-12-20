@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dcim1cwkpvp7h"]
+
+[ext_resource type="Shader" uid="uid://bbgu342hrdbdw" path="res://Minigames/FotomatonMinigame/Shaders/2d_outline.gdshader" id="1_47jwd"]
+
+[resource]
+shader = ExtResource("1_47jwd")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 3.0
+shader_parameter/outline_gap = 0.0
+shader_parameter/outline_color = Color(0.16470589, 0.16470589, 0.16470589, 1)

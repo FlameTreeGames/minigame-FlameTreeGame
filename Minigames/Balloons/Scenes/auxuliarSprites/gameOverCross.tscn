@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bvmq7o5e5tp6w"]
+
+[ext_resource type="PackedScene" uid="uid://cmsta0vcyb611" path="res://Scenes/auxuliarSprites/slidedownBase.tscn" id="1_owf4g"]
+[ext_resource type="Texture2D" uid="uid://ch4qoe78gpc74" path="res://Assets/cross_kra_imported_files/cross.png" id="2_6f4oh"]
+
+[node name="SlidedownBase" unique_id=1700637020 instance=ExtResource("1_owf4g")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=1451959500]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_6f4oh")

@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bg4tij66h3yya"]
+
+[ext_resource type="Shader" uid="uid://cl78kfvut1irr" path="res://Minigames/FotomatonMinigame/Shaders/toon_scenery.gdshader" id="1_ew3fg"]
+[ext_resource type="Texture2D" uid="uid://dwiwh5wf6wt18" path="res://Minigames/FotomatonMinigame/Objects/Fotomaton/photo_happy.png" id="2_ew3fg"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ew3fg")
+shader_parameter/ToonRampOffset = 0.238000011305
+shader_parameter/ToonRampSmoothness = 0.2110000100225
+shader_parameter/ToonRampTinting = Color(0.45840502, 0.45840508, 0.45840502, 1)
+shader_parameter/RimPower = 1.0
+shader_parameter/RimCutOff = 0.5
+shader_parameter/RimSmoothness = 0.05
+shader_parameter/RimLightBrightness = 20.0
+shader_parameter/SubSurfDistortion = 1.0
+shader_parameter/SubSurfTint = Color(0, 0, 0, 1)
+shader_parameter/SubSurfBrightness = 3.0
+shader_parameter/SubSurfCutoff = 0.5
+shader_parameter/SubSurfSmoothness = 0.05
+shader_parameter/Texture = ExtResource("2_ew3fg")

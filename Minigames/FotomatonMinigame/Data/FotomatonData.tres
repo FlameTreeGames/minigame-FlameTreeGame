@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3 uid="uid://dhlrhnxsk35rp"]
+
+[ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="1_y6ktd"]
+[ext_resource type="Texture2D" uid="uid://buubj4tc7n1ny" path="res://Minigames/FotomatonMinigame/Sprites/tutorial_image.png" id="2_gnjev"]
+
+[resource]
+script = ExtResource("1_y6ktd")
+minigameName = "Fotomatón"
+description = "¡Captura las poses indicadas de Runa y Marmor! Cuidado con la batería de la cámara, deberás esperar a que se recargue."
+tutorialImage = ExtResource("2_gnjev")
+developersAndPosition = Dictionary[String, String]({
+"Angie": "arte 3D, diseño",
+"Diego": "programación, diseño"
+})
+metadata/_custom_type_script = "uid://drgtpugs7dwxs"

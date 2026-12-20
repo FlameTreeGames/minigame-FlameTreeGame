@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c7twak7h3atig"]
+
+[ext_resource type="Shader" uid="uid://cl78kfvut1irr" path="res://Minigames/FotomatonMinigame/Shaders/toon_scenery.gdshader" id="1_4p16h"]
+[ext_resource type="Texture2D" uid="uid://hne2qdq40su0" path="res://Minigames/FotomatonMinigame/Objects/Fotomaton/photomaton_cortina.png" id="2_1cgg5"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4p16h")
+shader_parameter/ToonRampOffset = 0.5
+shader_parameter/ToonRampSmoothness = 0.05
+shader_parameter/ToonRampTinting = Color(0.446777, 0.44677705, 0.44677705, 1)
+shader_parameter/RimPower = 1.0
+shader_parameter/RimCutOff = 0.5
+shader_parameter/RimSmoothness = 0.05
+shader_parameter/RimLightBrightness = 20.0
+shader_parameter/SubSurfDistortion = 1.0
+shader_parameter/SubSurfTint = Color(0, 0, 0, 1)
+shader_parameter/SubSurfBrightness = 3.0
+shader_parameter/SubSurfCutoff = 0.5
+shader_parameter/SubSurfSmoothness = 0.05
+shader_parameter/Texture = ExtResource("2_1cgg5")

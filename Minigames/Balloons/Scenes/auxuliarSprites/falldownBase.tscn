@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c056q2msc20v4"]
+
+[ext_resource type="Texture2D" uid="uid://bu78d0hoys3qb" path="res://Assets/fondoJAM_kra_imported_files/serpentina2.png" id="1_slugi"]
+
+[sub_resource type="GDScript" id="GDScript_w1733"]
+script/source = "extends RigidBody2D
+
+@export var texture : CompressedTexture2D
+
+func set_texture(texture : CompressedTexture2D):
+	$Sprite2D.texture = texture
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r115k"]
+
+[node name="FalldownBase" type="RigidBody2D" unique_id=1801425491]
+gravity_scale = 0.133
+script = SubResource("GDScript_w1733")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=282111281]
+scale = Vector2(4, 4)
+texture = ExtResource("1_slugi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1384865584]
+shape = SubResource("RectangleShape2D_r115k")
