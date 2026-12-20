@@ -107,7 +107,7 @@ func OnMinigameStarted() -> void:
 func end_game(winner_id) -> void:
     has_game_started = false
     background_music.stop()
+    end_music.play()
     ScoreManager.AddVictoryToPlayer(winner_id)
     await get_tree().create_timer(1.0).timeout  
-    end_music.stop()
     TransitionToNextMinigame()
