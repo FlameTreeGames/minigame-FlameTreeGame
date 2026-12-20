@@ -213,7 +213,7 @@ text = "x"
 metadata/_edit_use_anchors_ = true
 
 [node name="multiplier4" type="AnimatedSprite2D" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=1201624988]
-modulate = Color(1, 0.29000002, 0.6727344, 1)
+modulate = Color(1, 0.38, 0.71066666, 1)
 position = Vector2(1648, 423.99997)
 rotation = 0.5235988
 scale = Vector2(0.095171645, 0.07453708)
