@@ -10,9 +10,12 @@ var nivel: float
 var on_tick: int #en caso de empate devuelve el tick para comparar quien lo hizo antes
 var shader_min: float = -4.485
 var shader_max: float = -0.291
-var shader_rango: float = shader_max - shader_min
+var plip_min: float = 0.3
+var plip_max: float = 2.5
 var tinteJugadore: Color
 var boomed = false
+var rango: float
+
 
 func _ready() -> void:
 	jugador = get_parent().get_parent() #limpiar esto please, ta feo
@@ -22,7 +25,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	self.nivel = nivelPath.progress_ratio*100
-	liquido.set_shader_parameter("Liquid_Amount", escupir_valor())
+	liquido.set_shader_parameter("Liquid_Amount", 
+	valor_proporcional(shader_min, shader_max, nivelPath.progress_ratio))
 	liquido.set_shader_parameter("Texture_Transitions", (nivel-10)/100)
 
 func boom():
@@ -35,8 +39,9 @@ func boom():
 	$Poof.play()
 	$MatrazRoto.show()
 
-func escupir_valor(): #tira un valor proporcional dentro del rango del shader
-	return (shader_min + (shader_rango) * nivelPath.progress_ratio)
+func valor_proporcional (minim, maxim, nivelActual): #tira un valor proporcional dentro del rango del shader
+	rango = maxim - minim
+	return (minim + (rango) * nivelActual)
 
 func _on_area_body_entered(body: Node2D) -> void:
 	body.queue_free()
@@ -44,6 +49,8 @@ func _on_area_body_entered(body: Node2D) -> void:
 		return
 	if (nivelPath.progress_ratio + volumenlagrima < 1.0):
 		nivelPath.progress_ratio += volumenlagrima
+		$Plip.set_pitch_scale(valor_proporcional(plip_min, plip_max, nivelPath.progress_ratio))
+		$Plip.play()
 		on_tick = jugador.ticktimer
 	
 	elif (nivelPath.progress_ratio + volumenlagrima >= 1.0):

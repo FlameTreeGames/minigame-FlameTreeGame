@@ -2,7 +2,8 @@ extends MinigameBase
 class_name minigameLloreria
 @onready var coordinador: coordinadorLloreria = $CoordinadorLloreria
 
-#Sonidos sacados de freesound.org: Puff of Smoke de qubodup, Breaking Glass 3 de Bricklover y Witch Cackle de AntumDeluge 
+#Sonidos sacados de freesound.org: Puff of Smoke de qubodup, Breaking Glass 3 de Bricklover.
+# Witch Cackle de AntumDeluge y Goutte 1a de beskhu.
 #Y el musicote es Halloween Time 97 bpm (loop ver.3) de AudioCoffee
 # gracias al señor Guizz por el tutorial de proyectiles
 

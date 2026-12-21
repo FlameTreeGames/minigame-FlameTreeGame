@@ -69,7 +69,7 @@ func seAcabo() -> void:
 	for player in current_players:
 		players[player].seAcabo()
 	var ganadore = calcular_ganadore()
-	if ganadore:
+	if !(ganadore == null):
 		players[ganadore].ganadore()
 		$Escuchador/Yay.play()
 	await get_tree().create_timer(1).timeout
@@ -77,7 +77,7 @@ func seAcabo() -> void:
 
 func calcular_ganadore():
 	var highest_score: float = 0.01
-	var ganador_id
+	var ganador_id = null
 	var player_score: float
 	var lowest_tick
 	for player in current_players:

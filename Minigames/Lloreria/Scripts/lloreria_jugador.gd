@@ -7,8 +7,8 @@ class_name LloreriaJugador
 @onready var posCebolla: Node2D = $Camino/Mano/PosCebolla
 @onready var bonkTimer: Timer = $Bonk
 @onready var coord = get_parent() #chapuza pero bueno
-@export var retroceso: float = 0.005
-@export var avance: float = 0.1
+@export var retroceso: float = 0.6
+@export var avance: float = 0.2
 @export var limiteinferior: float = 0.4 #comienza a llorar
 @export var limitemedio: float = 0.7 #llora más fuerte
 @onready var estado: String = "normal" #super intestable, pero bueno
@@ -28,7 +28,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if (mano.progress_ratio > 0.01):
-		mano.progress_ratio -= retroceso
+		mano.progress_ratio -= retroceso * delta
 
 func PressedButton() -> void:
 	if running:

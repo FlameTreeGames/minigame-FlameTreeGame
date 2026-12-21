@@ -1,6 +1,7 @@
-[gd_scene load_steps=17 format=3 uid="uid://bomjy74fyyjaa"]
+[gd_scene load_steps=18 format=3 uid="uid://bomjy74fyyjaa"]
 
 [ext_resource type="Script" uid="uid://ixyotxxutgyq" path="res://Minigames/Lloreria/Scripts/lloreria_matraz.gd" id="1_pwi7k"]
+[ext_resource type="AudioStream" uid="uid://dvhk4uapkfey0" path="res://Minigames/Lloreria/Músicas/149716__beskhu__goutte-1-a.wav" id="3_lwrh1"]
 [ext_resource type="AudioStream" uid="uid://bywqbrcgig5t0" path="res://Minigames/Lloreria/Músicas/560768__bricklover__breaking-glass-3.mp3" id="4_egii6"]
 [ext_resource type="Material" uid="uid://dwuf7j8d8e7jx" path="res://Minigames/Lloreria/VFX/vfx/material/vfx_m_liquid.tres" id="5_1l72r"]
 [ext_resource type="AudioStream" uid="uid://bv2oeenjvxv1q" path="res://Minigames/Lloreria/Músicas/714257__qubodup__puff-of-smoke.wav" id="5_rm8ny"]
@@ -61,6 +62,12 @@ shape = SubResource("RectangleShape2D_1s0n4")
 [node name="Crack" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_egii6")
 volume_db = 5.2
+bus = &"Music"
+
+[node name="Plip" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_lwrh1")
+volume_db = 1.0
+pitch_scale = 0.3
 bus = &"Music"
 
 [node name="Poof" type="AudioStreamPlayer2D" parent="."]
