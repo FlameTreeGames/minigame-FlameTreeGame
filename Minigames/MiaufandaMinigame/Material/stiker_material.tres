@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ck5wgqc50xahq"]
+
+[ext_resource type="Shader" uid="uid://bpvne0p566yht" path="res://Minigames/MiaufandaMinigame/Material/stiker_material.gdshader" id="1_h6efo"]
+
+[resource]
+shader = ExtResource("1_h6efo")
+shader_parameter/progress = 0.0
+shader_parameter/angle = 125.30000186712036
+shader_parameter/flap_shading = 0.0
+shader_parameter/front_glint = 0.8350000396625
+shader_parameter/front_glint_width = 28.0
+shader_parameter/front_glint_tilt = 0.3
+shader_parameter/foil_strength = 0.1450000068875
+shader_parameter/foil_scale = 90.0
+shader_parameter/foil_speed = 1.5
+shader_parameter/foil_glint = 0.6
+shader_parameter/back_color = Color(0.94, 0.93, 0.9, 1)
+shader_parameter/use_back_texture = false
+shader_parameter/back_show_through = 0.12

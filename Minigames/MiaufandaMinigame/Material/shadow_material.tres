@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://baieqj6jqe3aw"]
+
+[ext_resource type="Shader" uid="uid://bhpw17rpyiapm" path="res://Minigames/MiaufandaMinigame/Material/shadow_shader.gdshader" id="1_tunbc"]
+
+[resource]
+shader = ExtResource("1_tunbc")
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/shadow_spread = 10.0
+shader_parameter/shadow_blur = 7.59000035726512
+shader_parameter/shadow_offset = Vector2(0, 0)

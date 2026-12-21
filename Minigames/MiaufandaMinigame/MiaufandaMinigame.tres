@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3 uid="uid://d1pfqdn2lcvbw"]
+
+[ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="1_kvnwc"]
+[ext_resource type="Texture2D" uid="uid://d2h0dvsuw77b7" path="res://Minigames/MiaufandaMinigame/Sprites/screenshot.png" id="2_1kf22"]
+
+[resource]
+script = ExtResource("1_kvnwc")
+minigameName = "Miaufanda"
+description = "Es invierno, hace mucho frío y los gatitos del barrio están arrecíos. ¡Ayúdales poniéndoles ropa de abrigo!
+Sigue la secuencia de pulsaciones largas y cortas que aparecen en la caja de cartón para abrigar a los mininos."
+tutorialImage = ExtResource("2_1kf22")
+developersAndPosition = Dictionary[String, String]({
+"Emilio": "Desarrollador, Artista",
+"Guillermo": "Artista, Músico",
+"María": "Desarrolladora",
+"Pepe": "Desarrollador"
+})
+metadata/_custom_type_script = "uid://drgtpugs7dwxs"
