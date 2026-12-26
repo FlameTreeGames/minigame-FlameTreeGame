@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3 uid="uid://d4hsw4n2uwjji"]
+
+[ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="1_6vj3d"]
+
+[resource]
+script = ExtResource("1_6vj3d")
+minigameName = "La Playlist"
+description = "¡La canción actual esta a punto de acabar, y todos queréis que la siguiente sea la vuestra!
+Dadle a enviar y tratad de quedar de que vuestra canción sea la primera en la cola
+Aunque cuidado, cuanto más veces envíes tu canción, más tardarás en poder volver a hacerlo."
+metadata/_custom_type_script = "uid://drgtpugs7dwxs"

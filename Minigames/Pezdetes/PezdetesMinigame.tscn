@@ -1,0 +1,376 @@
+[gd_scene format=3 uid="uid://bjjpj8yje187a"]
+
+[ext_resource type="Script" uid="uid://kyaw3gahffmd" path="res://Minigames/Pezdetes/Scripts/minijuego_max_yago.gd" id="1_gmbbq"]
+[ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="2_o6ni8"]
+[ext_resource type="Script" uid="uid://c5xyfmsqck5rg" path="res://Minigames/Pezdetes/Scripts/fart_score_labels.gd" id="3_45ass"]
+[ext_resource type="Texture2D" uid="uid://bxqk4acrwgl3a" path="res://Minigames/Pezdetes/Sprites/TutofotoSmall.png" id="3_uox3q"]
+[ext_resource type="Texture2D" uid="uid://vlbjn4ewkioi" path="res://Minigames/Pezdetes/Sprites/Background.png" id="3_v8csx"]
+[ext_resource type="PackedScene" uid="uid://crbsj1ulf4gkx" path="res://Minigames/Pezdetes/Scenes/GachasPlayer.tscn" id="5_64dwl"]
+[ext_resource type="Script" uid="uid://ds7pqe3cq56xy" path="res://Minigames/Pezdetes/Scripts/multiplier_labels.gd" id="5_kknu2"]
+[ext_resource type="PackedScene" uid="uid://dc5bcxkv13s8t" path="res://Minigames/Pezdetes/Scenes/lobster.tscn" id="5_lcdo6"]
+[ext_resource type="Texture2D" uid="uid://bko7tbcuq633v" path="res://Minigames/Pezdetes/Sprites/Numbers/0-0.png" id="6_05nln"]
+[ext_resource type="Shader" uid="uid://cu258cbu0su3w" path="res://Minigames/Pezdetes/Shaders/waterShaderBackground.gdshader" id="7_neoth"]
+[ext_resource type="Texture2D" uid="uid://bywwp6uwvujo4" path="res://Minigames/Pezdetes/Sprites/Numbers/1-0.png" id="7_un6wu"]
+[ext_resource type="Texture2D" uid="uid://dx5olkodfrppd" path="res://Minigames/Pezdetes/Sprites/Numbers/1-5.png" id="8_uox3q"]
+[ext_resource type="Texture2D" uid="uid://jvyvosj7g6ay" path="res://Minigames/Pezdetes/Sprites/Numbers/2-0.png" id="9_in3aa"]
+[ext_resource type="AudioStream" uid="uid://c2gjg6keha4jy" path="res://Minigames/Pezdetes/Sounds/leo_music.mp3" id="9_kknu2"]
+[ext_resource type="Texture2D" uid="uid://dl2yvkui53h65" path="res://Minigames/Pezdetes/Sprites/Numbers/3-0.png" id="10_jybbd"]
+[ext_resource type="FontFile" uid="uid://54caqu4lcx4j" path="res://Minigames/Pezdetes/Fonts/sharkheavyabc.ttf" id="11_un6wu"]
+
+[sub_resource type="Resource" id="Resource_gmbbq"]
+script = ExtResource("2_o6ni8")
+minigameName = "Pezdetes"
+description = "Bajo el agua unos pequeños peces necesitan liberar gaseosas presiones sin que la langosta  cocinera se entere. El pez que más agusto se quede será el ganador."
+tutorialImage = ExtResource("3_uox3q")
+developersAndPosition = Dictionary[String, String]({
+"Leo": "Musica y sonidos",
+"Max": "Artista",
+"Yago": "Programador"
+})
+metadata/_custom_type_script = "uid://drgtpugs7dwxs"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vyua3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_05nln")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_un6wu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_uox3q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_in3aa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jybbd")
+}],
+"loop": 1,
+"name": &"multipliers",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_kknu2"]
+colors = PackedColorArray(0, 0.17098561, 0.2957589, 1, 0, 0.7924106, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_xgnxy"]
+noise_type = 2
+frequency = 0.0176
+fractal_type = 2
+fractal_gain = 0.86
+fractal_weighted_strength = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kknu2"]
+noise = SubResource("FastNoiseLite_xgnxy")
+color_ramp = SubResource("Gradient_kknu2")
+seamless = true
+seamless_blend_skirt = 0.272
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vyua3"]
+shader = ExtResource("7_neoth")
+shader_parameter/color = Color(0.68, 0.82933336, 1, 0.96862745)
+shader_parameter/fast_noise = SubResource("NoiseTexture2D_kknu2")
+shader_parameter/speed = Vector2(0.03, 0.07)
+shader_parameter/intensidad = 2.615
+shader_parameter/opacidad = 0.15
+shader_parameter/wave_strength = 1.565
+
+[sub_resource type="Animation" id="Animation_kknu2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MusicStreamPlayer:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-5.518]
+}
+
+[sub_resource type="Animation" id="Animation_xgnxy"]
+resource_name = "music_fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MusicStreamPlayer:volume_db")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-5.518, -57.685]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ipd6"]
+_data = {
+&"RESET": SubResource("Animation_kknu2"),
+&"music_fade_out": SubResource("Animation_xgnxy")
+}
+
+[node name="PezdetesMinigame" type="Node" unique_id=380643622]
+script = ExtResource("1_gmbbq")
+minigameData = SubResource("Resource_gmbbq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1051418227]
+layer = 3
+
+[node name="Background" type="TextureRect" parent="CanvasLayer" unique_id=89915179]
+modulate = Color(0.7764706, 0.7764706, 0.7764706, 0.6901961)
+self_modulate = Color(1.0219351, 1.1307033, 1.3056786, 1)
+z_index = 1
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_v8csx")
+
+[node name="Lobster" parent="CanvasLayer" unique_id=450561634 instance=ExtResource("5_lcdo6")]
+z_index = 3
+offset_left = 958.0
+offset_top = 384.0
+offset_right = 958.0
+offset_bottom = 384.0
+
+[node name="Labels" type="Control" parent="CanvasLayer" unique_id=336229313]
+z_index = 3
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_kknu2")
+
+[node name="MultiplierLabels" type="Control" parent="CanvasLayer/Labels" unique_id=1055858948]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="multiplier1" type="AnimatedSprite2D" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=1567168238]
+modulate = Color(0.27999997, 0.7239999, 1, 1)
+position = Vector2(277.00006, 421)
+rotation = -0.5235988
+scale = Vector2(0.095171645, 0.07453708)
+sprite_frames = SubResource("SpriteFrames_vyua3")
+animation = &"multipliers"
+frame = 1
+frame_progress = 0.56390554
+
+[node name="Label" type="Label" parent="CanvasLayer/Labels/MultiplierLabels/multiplier1" unique_id=2093035373]
+offset_left = -948.52246
+offset_top = -451.3674
+offset_right = -520.52246
+offset_bottom = 607.63257
+theme_override_colors/font_color = Color(0.6866236, 0.68662363, 0.6866236, 1)
+theme_override_constants/outline_size = 130
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 1025
+text = "x"
+metadata/_edit_use_anchors_ = true
+
+[node name="multiplier2" type="AnimatedSprite2D" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=637909874]
+modulate = Color(0.2225, 0.89, 0.27812493, 1)
+position = Vector2(616, 549.99994)
+rotation = -0.5235988
+scale = Vector2(0.095171645, 0.07453708)
+sprite_frames = SubResource("SpriteFrames_vyua3")
+animation = &"multipliers"
+frame = 1
+frame_progress = 0.56390554
+
+[node name="Label" type="Label" parent="CanvasLayer/Labels/MultiplierLabels/multiplier2" unique_id=24197742]
+offset_left = -948.52246
+offset_top = -451.3674
+offset_right = -520.52246
+offset_bottom = 607.63257
+theme_override_colors/font_color = Color(0.6866236, 0.68662363, 0.6866236, 1)
+theme_override_constants/outline_size = 130
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 1025
+text = "x"
+metadata/_edit_use_anchors_ = true
+
+[node name="multiplier3" type="AnimatedSprite2D" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=252702337]
+modulate = Color(1, 0.8833333, 0.12156862, 1)
+position = Vector2(1304, 560)
+rotation = 0.5235988
+scale = Vector2(0.095171645, 0.07453708)
+sprite_frames = SubResource("SpriteFrames_vyua3")
+animation = &"multipliers"
+frame = 1
+frame_progress = 0.56390554
+
+[node name="Label" type="Label" parent="CanvasLayer/Labels/MultiplierLabels/multiplier3" unique_id=154004069]
+offset_left = -948.52246
+offset_top = -451.3674
+offset_right = -520.52246
+offset_bottom = 607.63257
+theme_override_colors/font_color = Color(0.6866236, 0.68662363, 0.6866236, 1)
+theme_override_constants/outline_size = 130
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 1025
+text = "x"
+metadata/_edit_use_anchors_ = true
+
+[node name="multiplier4" type="AnimatedSprite2D" parent="CanvasLayer/Labels/MultiplierLabels" unique_id=1201624988]
+modulate = Color(1, 0.38, 0.71066666, 1)
+position = Vector2(1648, 423.99997)
+rotation = 0.5235988
+scale = Vector2(0.095171645, 0.07453708)
+sprite_frames = SubResource("SpriteFrames_vyua3")
+animation = &"multipliers"
+frame = 1
+frame_progress = 0.56390554
+
+[node name="Label" type="Label" parent="CanvasLayer/Labels/MultiplierLabels/multiplier4" unique_id=992617108]
+offset_left = -948.52246
+offset_top = -451.3674
+offset_right = -520.52246
+offset_bottom = 607.63257
+theme_override_colors/font_color = Color(0.6866236, 0.68662363, 0.6866236, 1)
+theme_override_constants/outline_size = 130
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 1025
+text = "x"
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoreLabels" type="Control" parent="CanvasLayer/Labels" unique_id=901320268]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label1" type="Label" parent="CanvasLayer/Labels/ScoreLabels" unique_id=1431982992]
+modulate = Color(0.18039216, 0.53333336, 1, 1)
+layout_mode = 0
+offset_left = 272.0
+offset_top = 832.0
+offset_right = 434.0
+offset_bottom = 1162.0
+theme_override_constants/outline_size = 17
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 90
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/Labels/ScoreLabels" unique_id=661545399]
+modulate = Color(0.13725491, 0.6313726, 0.27450982, 1)
+layout_mode = 0
+offset_left = 712.0
+offset_top = 832.0
+offset_right = 874.0
+offset_bottom = 1162.0
+theme_override_constants/outline_size = 17
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 90
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="CanvasLayer/Labels/ScoreLabels" unique_id=473359860]
+modulate = Color(0.79, 0.68203336, 0.14220001, 1)
+layout_mode = 0
+offset_left = 1048.0
+offset_top = 832.0
+offset_right = 1210.0
+offset_bottom = 1162.0
+theme_override_constants/outline_size = 17
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 90
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="CanvasLayer/Labels/ScoreLabels" unique_id=595527820]
+modulate = Color(0.8203125, 0.4197693, 0.6647617, 1)
+layout_mode = 0
+offset_left = 1488.0
+offset_top = 832.0
+offset_right = 1650.0
+offset_bottom = 1162.0
+theme_override_constants/outline_size = 17
+theme_override_fonts/font = ExtResource("11_un6wu")
+theme_override_font_sizes/font_size = 90
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayersManager" type="Control" parent="CanvasLayer" unique_id=1574329948]
+z_index = 3
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_45ass")
+
+[node name="Player1" parent="CanvasLayer/PlayersManager" unique_id=1754842317 instance=ExtResource("5_64dwl")]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 640.0
+offset_right = 320.0
+offset_bottom = 640.0
+
+[node name="Player2" parent="CanvasLayer/PlayersManager" unique_id=1014521436 instance=ExtResource("5_64dwl")]
+layout_mode = 0
+offset_left = 672.0
+offset_top = 768.0
+offset_right = 672.0
+offset_bottom = 768.0
+player_color = 1
+
+[node name="Player3" parent="CanvasLayer/PlayersManager" unique_id=2038213031 instance=ExtResource("5_64dwl")]
+layout_mode = 0
+offset_left = 1248.0
+offset_top = 768.0
+offset_right = 1248.0
+offset_bottom = 768.0
+scale = Vector2(-1, 1)
+player_color = 3
+
+[node name="Player4" parent="CanvasLayer/PlayersManager" unique_id=247614621 instance=ExtResource("5_64dwl")]
+layout_mode = 0
+offset_left = 1600.0
+offset_top = 640.0
+offset_right = 1600.0
+offset_bottom = 640.0
+scale = Vector2(-1, 1)
+player_color = 2
+
+[node name="WaterShader" type="Sprite2D" parent="CanvasLayer" unique_id=918015033]
+z_index = 3
+material = SubResource("ShaderMaterial_vyua3")
+position = Vector2(968.49994, 550)
+scale = Vector2(1.0380208, 1.0925926)
+texture = ExtResource("3_v8csx")
+
+[node name="GameTimer" type="Timer" parent="." unique_id=964978413]
+one_shot = true
+
+[node name="OffsetTimer" type="Timer" parent="." unique_id=981270019]
+one_shot = true
+
+[node name="MusicStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=437254017]
+stream = ExtResource("9_kknu2")
+volume_db = -5.518
+bus = &"Music"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=164027573]
+libraries/ = SubResource("AnimationLibrary_4ipd6")
+
+[connection signal="game_duration" from="." to="CanvasLayer/Lobster" method="_on_game_duration"]
+[connection signal="game_ends" from="." to="CanvasLayer/PlayersManager" method="_on_pezdetes_minigame_game_ends"]
+[connection signal="game_starts" from="." to="CanvasLayer/Lobster" method="_on_game_starts"]
+[connection signal="game_starts" from="." to="CanvasLayer/Labels" method="_on_pezdetes_minigame_game_starts"]
+[connection signal="game_starts" from="." to="CanvasLayer/PlayersManager" method="_on_pezdetes_minigame_game_starts"]
+[connection signal="lobster_looks" from="CanvasLayer/Lobster" to="." method="_on_lobster_lobster_looks"]
+[connection signal="lobster_looks" from="CanvasLayer/Lobster" to="CanvasLayer/PlayersManager" method="_on_lobster_looks"]
+[connection signal="lobster_stops_looking" from="CanvasLayer/Lobster" to="." method="_on_lobster_lobster_stops_looking"]
+[connection signal="lobster_stops_looking" from="CanvasLayer/Lobster" to="CanvasLayer/PlayersManager" method="_on_lobster_stops_looking"]
+[connection signal="and_the_winner_is" from="CanvasLayer/PlayersManager" to="." method="_on_and_the_winner_is"]
+[connection signal="new_player_mult" from="CanvasLayer/PlayersManager" to="CanvasLayer/Lobster" method="_on_players_manager_new_player_mult"]
+[connection signal="new_player_mult" from="CanvasLayer/PlayersManager" to="CanvasLayer/Labels" method="_on_players_manager_new_player_mult"]
+[connection signal="new_player_score" from="CanvasLayer/PlayersManager" to="CanvasLayer/Labels" method="_on_players_manager_new_player_score"]
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]
+[connection signal="timeout" from="OffsetTimer" to="." method="_on_offset_timer_timeout"]

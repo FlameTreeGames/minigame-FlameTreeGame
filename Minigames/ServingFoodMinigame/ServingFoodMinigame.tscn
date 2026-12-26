@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cwgtrohnmnv21" path="res://Minigames/ServingFoodMinigame/Scripts/MinigameLunchTime.gd" id="1_jx185"]
 [ext_resource type="Resource" uid="uid://dxf84l2io7jxy" path="res://Minigames/ServingFoodMinigame/Scripts/ServingFoodData.tres" id="2_d3aln"]
+[ext_resource type="FontFile" uid="uid://bda6no3gltl24" path="res://Minigames/ServingFoodMinigame/Lemon-Cookies.otf" id="3_ecr1a"]
+[ext_resource type="Script" uid="uid://o3tb7sp6exny" path="res://Minigames/ServingFoodMinigame/Scripts/ServingFoodInitialAnimation.gd" id="3_fs404"]
 [ext_resource type="Script" uid="uid://dulxaqsgd7jgj" path="res://Minigames/ServingFoodMinigame/Scripts/FoodChecker.gd" id="3_rg8dv"]
 [ext_resource type="Script" uid="uid://bkkhqthwrw70d" path="res://Minigames/ServingFoodMinigame/Scripts/IncrementalCountDown.gd" id="4_unlj4"]
 [ext_resource type="Texture2D" uid="uid://if7ln0alv7pl" path="res://Minigames/ServingFoodMinigame/Sprites/Patatas.png" id="5_d7xb4"]
@@ -32,11 +34,95 @@
 [ext_resource type="Texture2D" uid="uid://g1stpau3x1wq" path="res://Minigames/ServingFoodMinigame/Sprites/PlatoAzul.png" id="27_xcjvp"]
 [ext_resource type="Texture2D" uid="uid://woanpbsits7e" path="res://Minigames/ServingFoodMinigame/Sprites/PlatoVerde.png" id="28_hty1k"]
 [ext_resource type="Texture2D" uid="uid://bnjgxeqppcsj8" path="res://Minigames/ServingFoodMinigame/Sprites/PlatoAmarillo.png" id="29_g2jy6"]
+[ext_resource type="FontFile" uid="uid://yrf4txmm7b1q" path="res://Fonts/Comfortaa-Bold.ttf" id="32_3r4de"]
+[ext_resource type="AudioStream" uid="uid://dypynjf05vpjl" path="res://Minigames/ServingFoodMinigame/Sounds/Cooking Game.wav" id="36_3r4de"]
 
 [node name="MinijuegoAComer" type="Node" unique_id=435577728 node_paths=PackedStringArray("foodChecker")]
 script = ExtResource("1_jx185")
 foodChecker = NodePath("FoodChecker")
 minigameData = ExtResource("2_d3aln")
+
+[node name="Animacion Inicio" type="Node" parent="." unique_id=1670342522 node_paths=PackedStringArray("texto1", "texto2", "texto3", "background")]
+script = ExtResource("3_fs404")
+texto1 = NodePath("A")
+texto2 = NodePath("servir")
+texto3 = NodePath("comida")
+background = NodePath("FondoInicio")
+
+[node name="FondoInicio" type="ColorRect" parent="Animacion Inicio" unique_id=1844022057]
+modulate = Color(0.2629321, 0.26293266, 0.26293242, 0.47843137)
+z_index = 15
+offset_right = 1938.0
+offset_bottom = 1088.0
+
+[node name="A" type="Label" parent="Animacion Inicio" unique_id=703338919]
+z_index = 16
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -689.0
+offset_top = -555.0
+offset_right = -450.0
+offset_bottom = -61.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(122, 240)
+size_flags_horizontal = 4
+theme_override_colors/font_outline_color = Color(0.056826502, 0.16926497, 0.19430509, 1)
+theme_override_constants/outline_size = 70
+theme_override_fonts/font = ExtResource("3_ecr1a")
+theme_override_font_sizes/font_size = 362
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="servir" type="Label" parent="Animacion Inicio" unique_id=1908175071]
+z_index = 16
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -549.0
+offset_right = 837.0
+offset_bottom = -55.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(543.5, 228)
+size_flags_horizontal = 4
+theme_override_colors/font_outline_color = Color(0.056826502, 0.16926497, 0.19430509, 1)
+theme_override_constants/outline_size = 70
+theme_override_fonts/font = ExtResource("3_ecr1a")
+theme_override_font_sizes/font_size = 362
+text = "servir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="comida" type="Label" parent="Animacion Inicio" unique_id=427770568]
+z_index = 16
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -679.0
+offset_top = -229.0
+offset_right = 741.0
+offset_bottom = 265.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(745, 230)
+size_flags_horizontal = 4
+theme_override_colors/font_outline_color = Color(0.056826502, 0.16926497, 0.19430509, 1)
+theme_override_constants/outline_size = 70
+theme_override_fonts/font = ExtResource("3_ecr1a")
+theme_override_font_sizes/font_size = 362
+text = "comida"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="FirstPosition" type="Node2D" parent="." unique_id=823751089]
 position = Vector2(1006, 504)
@@ -50,10 +136,12 @@ position = Vector2(26, 542)
 [node name="BeforeLinePosition" type="Node2D" parent="." unique_id=709121406]
 position = Vector2(-1613, 304)
 
-[node name="FoodChecker" type="Node" parent="." unique_id=598215589 node_paths=PackedStringArray("peopleLine", "actionButtons", "countDown", "foodSprites", "playerPlates", "failOrSuccessColorRect")]
+[node name="FoodChecker" type="Node" parent="." unique_id=598215589 node_paths=PackedStringArray("peopleLine", "actionButtons", "initialAnimation", "gameMusic", "countDown", "foodSprites", "playerPlates", "failOrSuccessColorRect")]
 script = ExtResource("3_rg8dv")
 peopleLine = NodePath("../PeopleLine")
 actionButtons = NodePath("../FoodButtons")
+initialAnimation = NodePath("../Animacion Inicio")
+gameMusic = NodePath("../AudioStreamPlayer2D")
 countDown = NodePath("CountDown")
 foodSprites = [NodePath("PatatasSprite"), NodePath("PalmeraSprite"), NodePath("TorteliniSprite"), NodePath("PizzaSprite")]
 playerPlates = [NodePath("Player1Plate"), NodePath("Player2Plate"), NodePath("Player3Plate"), NodePath("Player4Plate")]
@@ -63,7 +151,9 @@ failColor = Color(0.93, 0.111600004, 0.15252015, 1)
 
 [node name="CountDown" type="Node" parent="FoodChecker" unique_id=1181019987 node_paths=PackedStringArray("progress")]
 script = ExtResource("4_unlj4")
-initialCountDownTime = 2.0
+initialCountDownTime = 1.7
+minimumCountDownTime = 0.35
+incrementalTimeValue = 0.15
 progress = NodePath("../TextureProgressBar")
 
 [node name="Player1Plate" type="Sprite2D" parent="FoodChecker" unique_id=997624616]
@@ -218,16 +308,16 @@ playerNickNamesLabels = [NodePath("Player1/PlayerName 1"), NodePath("Player2/Pla
 playerEliminatedColor = Color(0.26438904, 0.264389, 0.264389, 1)
 
 [node name="Player1FoodPosition" type="Node2D" parent="FoodButtons" unique_id=1494374079]
-position = Vector2(300, 880)
+position = Vector2(300, 842)
 
 [node name="Player2FoodPosition" type="Node2D" parent="FoodButtons" unique_id=1552080853]
-position = Vector2(740, 880)
+position = Vector2(740, 842)
 
 [node name="Player3FoodPosition" type="Node2D" parent="FoodButtons" unique_id=1924563256]
-position = Vector2(1180, 880)
+position = Vector2(1180, 842)
 
 [node name="Player4FoodPosition" type="Node2D" parent="FoodButtons" unique_id=2129879036]
-position = Vector2(1620, 880)
+position = Vector2(1620, 842)
 
 [node name="Player1" type="Node2D" parent="FoodButtons" unique_id=313085210]
 position = Vector2(305, 1318)
@@ -255,7 +345,10 @@ offset_bottom = 183.69505
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("32_3r4de")
 theme_override_font_sizes/font_size = 60
+text = "Player X"
 
 [node name="Player2" type="Node2D" parent="FoodButtons" unique_id=1072528551]
 position = Vector2(784, 1321)
@@ -283,7 +376,10 @@ offset_bottom = 183.69505
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("32_3r4de")
 theme_override_font_sizes/font_size = 60
+text = "Player X"
 
 [node name="Player3" type="Node2D" parent="FoodButtons" unique_id=289014883]
 position = Vector2(1229, 1316)
@@ -311,7 +407,10 @@ offset_bottom = 183.69505
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("32_3r4de")
 theme_override_font_sizes/font_size = 60
+text = "Player X"
 
 [node name="Player4" type="Node2D" parent="FoodButtons" unique_id=1443537546]
 position = Vector2(1660, 1306)
@@ -339,7 +438,10 @@ offset_bottom = 183.69505
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("32_3r4de")
 theme_override_font_sizes/font_size = 60
+text = "Player X"
 
 [node name="CruzRoja" type="Sprite2D" parent="FoodButtons" unique_id=398958773]
 z_index = 14
@@ -392,3 +494,6 @@ z_index = 5
 offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("24_fg0o6")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1004398498]
+stream = ExtResource("36_3r4de")

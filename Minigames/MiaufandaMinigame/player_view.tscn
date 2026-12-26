@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://cjyxpaui07xgy"]
+
+[ext_resource type="Script" uid="uid://cue3yova8ttaq" path="res://Minigames/MiaufandaMinigame/Scripts/PlayerView.gd" id="1_3kg38"]
+[ext_resource type="Texture2D" uid="uid://2p5imgh56cbo" path="res://Minigames/MiaufandaMinigame/Sprites/papelito.png" id="2_ahyn1"]
+[ext_resource type="Texture2D" uid="uid://0n7bmb0tgbp0" path="res://Minigames/MiaufandaMinigame/Sprites/cat_placeholder.png" id="2_iwn4i"]
+[ext_resource type="Material" uid="uid://ck5wgqc50xahq" path="res://Minigames/MiaufandaMinigame/Material/stiker_material.tres" id="2_j86k4"]
+[ext_resource type="Script" uid="uid://cbqvbtchpm5np" path="res://Minigames/MiaufandaMinigame/Scripts/SequenceHolder.gd" id="3_iwn4i"]
+[ext_resource type="Texture2D" uid="uid://dpdy67r5l2euu" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Brown/brown_base.png" id="3_uj1ol"]
+[ext_resource type="Texture2D" uid="uid://dwso5wctrvmb8" path="res://Minigames/MiaufandaMinigame/Sprites/cat_base.png" id="4_0pjdb"]
+[ext_resource type="Texture2D" uid="uid://dfme2vkhote7s" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Calcetin/calcetin_base.png" id="4_j5jks"]
+[ext_resource type="Texture2D" uid="uid://0y6l6k1sjpxp" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Calico/calico_base.png" id="5_fcps8"]
+[ext_resource type="Texture2D" uid="uid://xdlahaiotdxk" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/LBrown/lbrown_base.png" id="6_64w3t"]
+[ext_resource type="Texture2D" uid="uid://dkb60564nds82" path="res://Minigames/MiaufandaMinigame/Sprites/cartonsito.png" id="6_r7gpj"]
+[ext_resource type="Texture2D" uid="uid://dplrx5ljb5bxr" path="res://Minigames/MiaufandaMinigame/Sprites/Presses/Dots/dot_clicked.png" id="7_243cn"]
+[ext_resource type="Texture2D" uid="uid://chhbty4kgfeoh" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Micha/micha_base.png" id="7_fc54c"]
+[ext_resource type="Texture2D" uid="uid://b6r4llicn5p08" path="res://Minigames/MiaufandaMinigame/Sprites/Presses/Dots/dot_idle_blue.png" id="7_nmyt1"]
+[ext_resource type="Texture2D" uid="uid://cfy8ep4hg7rxm" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Midnight/midnight_base.png" id="8_f651p"]
+[ext_resource type="Texture2D" uid="uid://cvlei021mp6rv" path="res://Minigames/MiaufandaMinigame/Sprites/Presses/Dashes/dash_clicked.png" id="8_wm5x3"]
+[ext_resource type="Texture2D" uid="uid://bhu5pi38kwarq" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Spotty/spotty_base.png" id="9_80opr"]
+[ext_resource type="Texture2D" uid="uid://0h4e2kbf3fhm" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/White/white_base.png" id="10_cvvba"]
+[ext_resource type="Texture2D" uid="uid://cldy67sptys8h" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Brown/brown_sad.png" id="11_srfwb"]
+[ext_resource type="Texture2D" uid="uid://ycjtwkiq7aqb" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Calcetin/calcetin_sad.png" id="12_8nsuq"]
+[ext_resource type="Texture2D" uid="uid://clxdbeis85rww" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Calico/calico_sad.png" id="13_rw8s1"]
+[ext_resource type="Texture2D" uid="uid://dnba4yqcey4i3" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/LBrown/lbrown_sad.png" id="14_n44rf"]
+[ext_resource type="Texture2D" uid="uid://qiabrqo8o6rj" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Micha/micha_sad.png" id="15_stcae"]
+[ext_resource type="Texture2D" uid="uid://cs4ck6phktp7j" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Midnight/midnight_sad.png" id="16_u4vb0"]
+[ext_resource type="Texture2D" uid="uid://bqv83b8ady7fr" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Spotty/spotty_sad.png" id="17_jy3ul"]
+[ext_resource type="Texture2D" uid="uid://dc60ivftbxh6h" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/White/white_sad.png" id="18_lcga7"]
+[ext_resource type="Texture2D" uid="uid://bqbhkknuidx1s" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Brown/brown_happy.png" id="19_cxh53"]
+[ext_resource type="Texture2D" uid="uid://ddce4a4m7mdgo" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Calcetin/calcetin_happy.png" id="20_f13c5"]
+[ext_resource type="Texture2D" uid="uid://cg5e8ae2n5mpr" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Calico/calico_happy.png" id="21_3ydxb"]
+[ext_resource type="Texture2D" uid="uid://dyu5scgjbr1n1" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/LBrown/lbrown_happy.png" id="22_h8024"]
+[ext_resource type="Texture2D" uid="uid://chm7usebbev4u" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Micha/micha_happy.png" id="23_exhy0"]
+[ext_resource type="Texture2D" uid="uid://bcebaxk5ndr05" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Midnight/midnight_happy.png" id="24_eh2vt"]
+[ext_resource type="Texture2D" uid="uid://u1umkmtdwgbt" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Spotty/spotty_happy.png" id="25_fkfhd"]
+[ext_resource type="Texture2D" uid="uid://bts05fq1k3wct" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/White/white_happy.png" id="26_mhpp6"]
+[ext_resource type="Texture2D" uid="uid://dd20byqu050ah" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Brown/brown_ask.png" id="27_8n454"]
+[ext_resource type="Texture2D" uid="uid://dfogu0xl50b6d" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Calcetin/calcetin_ask.png" id="28_055g4"]
+[ext_resource type="Texture2D" uid="uid://bxhsld3ggplxm" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Calico/calico_ask.png" id="29_1adct"]
+[ext_resource type="Texture2D" uid="uid://7qh6num0do57" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/LBrown/lbrown_ask.png" id="30_5cma2"]
+[ext_resource type="Texture2D" uid="uid://bwg6orium5api" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Micha/micha_ask.png" id="31_6ecmo"]
+[ext_resource type="Texture2D" uid="uid://bahlfynb2cr5w" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Midnight/midnight_ask.png" id="32_dliur"]
+[ext_resource type="Texture2D" uid="uid://0ggqwrexfnae" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/Spotty/spotty_ask.png" id="33_8c7up"]
+[ext_resource type="Texture2D" uid="uid://d3600wob3kl2j" path="res://Minigames/MiaufandaMinigame/Sprites/Cats/White/white_ask.png" id="34_wyna0"]
+[ext_resource type="Material" uid="uid://baieqj6jqe3aw" path="res://Minigames/MiaufandaMinigame/Material/shadow_material.tres" id="36_w2chi"]
+[ext_resource type="Texture2D" uid="uid://blxwqrk6sbl3y" path="res://Minigames/MiaufandaMinigame/Sprites/Presses/Dashes/dash_idle_blue.png" id="41_fc54c"]
+[ext_resource type="Script" uid="uid://c31xmwontevy3" path="res://Minigames/MiaufandaMinigame/Scripts/sound.gd" id="45_80opr"]
+
+[node name="PlayerView" type="Node2D" unique_id=886327402]
+position = Vector2(0, 12)
+script = ExtResource("1_3kg38")
+mainCatOutOfBoundsPosition = Vector2(1207, 317)
+move_cats_duration = 1.0
+sticker_mat = ExtResource("2_j86k4")
+normal_cats = Array[Texture2D]([ExtResource("3_uj1ol"), ExtResource("4_j5jks"), ExtResource("5_fcps8"), ExtResource("6_64w3t"), ExtResource("7_fc54c"), ExtResource("8_f651p"), ExtResource("9_80opr"), ExtResource("10_cvvba")])
+sad_cats = Array[Texture2D]([ExtResource("11_srfwb"), ExtResource("12_8nsuq"), ExtResource("13_rw8s1"), ExtResource("14_n44rf"), ExtResource("15_stcae"), ExtResource("16_u4vb0"), ExtResource("17_jy3ul"), ExtResource("18_lcga7")])
+happy_cats = Array[Texture2D]([ExtResource("19_cxh53"), ExtResource("20_f13c5"), ExtResource("21_3ydxb"), ExtResource("22_h8024"), ExtResource("23_exhy0"), ExtResource("24_eh2vt"), ExtResource("25_fkfhd"), ExtResource("26_mhpp6")])
+askings_cats = Array[Texture2D]([ExtResource("27_8n454"), ExtResource("28_055g4"), ExtResource("29_1adct"), ExtResource("30_5cma2"), ExtResource("31_6ecmo"), ExtResource("32_dliur"), ExtResource("33_8c7up"), ExtResource("34_wyna0")])
+
+[node name="Control" type="Control" parent="." unique_id=2096182582]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -480.0
+offset_top = -270.0
+offset_right = 480.0
+offset_bottom = 270.0
+
+[node name="ColorRect" type="TextureRect" parent="Control" unique_id=294485587]
+modulate = Color(0.3372549, 0.7058824, 0.9137255, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ahyn1")
+
+[node name="MainCat" type="Sprite2D" parent="Control" unique_id=1096041407]
+z_index = 5
+material = ExtResource("36_w2chi")
+position = Vector2(787, 339)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_iwn4i")
+
+[node name="Small Cat 1" type="Sprite2D" parent="Control" unique_id=939284402]
+z_index = 5
+material = ExtResource("36_w2chi")
+position = Vector2(373, 416)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_iwn4i")
+
+[node name="Small Cat 2" type="Sprite2D" parent="Control" unique_id=2093454415]
+z_index = 5
+material = ExtResource("36_w2chi")
+position = Vector2(161, 416)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_0pjdb")
+
+[node name="Small Cat (Dummy)" type="Sprite2D" parent="Control" unique_id=436886486]
+z_index = 5
+material = ExtResource("36_w2chi")
+position = Vector2(-80.999985, 409)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_0pjdb")
+
+[node name="Sequence holder" type="Node2D" parent="Control" unique_id=1933497117]
+position = Vector2(354, 122)
+rotation = -0.04363323
+script = ExtResource("3_iwn4i")
+dot_sprite = ExtResource("7_nmyt1")
+dash_sprite = ExtResource("41_fc54c")
+dot_sprite_pressed = ExtResource("7_243cn")
+dash_sprite_pressed = ExtResource("8_wm5x3")
+spacing = 150.0
+
+[node name="Cardboard" type="Sprite2D" parent="Control/Sequence holder" unique_id=741172418]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("6_r7gpj")
+
+[node name="Sequence" type="Node2D" parent="Control/Sequence holder" unique_id=1714453137]
+
+[node name="Sound" type="Node" parent="." unique_id=56077811]
+script = ExtResource("45_80opr")
+
+[node name="CorrectPressSound" type="AudioStreamPlayer" parent="Sound" unique_id=1163259319]
+volume_db = -8.0
+
+[node name="FailedPressSound" type="AudioStreamPlayer" parent="Sound" unique_id=1554070635]
+volume_db = -15.0
+
+[node name="EndSequenceSound" type="AudioStreamPlayer" parent="Sound" unique_id=1003828776]
+volume_db = -15.0

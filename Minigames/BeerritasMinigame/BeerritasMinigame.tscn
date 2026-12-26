@@ -1,0 +1,439 @@
+[gd_scene format=3 uid="uid://dml60edra07gb"]
+
+[ext_resource type="Script" uid="uid://dy03kd3cbcj7l" path="res://Minigames/BeerritasMinigame/Scripts/beerritas_minigame.gd" id="1_e6h1a"]
+[ext_resource type="Resource" uid="uid://brg1xfi1ojqra" path="res://Minigames/BeerritasMinigame/Scripts/BeerritasData.tres" id="2_63ybw"]
+[ext_resource type="Script" uid="uid://d0pyhcqoaoufb" path="res://Minigames/BeerritasMinigame/Scripts/grifo_1.gd" id="3_rocej"]
+[ext_resource type="Script" uid="uid://btu0xbu43nya6" path="res://Minigames/BeerritasMinigame/Scripts/grifo_2.gd" id="4_l83kx"]
+[ext_resource type="Texture2D" uid="uid://bgn6cuku1ok3m" path="res://Minigames/BeerritasMinigame/Sprites/Vaso.png" id="4_uo7li"]
+[ext_resource type="Texture2D" uid="uid://cmhyar7c07hu0" path="res://Minigames/BeerritasMinigame/Sprites/Beer.png" id="5_05evt"]
+[ext_resource type="Script" uid="uid://ch5fu84nure4" path="res://Minigames/BeerritasMinigame/Scripts/grifo_3.gd" id="5_6ddvt"]
+[ext_resource type="Script" uid="uid://5bevx0mt27q7" path="res://Minigames/BeerritasMinigame/Scripts/grifo_4.gd" id="6_b6bsa"]
+[ext_resource type="Texture2D" uid="uid://c2uq0i214748k" path="res://Minigames/BeerritasMinigame/Sprites/Background_pixel_test.png" id="6_bhhuc"]
+[ext_resource type="Texture2D" uid="uid://dq86c8cq5vtpn" path="res://Minigames/BeerritasMinigame/Sprites/Tap-red.png" id="7_do3wt"]
+[ext_resource type="Texture2D" uid="uid://ta6mb5qg6qbr" path="res://Minigames/BeerritasMinigame/Sprites/Tap-blue.png" id="9_ekl3x"]
+[ext_resource type="Texture2D" uid="uid://cmqsv2asfh7gp" path="res://Minigames/BeerritasMinigame/Sprites/Target_pixel.png" id="9_hksa6"]
+[ext_resource type="Texture2D" uid="uid://cktocloier6i8" path="res://Minigames/BeerritasMinigame/Sprites/Tap-green.png" id="11_8wl25"]
+[ext_resource type="FontFile" uid="uid://myyr4tk0ejqb" path="res://Minigames/BeerritasMinigame/Font/VCR_OSD_MONO_1.001.ttf" id="11_bhhuc"]
+[ext_resource type="Texture2D" uid="uid://ecy35hejgmme" path="res://Minigames/BeerritasMinigame/Sprites/Lost_blue.png" id="11_f37n7"]
+[ext_resource type="Texture2D" uid="uid://dlbmuv2h8f1qm" path="res://Minigames/BeerritasMinigame/Sprites/Lost_red.png" id="11_hksa6"]
+[ext_resource type="Texture2D" uid="uid://cpsmd5fba2ls1" path="res://Minigames/BeerritasMinigame/Sprites/Tap-yellow.png" id="13_rcmkt"]
+[ext_resource type="Texture2D" uid="uid://ccfa237iajrfw" path="res://Minigames/BeerritasMinigame/Sprites/Lost_green.png" id="14_k40lh"]
+[ext_resource type="Texture2D" uid="uid://dqxsqgwbc1yqa" path="res://Minigames/BeerritasMinigame/Sprites/Lost_yellow.png" id="17_l3lrc"]
+[ext_resource type="Theme" uid="uid://daijlm3hjrw76" path="res://Minigames/BeerritasMinigame/Theme.tres" id="18_l3lrc"]
+[ext_resource type="AudioStream" uid="uid://d1dki15ctj11e" path="res://Minigames/BeerritasMinigame/Music/tone.wav" id="19_6sqsf"]
+[ext_resource type="AudioStream" uid="uid://dtr3d5o58oe7k" path="res://Minigames/BeerritasMinigame/Music/tone2.wav" id="20_6sqsf"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_oosfl"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 800, 0)
+
+[node name="BeerritasMinigame" type="Node2D" unique_id=1742298267]
+script = ExtResource("1_e6h1a")
+minigameData = ExtResource("2_63ybw")
+
+[node name="Background" type="TextureRect" parent="." unique_id=694632989]
+offset_right = 1916.0
+offset_bottom = 1084.0
+texture = ExtResource("6_bhhuc")
+expand_mode = 1
+
+[node name="Label2" type="Label" parent="Background" unique_id=1834792821]
+layout_mode = 0
+offset_left = 377.0
+offset_top = 615.0
+offset_right = 554.0
+offset_bottom = 695.0
+theme = ExtResource("18_l3lrc")
+theme_override_colors/font_color = Color(0.30588236, 0.32941177, 0.3882353, 1)
+theme_override_font_sizes/font_size = 25
+text = "Lotería
+   20808
+22€"
+
+[node name="Label" type="Label" parent="Background" unique_id=2029651792]
+layout_mode = 0
+offset_left = 1336.0
+offset_top = 112.0
+offset_right = 1483.0
+offset_bottom = 192.0
+theme = ExtResource("18_l3lrc")
+theme_override_colors/font_color = Color(0.30588236, 0.32941177, 0.3882353, 1)
+theme_override_font_sizes/font_size = 25
+text = "Hoy no 
+     se fía,
+ mañana sí."
+
+[node name="Grifo1" type="Node2D" parent="." unique_id=395924522]
+unique_name_in_owner = true
+position = Vector2(0, -61)
+script = ExtResource("3_rocej")
+
+[node name="BeerParticles" type="GPUParticles2D" parent="Grifo1" unique_id=799557117]
+unique_name_in_owner = true
+position = Vector2(192, 301)
+scale = Vector2(0.5, 0.5)
+emitting = false
+texture = ExtResource("5_05evt")
+lifetime = 1.1
+process_material = SubResource("ParticleProcessMaterial_oosfl")
+
+[node name="Tap" type="TextureRect" parent="Grifo1" unique_id=1812805822]
+offset_left = -56.0
+offset_top = -195.0
+offset_right = 444.0
+offset_bottom = 505.0
+texture = ExtResource("9_ekl3x")
+
+[node name="Espuma" type="ColorRect" parent="Grifo1" unique_id=689876465]
+unique_name_in_owner = true
+offset_left = 368.0
+offset_top = 843.0
+offset_right = 718.0
+offset_bottom = 843.0
+rotation = 3.1415927
+color = Color(1, 1, 0.9411765, 1)
+
+[node name="Cerveza" type="ColorRect" parent="Grifo1" unique_id=1320347849]
+unique_name_in_owner = true
+offset_left = 368.0
+offset_top = 843.0
+offset_right = 718.0
+offset_bottom = 843.0
+rotation = 3.1415927
+color = Color(0.9843137, 0.69411767, 0.09019608, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Grifo1" unique_id=1832692732]
+position = Vector2(250.50002, 600)
+scale = Vector2(1.07, 1.2257142)
+texture = ExtResource("4_uo7li")
+
+[node name="ProgressBar1" type="ProgressBar" parent="Grifo1" unique_id=1665001446]
+unique_name_in_owner = true
+visible = false
+offset_left = 18.0
+offset_top = 343.0
+offset_right = 368.0
+offset_bottom = 843.0
+fill_mode = 3
+
+[node name="Goal" type="TextureRect" parent="Grifo1" unique_id=1369114669]
+unique_name_in_owner = true
+offset_left = 18.0
+offset_top = 840.0
+offset_right = 370.0
+offset_bottom = 848.0
+texture = ExtResource("9_hksa6")
+stretch_mode = 2
+
+[node name="Lost" type="TextureRect" parent="Grifo1" unique_id=1079649293]
+unique_name_in_owner = true
+visible = false
+offset_left = 56.0
+offset_top = 573.0
+offset_right = 344.0
+offset_bottom = 621.0
+texture = ExtResource("11_f37n7")
+
+[node name="LostText" type="Label" parent="Grifo1/Lost" unique_id=1915785977]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 25.0
+offset_top = 8.0
+offset_right = 271.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_bhhuc")
+theme_override_font_sizes/font_size = 30
+text = "TE HAS PASADO!"
+
+[node name="Grifo2" type="Node2D" parent="." unique_id=2038817427]
+unique_name_in_owner = true
+position = Vector2(472, -61)
+script = ExtResource("4_l83kx")
+
+[node name="BeerParticles2" type="GPUParticles2D" parent="Grifo2" unique_id=453179511]
+unique_name_in_owner = true
+position = Vector2(192, 301)
+scale = Vector2(0.5, 0.5)
+emitting = false
+texture = ExtResource("5_05evt")
+lifetime = 1.1
+process_material = SubResource("ParticleProcessMaterial_oosfl")
+
+[node name="Tap" type="TextureRect" parent="Grifo2" unique_id=1684542775]
+offset_left = -56.0
+offset_top = -195.0
+offset_right = 444.0
+offset_bottom = 505.0
+texture = ExtResource("11_8wl25")
+
+[node name="Espuma2" type="ColorRect" parent="Grifo2" unique_id=461111639]
+unique_name_in_owner = true
+offset_left = 368.0
+offset_top = 843.0
+offset_right = 718.0
+offset_bottom = 843.0
+rotation = 3.1415927
+color = Color(0.9667614, 0.9482097, 0.9999998, 1)
+
+[node name="Cerveza2" type="ColorRect" parent="Grifo2" unique_id=674719691]
+unique_name_in_owner = true
+offset_left = 368.0
+offset_top = 843.0
+offset_right = 718.0
+offset_bottom = 843.0
+rotation = 3.1415927
+color = Color(0.9843137, 0.69411767, 0.09019608, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Grifo2" unique_id=443176253]
+unique_name_in_owner = true
+position = Vector2(250.50002, 600)
+scale = Vector2(1.07, 1.2257142)
+texture = ExtResource("4_uo7li")
+
+[node name="ProgressBar2" type="ProgressBar" parent="Grifo2" unique_id=686908333]
+unique_name_in_owner = true
+visible = false
+offset_left = 18.0
+offset_top = 343.0
+offset_right = 368.0
+offset_bottom = 843.0
+fill_mode = 3
+
+[node name="Goal2" type="TextureRect" parent="Grifo2" unique_id=952478825]
+unique_name_in_owner = true
+offset_left = 18.0
+offset_top = 840.0
+offset_right = 370.0
+offset_bottom = 848.0
+texture = ExtResource("9_hksa6")
+stretch_mode = 2
+
+[node name="Lost2" type="TextureRect" parent="Grifo2" unique_id=526491716]
+unique_name_in_owner = true
+visible = false
+offset_left = 56.0
+offset_top = 573.0
+offset_right = 344.0
+offset_bottom = 621.0
+texture = ExtResource("14_k40lh")
+
+[node name="LostText2" type="Label" parent="Grifo2/Lost2" unique_id=1684186902]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 25.0
+offset_top = 8.0
+offset_right = 271.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_bhhuc")
+theme_override_font_sizes/font_size = 30
+text = "TE HAS PASADO!"
+
+[node name="Grifo3" type="Node2D" parent="." unique_id=899021444]
+unique_name_in_owner = true
+position = Vector2(966, -61)
+script = ExtResource("5_6ddvt")
+
+[node name="BeerParticles3" type="GPUParticles2D" parent="Grifo3" unique_id=1506777455]
+unique_name_in_owner = true
+position = Vector2(192, 301)
+scale = Vector2(0.5, 0.5)
+emitting = false
+texture = ExtResource("5_05evt")
+lifetime = 1.1
+process_material = SubResource("ParticleProcessMaterial_oosfl")
+
+[node name="Tap" type="TextureRect" parent="Grifo3" unique_id=1859312229]
+offset_left = -56.0
+offset_top = -195.0
+offset_right = 444.0
+offset_bottom = 505.0
+texture = ExtResource("13_rcmkt")
+
+[node name="Espuma3" type="ColorRect" parent="Grifo3" unique_id=639100174]
+unique_name_in_owner = true
+offset_left = 368.0
+offset_top = 843.0
+offset_right = 718.0
+offset_bottom = 843.0
+rotation = 3.1415927
+color = Color(0.9667614, 0.9482097, 0.9999998, 1)
+
+[node name="Cerveza3" type="ColorRect" parent="Grifo3" unique_id=283087810]
+unique_name_in_owner = true
+offset_left = 368.0
+offset_top = 843.0
+offset_right = 718.0
+offset_bottom = 843.0
+rotation = 3.1415927
+color = Color(0.9843137, 0.69411767, 0.09019608, 1)
+
+[node name="Sprite2D3" type="Sprite2D" parent="Grifo3" unique_id=1451560989]
+unique_name_in_owner = true
+position = Vector2(250.50002, 600)
+scale = Vector2(1.07, 1.2257142)
+texture = ExtResource("4_uo7li")
+
+[node name="ProgressBar3" type="ProgressBar" parent="Grifo3" unique_id=1505583345]
+unique_name_in_owner = true
+visible = false
+offset_left = 18.0
+offset_top = 343.0
+offset_right = 368.0
+offset_bottom = 843.0
+fill_mode = 3
+
+[node name="Goal3" type="TextureRect" parent="Grifo3" unique_id=1714235432]
+unique_name_in_owner = true
+offset_left = 18.0
+offset_top = 840.0
+offset_right = 370.0
+offset_bottom = 848.0
+texture = ExtResource("9_hksa6")
+stretch_mode = 2
+
+[node name="Lost3" type="TextureRect" parent="Grifo3" unique_id=2074719019]
+unique_name_in_owner = true
+visible = false
+offset_left = 56.0
+offset_top = 573.0
+offset_right = 344.0
+offset_bottom = 621.0
+texture = ExtResource("17_l3lrc")
+
+[node name="LostText2" type="Label" parent="Grifo3/Lost3" unique_id=889978389]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 8.0
+offset_right = 271.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_bhhuc")
+theme_override_font_sizes/font_size = 30
+text = "TE HAS PASADO!"
+
+[node name="Grifo4" type="Node2D" parent="." unique_id=1861961211]
+unique_name_in_owner = true
+position = Vector2(1440, -61)
+script = ExtResource("6_b6bsa")
+
+[node name="BeerParticles4" type="GPUParticles2D" parent="Grifo4" unique_id=1126197995]
+unique_name_in_owner = true
+position = Vector2(192, 301)
+scale = Vector2(0.5, 0.5)
+emitting = false
+texture = ExtResource("5_05evt")
+lifetime = 1.1
+process_material = SubResource("ParticleProcessMaterial_oosfl")
+
+[node name="Tap" type="TextureRect" parent="Grifo4" unique_id=1354324570]
+offset_left = -56.0
+offset_top = -195.0
+offset_right = 444.0
+offset_bottom = 505.0
+texture = ExtResource("7_do3wt")
+
+[node name="Espuma4" type="ColorRect" parent="Grifo4" unique_id=1045553357]
+unique_name_in_owner = true
+offset_left = 368.0
+offset_top = 843.0
+offset_right = 718.0
+offset_bottom = 843.0
+rotation = 3.1415927
+color = Color(0.9667614, 0.9482097, 0.9999998, 1)
+
+[node name="Cerveza4" type="ColorRect" parent="Grifo4" unique_id=1538188705]
+unique_name_in_owner = true
+offset_left = 368.0
+offset_top = 843.0
+offset_right = 718.0
+offset_bottom = 843.0
+rotation = 3.1415927
+color = Color(0.9843137, 0.69411767, 0.09019608, 1)
+
+[node name="Sprite2D4" type="Sprite2D" parent="Grifo4" unique_id=196726272]
+unique_name_in_owner = true
+position = Vector2(250.50002, 600)
+scale = Vector2(1.07, 1.2257142)
+texture = ExtResource("4_uo7li")
+
+[node name="ProgressBar4" type="ProgressBar" parent="Grifo4" unique_id=476579826]
+unique_name_in_owner = true
+visible = false
+offset_left = 18.0
+offset_top = 343.0
+offset_right = 368.0
+offset_bottom = 843.0
+fill_mode = 3
+
+[node name="Goal4" type="TextureRect" parent="Grifo4" unique_id=616198176]
+unique_name_in_owner = true
+offset_left = 18.0
+offset_top = 840.0
+offset_right = 370.0
+offset_bottom = 848.0
+texture = ExtResource("9_hksa6")
+stretch_mode = 2
+
+[node name="Lost4" type="TextureRect" parent="Grifo4" unique_id=1993645142]
+unique_name_in_owner = true
+visible = false
+offset_left = 56.0
+offset_top = 573.0
+offset_right = 344.0
+offset_bottom = 621.0
+texture = ExtResource("11_hksa6")
+
+[node name="LostText2" type="Label" parent="Grifo4/Lost4" unique_id=1193404005]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 8.0
+offset_right = 271.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_bhhuc")
+theme_override_font_sizes/font_size = 30
+text = "TE HAS PASADO!"
+
+[node name="Timer" type="Timer" parent="." unique_id=74117285]
+unique_name_in_owner = true
+wait_time = 10.0
+one_shot = true
+
+[node name="Label" type="Label" parent="." unique_id=1678615445]
+unique_name_in_owner = true
+offset_left = 904.0
+offset_top = 832.0
+offset_right = 1018.0
+offset_bottom = 969.0
+theme = ExtResource("18_l3lrc")
+theme_override_font_sizes/font_size = 100
+
+[node name="Label2" type="Label" parent="." unique_id=750682871]
+unique_name_in_owner = true
+offset_left = 271.0
+offset_top = 811.0
+offset_right = 623.0
+offset_bottom = 948.0
+theme = ExtResource("18_l3lrc")
+text = "TIRA"
+
+[node name="Label3" type="Label" parent="." unique_id=1026334562]
+unique_name_in_owner = true
+offset_left = 1204.0
+offset_top = 812.0
+offset_right = 1652.0
+offset_bottom = 949.0
+theme = ExtResource("18_l3lrc")
+text = "BIRRA"
+
+[node name="Beep1" type="AudioStreamPlayer" parent="." unique_id=800617852]
+unique_name_in_owner = true
+stream = ExtResource("19_6sqsf")
+
+[node name="Beep2" type="AudioStreamPlayer" parent="." unique_id=1081100531]
+unique_name_in_owner = true
+stream = ExtResource("20_6sqsf")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

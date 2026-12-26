@@ -1,0 +1,868 @@
+[gd_scene format=3 uid="uid://4yr7cuk4xhgp"]
+
+[ext_resource type="Script" uid="uid://xr54y7xsiobb" path="res://Minigames/PenguinsOnIceMinigame/Scripts/MinigamePenguinsOnIce.gd" id="1_sx033"]
+[ext_resource type="Resource" uid="uid://tcq1kkvio0ak" path="res://Minigames/PenguinsOnIceMinigame/Scripts/PenguinsOnIceData.tres" id="2_shv3y"]
+[ext_resource type="Script" uid="uid://dalssxm0qj4fo" path="res://Minigames/PenguinsOnIceMinigame/Scripts/penguins_minigame_manager.gd" id="3_4lugv"]
+[ext_resource type="Texture2D" uid="uid://caifw0dj04n7v" path="res://Minigames/PenguinsOnIceMinigame/Sprites/RepeatingBackground.png" id="4_7t7mt"]
+[ext_resource type="Script" uid="uid://cl371ifgmqefv" path="res://Minigames/PenguinsOnIceMinigame/Scripts/temporal_gui.gd" id="4_lhu4m"]
+[ext_resource type="AudioStream" uid="uid://bw88v176j5ak" path="res://Minigames/PenguinsOnIceMinigame/Sprites/20261210_Pinguinos.mp3" id="4_q26go"]
+[ext_resource type="Script" uid="uid://7mgg57al57i0" path="res://Minigames/PenguinsOnIceMinigame/Scripts/audio_stream_player.gd" id="5_2h4v6"]
+[ext_resource type="Script" uid="uid://h8lanrifyor8" path="res://Minigames/PenguinsOnIceMinigame/Scripts/sprite_2d.gd" id="5_h8pre"]
+[ext_resource type="Script" uid="uid://n2cebx7jyypw" path="res://Minigames/PenguinsOnIceMinigame/Scripts/animated_sprite_2d.gd" id="7_twanv"]
+[ext_resource type="Texture2D" uid="uid://diespt48sa2da" path="res://Minigames/PenguinsOnIceMinigame/Sprites/PenguinAnimatedP1V2SpriteSheet.png" id="8_lio8g"]
+[ext_resource type="Script" uid="uid://egwtl5i2hyib" path="res://Minigames/PenguinsOnIceMinigame/Scripts/player_1_animated_sprite_2d.gd" id="9_5gij8"]
+[ext_resource type="Texture2D" uid="uid://b8a3kwswexi8q" path="res://Minigames/PenguinsOnIceMinigame/Sprites/MetronomeAnimationSpriteSheet.png" id="9_h8pre"]
+[ext_resource type="Texture2D" uid="uid://dlr2rc7xg4h4f" path="res://Minigames/PenguinsOnIceMinigame/Sprites/PenguinAnimatedP2SpriteSheet.png" id="9_twanv"]
+[ext_resource type="Texture2D" uid="uid://beqikdsbd8al" path="res://Minigames/PenguinsOnIceMinigame/Sprites/penguinNPCSpriteSheet.png" id="10_7t7mt"]
+[ext_resource type="Texture2D" uid="uid://cwovih7yq5l6s" path="res://Minigames/PenguinsOnIceMinigame/Sprites/PenguinAnimatedP4SpriteSheet.png" id="10_bmrb2"]
+[ext_resource type="Texture2D" uid="uid://d3npbij1x1pe6" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P1.png" id="10_nd34a"]
+[ext_resource type="Texture2D" uid="uid://b4wf4nw0dtrtm" path="res://Minigames/PenguinsOnIceMinigame/Sprites/PenguinAnimatedP3SpriteSheet.png" id="10_twanv"]
+[ext_resource type="Script" uid="uid://dt42bqer0f0ex" path="res://Minigames/PenguinsOnIceMinigame/Scripts/player_2_animated_sprite_2d.gd" id="11_g53yu"]
+[ext_resource type="AudioStream" uid="uid://ddjg4as6oab12" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P1Cuack.wav" id="13_8trek"]
+[ext_resource type="Texture2D" uid="uid://cfx4om26acrr0" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P2.png" id="13_nbokq"]
+[ext_resource type="Script" uid="uid://biom2ubxasiut" path="res://Minigames/PenguinsOnIceMinigame/Scripts/player_3_animated_sprite_2d.gd" id="13_nd34a"]
+[ext_resource type="Texture2D" uid="uid://2oy1n1oto4mx" path="res://Minigames/PenguinsOnIceMinigame/Sprites/blackhole.png" id="14_7t7mt"]
+[ext_resource type="Script" uid="uid://d34ao1y1umhgk" path="res://Minigames/PenguinsOnIceMinigame/Scripts/black_circle.gd" id="14_bmrb2"]
+[ext_resource type="Script" uid="uid://dtbeyaqgln3h0" path="res://Minigames/PenguinsOnIceMinigame/Scripts/player_4_animated_sprite_2d.gd" id="15_hj43o"]
+[ext_resource type="Texture2D" uid="uid://l562lu1ilte6" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P3.png" id="16_q26go"]
+[ext_resource type="AudioStream" uid="uid://3kede42rv8n8" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P2Cuack.wav" id="17_ng4rg"]
+[ext_resource type="Texture2D" uid="uid://sumd3f4trivq" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P4.png" id="19_2h4v6"]
+[ext_resource type="AudioStream" uid="uid://tmfsoc0xk70v" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P3Cuack.wav" id="21_2dcij"]
+[ext_resource type="AudioStream" uid="uid://bvv7esr0hkaj" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P4Cuack.wav" id="25_c0nwc"]
+[ext_resource type="Texture2D" uid="uid://co8skuwyukjdu" path="res://Minigames/PenguinsOnIceMinigame/Sprites/FollowMeText.png" id="30_8trek"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_noisi"]
+atlas = ExtResource("10_7t7mt")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gij8"]
+atlas = ExtResource("10_7t7mt")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g53yu"]
+atlas = ExtResource("10_7t7mt")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nd34a"]
+atlas = ExtResource("10_7t7mt")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hj43o"]
+atlas = ExtResource("10_7t7mt")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcyi6"]
+atlas = ExtResource("10_7t7mt")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7oi2q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_noisi")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gij8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g53yu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nd34a")
+}],
+"loop": 0,
+"name": &"step_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hj43o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcyi6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_noisi")
+}],
+"loop": 0,
+"name": &"step_right",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r008v"]
+atlas = ExtResource("9_twanv")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wytug"]
+atlas = ExtResource("9_twanv")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qa04g"]
+atlas = ExtResource("9_twanv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdrnt"]
+atlas = ExtResource("9_twanv")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khmek"]
+atlas = ExtResource("9_twanv")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4h40"]
+atlas = ExtResource("9_twanv")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_164ca"]
+atlas = ExtResource("9_twanv")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rv8r3"]
+atlas = ExtResource("9_twanv")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1fdyk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r008v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wytug")
+}],
+"loop": 0,
+"name": &"bonk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wytug")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qa04g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wdrnt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khmek")
+}],
+"loop": 0,
+"name": &"step_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4h40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_164ca")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rv8r3")
+}],
+"loop": 0,
+"name": &"step_right",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3d5gm"]
+atlas = ExtResource("10_twanv")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0nwc"]
+atlas = ExtResource("10_twanv")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1fdyk"]
+atlas = ExtResource("10_twanv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxi3p"]
+atlas = ExtResource("10_twanv")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0k5dw"]
+atlas = ExtResource("10_twanv")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kutgt"]
+atlas = ExtResource("10_twanv")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jwu5"]
+atlas = ExtResource("10_twanv")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frny3"]
+atlas = ExtResource("10_twanv")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mxi3p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3d5gm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0nwc")
+}],
+"loop": 0,
+"name": &"bonk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0nwc")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1fdyk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mxi3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0k5dw")
+}],
+"loop": 0,
+"name": &"step_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kutgt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jwu5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frny3")
+}],
+"loop": 0,
+"name": &"step_right",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5eff5"]
+atlas = ExtResource("10_bmrb2")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvu7y"]
+atlas = ExtResource("10_bmrb2")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_navrh"]
+atlas = ExtResource("10_bmrb2")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kqjv"]
+atlas = ExtResource("10_bmrb2")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26063"]
+atlas = ExtResource("10_bmrb2")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d037t"]
+atlas = ExtResource("10_bmrb2")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1wp6y"]
+atlas = ExtResource("10_bmrb2")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxgoa"]
+atlas = ExtResource("10_bmrb2")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0k5dw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5eff5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvu7y")
+}],
+"loop": 0,
+"name": &"bonk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvu7y")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_navrh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6kqjv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_26063")
+}],
+"loop": 0,
+"name": &"step_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d037t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1wp6y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxgoa")
+}],
+"loop": 0,
+"name": &"step_right",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0xx2"]
+atlas = ExtResource("8_lio8g")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2h4v6"]
+atlas = ExtResource("8_lio8g")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ab8ie"]
+atlas = ExtResource("8_lio8g")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1wb2"]
+atlas = ExtResource("8_lio8g")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eo4er"]
+atlas = ExtResource("8_lio8g")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8trek"]
+atlas = ExtResource("8_lio8g")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ng4rg"]
+atlas = ExtResource("8_lio8g")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dcij"]
+atlas = ExtResource("8_lio8g")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c0nwc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0xx2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2h4v6")
+}],
+"loop": 0,
+"name": &"bonk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2h4v6")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ab8ie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r1wb2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eo4er")
+}],
+"loop": 0,
+"name": &"step_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8trek")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ng4rg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2dcij")
+}],
+"loop": 0,
+"name": &"step_right",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l0vo5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_noisi")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gij8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g53yu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nd34a")
+}],
+"loop": 0,
+"name": &"step_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hj43o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcyi6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_noisi")
+}],
+"loop": 0,
+"name": &"step_right",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7t7mt"]
+atlas = ExtResource("9_h8pre")
+region = Rect2(384, 0, 192, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxhjp"]
+atlas = ExtResource("9_h8pre")
+region = Rect2(576, 0, 192, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbokq"]
+atlas = ExtResource("9_h8pre")
+region = Rect2(768, 0, 192, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q26go"]
+atlas = ExtResource("9_h8pre")
+region = Rect2(960, 0, 192, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmrb2"]
+atlas = ExtResource("9_h8pre")
+region = Rect2(0, 0, 192, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7oi2q"]
+atlas = ExtResource("9_h8pre")
+region = Rect2(192, 0, 192, 108)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tgb8y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t7mt")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxhjp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nbokq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q26go")
+}],
+"loop": 0,
+"name": &"step_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmrb2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7oi2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t7mt")
+}],
+"loop": 0,
+"name": &"step_right",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_7oi2q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_gxhjp"]
+resource_name = "start"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(14.59, 14.59)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_noisi"]
+_data = {
+&"RESET": SubResource("Animation_7oi2q"),
+&"start": SubResource("Animation_gxhjp")
+}
+
+[node name="PenguinsOnIceMinigame" type="Node" unique_id=270370904]
+script = ExtResource("1_sx033")
+minigame_time = 16.95
+number_of_steps = 33
+minigameData = ExtResource("2_shv3y")
+
+[node name="PenguinsMinigameManager" type="Node" parent="." unique_id=425171757]
+script = ExtResource("3_4lugv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="PenguinsMinigameManager" unique_id=1208572005]
+stream = ExtResource("4_q26go")
+volume_db = -10.0
+script = ExtResource("5_2h4v6")
+
+[node name="MinigameTimer" type="Timer" parent="PenguinsMinigameManager" unique_id=255962559]
+one_shot = true
+
+[node name="SubMetronomeTimer" type="Timer" parent="PenguinsMinigameManager" unique_id=1945160291]
+one_shot = true
+
+[node name="MetronomeTimer" type="Timer" parent="PenguinsMinigameManager" unique_id=1829133983]
+
+[node name="Background" type="Sprite2D" parent="PenguinsMinigameManager" unique_id=2113386204]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(960, 539.99994)
+scale = Vector2(10, 10)
+texture = ExtResource("4_7t7mt")
+region_enabled = true
+region_rect = Rect2(0, 0, 192, 108)
+script = ExtResource("5_h8pre")
+
+[node name="BackNPCPenguinPosition" type="Node2D" parent="PenguinsMinigameManager" unique_id=1078394553]
+position = Vector2(150, 770)
+
+[node name="NPCAnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/BackNPCPenguinPosition" unique_id=1830646943]
+texture_filter = 1
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_7oi2q")
+script = ExtResource("7_twanv")
+
+[node name="Player1PenguinPosition" type="Node2D" parent="PenguinsMinigameManager" unique_id=787344938]
+position = Vector2(470, 770)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/Player1PenguinPosition" unique_id=2143401394]
+visible = false
+texture_filter = 1
+position = Vector2(1.1920929e-07, 0)
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_1fdyk")
+script = ExtResource("9_5gij8")
+
+[node name="Sprite2D" type="Sprite2D" parent="PenguinsMinigameManager/Player1PenguinPosition/AnimatedSprite2D" unique_id=1032259757]
+position = Vector2(34.500004, 22.7)
+scale = Vector2(0.5203703, 0.5203703)
+texture = ExtResource("10_nd34a")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="PenguinsMinigameManager/Player1PenguinPosition/AnimatedSprite2D" unique_id=410339760]
+stream = ExtResource("13_8trek")
+volume_db = -5.0
+
+[node name="NPCAnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/Player1PenguinPosition" unique_id=1834940470]
+texture_filter = 1
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_7oi2q")
+script = ExtResource("7_twanv")
+
+[node name="Player2PenguinPosition" type="Node2D" parent="PenguinsMinigameManager" unique_id=1776037199]
+position = Vector2(790, 770)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/Player2PenguinPosition" unique_id=203734357]
+visible = false
+texture_filter = 1
+position = Vector2(3.0517578e-05, 0)
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_mxi3p")
+script = ExtResource("11_g53yu")
+
+[node name="Sprite2D" type="Sprite2D" parent="PenguinsMinigameManager/Player2PenguinPosition/AnimatedSprite2D" unique_id=2092655305]
+position = Vector2(14.2, 22.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("13_nbokq")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="PenguinsMinigameManager/Player2PenguinPosition/AnimatedSprite2D" unique_id=950797528]
+stream = ExtResource("17_ng4rg")
+volume_db = -5.0
+
+[node name="NPCAnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/Player2PenguinPosition" unique_id=261159063]
+texture_filter = 1
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_7oi2q")
+script = ExtResource("7_twanv")
+
+[node name="Player3PenguinPosition" type="Node2D" parent="PenguinsMinigameManager" unique_id=1137915386]
+position = Vector2(1110, 770)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/Player3PenguinPosition" unique_id=674898880]
+visible = false
+texture_filter = 1
+position = Vector2(3.0517578e-05, 0)
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_0k5dw")
+script = ExtResource("13_nd34a")
+
+[node name="Sprite2D" type="Sprite2D" parent="PenguinsMinigameManager/Player3PenguinPosition/AnimatedSprite2D" unique_id=1168749703]
+position = Vector2(-7.500001, 22.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("16_q26go")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="PenguinsMinigameManager/Player3PenguinPosition/AnimatedSprite2D" unique_id=531466084]
+stream = ExtResource("21_2dcij")
+volume_db = -5.0
+
+[node name="NPCAnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/Player3PenguinPosition" unique_id=1292700796]
+texture_filter = 1
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_7oi2q")
+script = ExtResource("7_twanv")
+
+[node name="Player4PenguinPosition" type="Node2D" parent="PenguinsMinigameManager" unique_id=1932946239]
+position = Vector2(1430, 770)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/Player4PenguinPosition" unique_id=1341738162]
+visible = false
+texture_filter = 1
+position = Vector2(2.3841858e-07, 0)
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_c0nwc")
+script = ExtResource("15_hj43o")
+
+[node name="Sprite2D" type="Sprite2D" parent="PenguinsMinigameManager/Player4PenguinPosition/AnimatedSprite2D" unique_id=1735825194]
+position = Vector2(-29.900003, 22.7)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("19_2h4v6")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="PenguinsMinigameManager/Player4PenguinPosition/AnimatedSprite2D" unique_id=1732894873]
+stream = ExtResource("25_c0nwc")
+volume_db = -5.0
+
+[node name="NPCAnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/Player4PenguinPosition" unique_id=2070741838]
+texture_filter = 1
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_7oi2q")
+script = ExtResource("7_twanv")
+
+[node name="FrontNPCPenguinPosition" type="Node2D" parent="PenguinsMinigameManager" unique_id=1556399060]
+position = Vector2(1750, 770)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/FrontNPCPenguinPosition" unique_id=1295961871]
+texture_filter = 1
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_l0vo5")
+script = ExtResource("7_twanv")
+
+[node name="MetronomeGuide" type="Node2D" parent="PenguinsMinigameManager" unique_id=2144586135]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/MetronomeGuide" unique_id=1374849094]
+texture_filter = 1
+position = Vector2(960, 540)
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_tgb8y")
+script = ExtResource("7_twanv")
+
+[node name="TemporalGUI" type="Control" parent="PenguinsMinigameManager" unique_id=1545542616]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.1035156e-05
+offset_top = 6.1035156e-05
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_lhu4m")
+
+[node name="Metronome" type="Label" parent="PenguinsMinigameManager/TemporalGUI" unique_id=1615504265]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -257.0
+offset_top = 297.0
+offset_right = 240.0
+offset_bottom = 416.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 87
+text = "Metronome"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointsJ1" type="Label" parent="PenguinsMinigameManager/TemporalGUI" unique_id=965928454]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -119.0
+offset_right = 392.0
+grow_vertical = 0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9607843, 0.32941177, 0.58431375, 1)
+theme_override_font_sizes/font_size = 87
+text = "Points J1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointsJ2" type="Label" parent="PenguinsMinigameManager/TemporalGUI" unique_id=739673405]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -483.0
+offset_top = -121.0
+offset_right = -91.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.6431373, 0.3372549, 0.98039216, 1)
+theme_override_font_sizes/font_size = 87
+text = "Points J2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointsJ3" type="Label" parent="PenguinsMinigameManager/TemporalGUI" unique_id=492715035]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = -119.0
+offset_right = 419.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.35686275, 0.98039216, 0.3372549, 1)
+theme_override_font_sizes/font_size = 87
+text = "Points J3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointsJ4" type="Label" parent="PenguinsMinigameManager/TemporalGUI" unique_id=286452984]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -392.0
+offset_top = -119.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.93333334, 0.98039216, 0.3372549, 1)
+theme_override_font_sizes/font_size = 87
+text = "Points J4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BlackCircle" type="Node2D" parent="PenguinsMinigameManager" unique_id=1797095219]
+position = Vector2(1750, 770)
+script = ExtResource("14_bmrb2")
+
+[node name="Sprite2D" type="Sprite2D" parent="PenguinsMinigameManager/BlackCircle" unique_id=61193189]
+position = Vector2(-798.55554, -229.49995)
+scale = Vector2(1.0157408, 1.0157408)
+texture = ExtResource("14_7t7mt")
+
+[node name="Sprite2D2" type="Sprite2D" parent="PenguinsMinigameManager/BlackCircle" unique_id=630978907]
+texture_filter = 1
+position = Vector2(-837, -131)
+scale = Vector2(10.796296, 10.796296)
+texture = ExtResource("30_8trek")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PenguinsMinigameManager/BlackCircle" unique_id=874203506]
+libraries/ = SubResource("AnimationLibrary_noisi")

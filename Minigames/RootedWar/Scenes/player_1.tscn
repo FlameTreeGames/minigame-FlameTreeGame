@@ -1,108 +1,8 @@
 [gd_scene format=3 uid="uid://85pd336clim0"]
 
 [ext_resource type="Script" uid="uid://jepn7flq60yl" path="res://Minigames/RootedWar/Scripts/RootedWar_Player.gd" id="1_y36je"]
-[ext_resource type="Texture2D" uid="uid://dcbf81e7nygiy" path="res://Minigames/RootedWar/Assets/sprites/players/red_farmer_spritesheet-Sheet.png" id="2_cfqos"]
+[ext_resource type="SpriteFrames" uid="uid://82c8gioiq2g" path="res://Minigames/RootedWar/Resources/blue_player_sprites.tres" id="2_0fn2v"]
 [ext_resource type="Texture2D" uid="uid://bxv1tep84khv6" path="res://Minigames/RootedWar/Assets/sprites/effects/back_pain.png" id="3_0fn2v"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0fn2v"]
-atlas = ExtResource("2_cfqos")
-region = Rect2(0, 0, 144, 144)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5t7b5"]
-atlas = ExtResource("2_cfqos")
-region = Rect2(0, 432, 144, 144)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_it0ne"]
-atlas = ExtResource("2_cfqos")
-region = Rect2(144, 432, 144, 144)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_atwam"]
-atlas = ExtResource("2_cfqos")
-region = Rect2(144, 144, 144, 144)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n2pjd"]
-atlas = ExtResource("2_cfqos")
-region = Rect2(288, 144, 144, 144)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j16id"]
-atlas = ExtResource("2_cfqos")
-region = Rect2(432, 144, 144, 144)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7yfta"]
-atlas = ExtResource("2_cfqos")
-region = Rect2(576, 144, 144, 144)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0pnno"]
-atlas = ExtResource("2_cfqos")
-region = Rect2(0, 288, 144, 144)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bqeg5"]
-atlas = ExtResource("2_cfqos")
-region = Rect2(144, 288, 144, 144)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dpw7a"]
-atlas = ExtResource("2_cfqos")
-region = Rect2(288, 288, 144, 144)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hf4p5"]
-atlas = ExtResource("2_cfqos")
-region = Rect2(432, 288, 144, 144)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_36sky"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0fn2v")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 15.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5t7b5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_it0ne")
-}],
-"loop": 1,
-"name": &"pain",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_atwam")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_n2pjd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j16id")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7yfta")
-}],
-"loop": 0,
-"name": &"pull",
-"speed": 15.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0pnno")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bqeg5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dpw7a")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hf4p5")
-}],
-"loop": 0,
-"name": &"throw",
-"speed": 15.0
-}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pkiun"]
 atlas = ExtResource("3_0fn2v")
@@ -132,8 +32,7 @@ script = ExtResource("1_y36je")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1508222309]
 position = Vector2(0, -51)
-sprite_frames = SubResource("SpriteFrames_36sky")
-animation = &"pain"
+sprite_frames = ExtResource("2_0fn2v")
 autoplay = "default"
 
 [node name="Spawner" type="Node2D" parent="." unique_id=326571669]

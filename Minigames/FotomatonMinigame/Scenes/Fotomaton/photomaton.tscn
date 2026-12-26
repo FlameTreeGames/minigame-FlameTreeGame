@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cifpryl01epaa"]
+
+[ext_resource type="PackedScene" uid="uid://cr0myed1l20ac" path="res://Minigames/FotomatonMinigame/Objects/Fotomaton/photomaton.glb" id="1_8bv11"]
+[ext_resource type="Material" uid="uid://dpuxmdwkfdnum" path="res://Minigames/FotomatonMinigame/Materials/Fotomaton/fotomaton_photocall.tres" id="2_2scst"]
+[ext_resource type="Material" uid="uid://c7twak7h3atig" path="res://Minigames/FotomatonMinigame/Materials/Fotomaton/fotomaton_cortina.tres" id="2_qghik"]
+[ext_resource type="Material" uid="uid://vocnkrcuh8g1" path="res://Minigames/FotomatonMinigame/Materials/Fotomaton/fotomaton_seat.tres" id="4_7u6au"]
+[ext_resource type="Material" uid="uid://dqmouqoenpsd3" path="res://Minigames/FotomatonMinigame/Materials/Fotomaton/fotomaton_wall.tres" id="5_4fnl6"]
+
+[node name="photomaton" unique_id=1969258921 instance=ExtResource("1_8bv11")]
+
+[node name="cortina" parent="." index="0" unique_id=529267432]
+material_override = ExtResource("2_qghik")
+
+[node name="photo" parent="." index="1" unique_id=1919049077]
+visible = false
+
+[node name="room" parent="." index="2" unique_id=1570386515]
+material_override = ExtResource("2_2scst")
+
+[node name="seat_3" parent="." index="3" unique_id=697001083]
+material_override = ExtResource("4_7u6au")
+
+[node name="wall" parent="." index="4" unique_id=2006417427]
+material_override = ExtResource("5_4fnl6")

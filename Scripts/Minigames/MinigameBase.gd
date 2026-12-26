@@ -32,7 +32,7 @@ func ShowGameTutorialBeforeStart() -> void:
 func HideGameTutorialAndStart() -> void:
 	minigameTutorial.hide()
 	TransitionController.MakeTransition(0,.3)
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.3).timeout
 	minigameEnabled = true
 	OnMinigameStarted()
 

@@ -1,8 +1,8 @@
 extends Node
 
 @export var scoreText : Array[Label]
-@export var playerNodes : Array[Sprite2D]
-@export var rankingPositions: Array[Node2D]
+@export var playerNames : Array[Label]
+@export var playerScoreColorRects: Array[ColorRect]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,14 +16,14 @@ func SetRankingTexts() -> void:
 
 	for positions in rankings.size():
 		var playerId = rankings.keys()[positions]
-		playerNodes[playerId].show()
-		playerNodes[playerId].position = rankingPositions[positions].position
+		playerScoreColorRects[positions].show()
+		playerNames[positions].text = PlayersController.GetPlayerNickName(playerId)
 		scoreText[positions].text = str(rankings[playerId])
 
 func ResetRankingInfo() -> void:
-	for i in playerNodes.size():
+	for i in 4:
 		scoreText[i].text = ""
-		playerNodes[i].hide()
+		playerScoreColorRects[i].hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

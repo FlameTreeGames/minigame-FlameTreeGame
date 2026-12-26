@@ -1,0 +1,732 @@
+[gd_scene format=3 uid="uid://clgojulehmht0"]
+
+[ext_resource type="Script" uid="uid://cac0sb6a3ske3" path="res://Minigames/FotomatonMinigame/Scripts/FotomatonMinigame.gd" id="1_0gvx6"]
+[ext_resource type="Resource" uid="uid://dhlrhnxsk35rp" path="res://Minigames/FotomatonMinigame/Data/FotomatonData.tres" id="2_30vxo"]
+[ext_resource type="Script" uid="uid://clsuwg880s1u5" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_audio_manager.gd" id="3_h25le"]
+[ext_resource type="AudioStream" uid="uid://cr2gr0dhlc2bd" path="res://Minigames/FotomatonMinigame/Audio/SFX/battery_0.WAV" id="4_r5205"]
+[ext_resource type="AudioStream" uid="uid://0qc25i2ixkey" path="res://Minigames/FotomatonMinigame/Audio/SFX/take_photo.WAV" id="5_ak2v0"]
+[ext_resource type="Script" uid="uid://dpm0g5xjpcfq4" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_timer.gd" id="6_fpfjd"]
+[ext_resource type="AudioStream" uid="uid://bwrkm4lquvcwy" path="res://Minigames/FotomatonMinigame/Audio/Music/47. Easy Victory!.mp3" id="6_gk2r0"]
+[ext_resource type="AudioStream" uid="uid://caayqxgcf3gry" path="res://Minigames/FotomatonMinigame/Audio/Music/48. How Could I Lose.mp3" id="7_15l8i"]
+[ext_resource type="Script" uid="uid://dyjv62vot5umk" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_camera.gd" id="7_0377e"]
+[ext_resource type="AudioStream" uid="uid://dma213k0x8qv8" path="res://Minigames/FotomatonMinigame/Audio/SFX/ui_pop_2.wav" id="7_jvvej"]
+[ext_resource type="AudioStream" uid="uid://bdmcgjaa3h04x" path="res://Minigames/FotomatonMinigame/Audio/SFX/camera_locked_0.WAV" id="7_l6ssq"]
+[ext_resource type="AudioStream" uid="uid://1cjwg7gcncuf" path="res://Minigames/FotomatonMinigame/Audio/Music/51. Who Came Out On Top.mp3" id="8_15l8i"]
+[ext_resource type="AudioStream" uid="uid://d3aw7n6b5ijwt" path="res://Minigames/FotomatonMinigame/Audio/SFX/171203__seidhepriest__whistle-short-3.wav" id="8_jvvej"]
+[ext_resource type="Script" uid="uid://crpqp65cp0r6w" path="res://Minigames/FotomatonMinigame/Scripts/Camera/photo_viewport.gd" id="8_r8d86"]
+[ext_resource type="Script" uid="uid://bjoafhbwx23nj" path="res://Minigames/FotomatonMinigame/Scripts/Camera/fotomaton_flash.gd" id="9_mfb53"]
+[ext_resource type="Script" uid="uid://d3mummj353njq" path="res://Minigames/FotomatonMinigame/Scripts/Camera/battery.gd" id="10_ghhv5"]
+[ext_resource type="Script" uid="uid://biexcro6w47q1" path="res://Minigames/FotomatonMinigame/Scripts/Camera/camera_lens.gd" id="12_h3tsv"]
+[ext_resource type="Texture2D" uid="uid://bkhuwe7afwu2k" path="res://Minigames/FotomatonMinigame/Sprites/UI/crosshair-080.png" id="13_gk2r0"]
+[ext_resource type="Script" uid="uid://bkd3dag5nc47d" path="res://Minigames/FotomatonMinigame/Scripts/Camera/print_slot.gd" id="14_15l8i"]
+[ext_resource type="Texture2D" uid="uid://gbe7ppkwbny5" path="res://Minigames/FotomatonMinigame/Sprites/UI/pngwing.com.png" id="16_tdds3"]
+[ext_resource type="Script" uid="uid://cenajphi03xy7" path="res://Minigames/FotomatonMinigame/Scripts/Camera/polaroid.gd" id="17_l6ssq"]
+[ext_resource type="Shader" uid="uid://d2ir70dbbg5ju" path="res://Minigames/FotomatonMinigame/Shaders/fisheye_texture.gdshader" id="18_jvvej"]
+[ext_resource type="Script" uid="uid://j51imsqjbibv" path="res://Minigames/FotomatonMinigame/Scripts/Poses/poses_manager.gd" id="20_8b5tf"]
+[ext_resource type="Script" uid="uid://84bkumstno1t" path="res://Minigames/FotomatonMinigame/Scripts/Poses/target_pose.gd" id="20_dxln6"]
+[ext_resource type="Material" uid="uid://dcim1cwkpvp7h" path="res://Minigames/FotomatonMinigame/Materials/2d_outline_material.tres" id="21_r8d86"]
+[ext_resource type="Script" uid="uid://cv1bna6fcv7fg" path="res://Minigames/FotomatonMinigame/Scripts/Poses/pose_info.gd" id="21_v647w"]
+[ext_resource type="Resource" uid="uid://uy5jxcijn1ux" path="res://Minigames/FotomatonMinigame/Data/Poses/angry_pose.tres" id="22_708gk"]
+[ext_resource type="Shader" uid="uid://bbgu342hrdbdw" path="res://Minigames/FotomatonMinigame/Shaders/2d_outline.gdshader" id="23_ghhv5"]
+[ext_resource type="Texture2D" uid="uid://cnd47ep3we217" path="res://Minigames/FotomatonMinigame/Sprites/UI/white-circle.svg" id="23_mfb53"]
+[ext_resource type="Resource" uid="uid://cly74l1ecn0g8" path="res://Minigames/FotomatonMinigame/Data/Poses/happy_pose.tres" id="23_nem7v"]
+[ext_resource type="Resource" uid="uid://dwx5g08mi4vyp" path="res://Minigames/FotomatonMinigame/Data/Poses/sleepy_pose.tres" id="24_v5le2"]
+[ext_resource type="Texture2D" uid="uid://b35ud4cewuu6c" path="res://Minigames/FotomatonMinigame/Sprites/UI/battery.svg" id="25_mfb53"]
+[ext_resource type="Resource" uid="uid://cxx6h5maidjdr" path="res://Minigames/FotomatonMinigame/Data/Poses/surprise_pose.tres" id="25_nln46"]
+[ext_resource type="Texture2D" uid="uid://dilb8cmfqk04v" path="res://Minigames/FotomatonMinigame/Sprites/UI/battery_cell.svg" id="27_ghhv5"]
+[ext_resource type="Script" uid="uid://yns6dpg4bfdf" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/fotomaton_winners_presenter.gd" id="27_h25le"]
+[ext_resource type="Shader" uid="uid://bkriayl20a2o5" path="res://Minigames/FotomatonMinigame/Shaders/fisheye.gdshader" id="27_khtqt"]
+[ext_resource type="Script" uid="uid://cg2plflsjsash" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_main_camera.gd" id="28_4jpol"]
+[ext_resource type="Script" uid="uid://ysb8fset7s32" path="res://Minigames/FotomatonMinigame/Scripts/fotomaton_screen_effects.gd" id="28_ak2v0"]
+[ext_resource type="FontFile" uid="uid://bbgutn0cvjnxk" path="res://Minigames/FotomatonMinigame/Fonts/7segment.ttf" id="28_dxln6"]
+[ext_resource type="Material" uid="uid://fmkv6ultvdgp" path="res://Minigames/FotomatonMinigame/Materials/fade_material.tres" id="29_27uhs"]
+[ext_resource type="Texture2D" uid="uid://0wrhm74e8dxp" path="res://Minigames/FotomatonMinigame/Sprites/UI/fill-image.png" id="30_weu24"]
+[ext_resource type="Shader" uid="uid://ckro6x75xtqp5" path="res://Minigames/FotomatonMinigame/Shaders/screen_shine.gdshader" id="33_wurak"]
+[ext_resource type="PackedScene" uid="uid://dqjwcstl6q2rv" path="res://Minigames/FotomatonMinigame/Scenes/Winners Screen/winner_screen.tscn" id="35_3y0c8"]
+[ext_resource type="Script" uid="uid://c1koc67dy5ds0" path="res://Minigames/FotomatonMinigame/Scripts/Winners Screen/screen_mesh.gd" id="35_30vxo"]
+[ext_resource type="Shader" uid="uid://b4jeji1mgls7r" path="res://Minigames/FotomatonMinigame/Shaders/crt.gdshader" id="44_dxln6"]
+[ext_resource type="PackedScene" uid="uid://bkqij6wvii8ur" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/photo.tscn" id="49_15l8i"]
+[ext_resource type="PackedScene" uid="uid://cifpryl01epaa" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/photomaton.tscn" id="54_v647w"]
+[ext_resource type="PackedScene" uid="uid://djln4payedhli" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/marmor_character.tscn" id="55_708gk"]
+[ext_resource type="PackedScene" uid="uid://blfva60jyscrt" path="res://Minigames/FotomatonMinigame/Scenes/Fotomaton/runa_character.tscn" id="56_nem7v"]
+
+[sub_resource type="Curve" id="Curve_vit5a"]
+_data = [Vector2(0, 0), 0.0, 3.181818, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pjw1q"]
+shader = ExtResource("27_khtqt")
+shader_parameter/effect_amount = 1.40000018525
+
+[sub_resource type="Shader" id="Shader_ghhv5"]
+code = "shader_type canvas_item;
+
+// CRT Lite (free) by Dimension Almios, MIT licence.
+// Modificado: modo imagen/pantalla e interferencia.
+// use_screen = false: afecta a la textura del nodo (TextureRect).
+// use_screen = true: afecta a la pantalla (ColorRect a pantalla completa).
+
+uniform bool use_screen = false;
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
+
+uniform float curvature : hint_range(0.0, 0.3) = 0.1;
+uniform float corner_radius : hint_range(0.0, 0.3) = 0.06;
+uniform vec4 border_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+group_uniforms Scanlines;
+uniform float scanlines : hint_range(0.0, 1.0) = 0.35;
+uniform float scanline_size : hint_range(2.0, 8.0) = 3.0;
+group_uniforms Look;
+uniform float vignette : hint_range(0.0, 1.0) = 0.35;
+uniform float brightness : hint_range(0.5, 2.0) = 1.1;
+uniform bool rgb_mask = false;
+uniform float mask_strength : hint_range(0.0, 1.0) = 0.3;
+group_uniforms Interference;
+uniform float interference : hint_range(0.0, 1.0) = 0.0;
+
+varying vec4 node_tint;
+
+float hash(vec2 p) {
+	p = fract(p * vec2(0.1031, 0.1030));
+	p += dot(p, p.yx + 33.33);
+	return fract((p.x + p.y) * p.x);
+}
+
+void vertex() {
+	node_tint = COLOR;
+}
+
+void fragment() {
+	vec2 size_px = use_screen ? 1.0 / SCREEN_PIXEL_SIZE : 1.0 / fwidth(UV);
+	float aspect = size_px.x / size_px.y;
+
+	// curvatura
+	vec2 cc = (use_screen ? SCREEN_UV : UV) * 2.0 - 1.0;
+	vec2 bent = cc + cc * cc.yx * cc.yx * curvature;
+	bent *= 1.0 + curvature * 0.25;
+	vec2 uv = bent * 0.5 + 0.5;
+
+	// esquinas redondeadas
+	vec2 half_size = vec2(aspect, 1.0);
+	vec2 q = abs(bent * half_size) - (half_size - corner_radius);
+	float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - corner_radius;
+	float inside = clamp(0.5 - d / max(fwidth(d), 1e-5), 0.0, 1.0);
+
+	// desplazamiento de bandas por la interferencia
+	float t = mod(floor(TIME * 24.0), 100.0);
+	float banda = floor(uv.y * 30.0);
+	vec2 uv_signal = uv;
+	uv_signal.x += (hash(vec2(banda, t)) - 0.5) * 0.15 * interference;
+	uv_signal = clamp(uv_signal, 0.0, 1.0);
+
+	vec4 tex;
+	if (use_screen) {
+		tex = vec4(textureLod(screen_tex, uv_signal, 0.0).rgb, 1.0);
+	} else {
+		tex = textureLod(TEXTURE, uv_signal, 0.0);
+	}
+	vec3 col = tex.rgb;
+
+	// ruido gris
+	float ruido = hash(floor(FRAGCOORD.xy / 2.0) + t * 17.0);
+	col = mix(col, vec3(ruido * 0.8 + 0.1), interference);
+
+	// scanlines
+	float s = 0.5 + 0.5 * cos(FRAGCOORD.y / scanline_size * 6.2832);
+	float lum = dot(col, vec3(0.3, 0.59, 0.11));
+	col *= mix(1.0, mix(1.0 - scanlines, 1.0, s), 1.0 - lum * 0.4);
+
+	if (rgb_mask) {
+		float k = mod(floor(FRAGCOORD.x), 3.0);
+		vec3 m = k < 1.0 ? vec3(1.0, 0.7, 0.7) : (k < 2.0 ? vec3(0.7, 1.0, 0.7) : vec3(0.7, 0.7, 1.0));
+		col *= mix(vec3(1.0), m * 1.18, mask_strength);
+	}
+
+	// viñeta, brillo y dither
+	vec2 v = clamp(uv * (1.0 - uv), 0.0, 1.0);
+	col *= mix(1.0, pow(clamp(v.x * v.y * 16.0, 0.0, 1.0), 0.3), vignette);
+	col *= brightness;
+	col += (hash(FRAGCOORD.xy) - 0.5) / 255.0;
+
+	COLOR = mix(border_color, vec4(col, tex.a), inside) * node_tint;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dxln6"]
+shader = SubResource("Shader_ghhv5")
+shader_parameter/use_screen = false
+shader_parameter/curvature = 0.050000002375
+shader_parameter/corner_radius = 0.098000004655
+shader_parameter/border_color = Color(0, 0, 0, 1)
+shader_parameter/scanlines = 0.35
+shader_parameter/scanline_size = 3.0
+shader_parameter/vignette = 0.35
+shader_parameter/brightness = 1.1
+shader_parameter/rgb_mask = false
+shader_parameter/mask_strength = 0.3
+shader_parameter/interference = 0.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gk2r0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ty0te"]
+atlas = ExtResource("13_gk2r0")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4mfu"]
+atlas = ExtResource("13_gk2r0")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ahog"]
+atlas = ExtResource("13_gk2r0")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bn5ri"]
+atlas = ExtResource("13_gk2r0")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ppd4y"]
+shader = ExtResource("23_ghhv5")
+shader_parameter/allow_out_of_bounds = false
+shader_parameter/outline_thickness = 14.0
+shader_parameter/outline_gap = 0.0
+shader_parameter/outline_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dxln6"]
+font = ExtResource("28_dxln6")
+font_size = 40
+font_color = Color(0.7137255, 0.7137255, 0.7137255, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ty0te"]
+font = ExtResource("28_dxln6")
+font_size = 40
+outline_color = Color(0.16470589, 0.16470589, 0.16470589, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ty0te"]
+shader = ExtResource("33_wurak")
+shader_parameter/progress = 0.0
+shader_parameter/angle_deg = 45.0000021375
+shader_parameter/line_color = Color(1, 1, 1, 1)
+shader_parameter/line_width = 32.0000014725
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_15l8i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kxi6y"]
+shader = ExtResource("18_jvvej")
+shader_parameter/effect_amount = 1.4
+shader_parameter/screen_size = Vector2(1920, 1080)
+shader_parameter/lens_rect = Vector4(480, 270, 960, 540)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wurak"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_w4mfu"]
+font_size = 25
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Environment" id="Environment_ambient"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gk2r0"]
+shader = ExtResource("44_dxln6")
+shader_parameter/use_screen = true
+shader_parameter/curvature = 0.050000002375
+shader_parameter/corner_radius = 0.06
+shader_parameter/border_color = Color(0, 0, 0, 1)
+shader_parameter/scanlines = 0.35
+shader_parameter/scanline_size = 3.0
+shader_parameter/vignette = 0.35
+shader_parameter/brightness = 1.00000002375
+shader_parameter/rgb_mask = false
+shader_parameter/mask_strength = 0.3
+shader_parameter/interference = 0.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_h25le"]
+viewport_path = NodePath("photomaton/Screen Viewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_30vxo"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_h25le")
+texture_filter = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_w4mfu"]
+
+[node name="Fotomaton Minigame" type="Node" unique_id=93012476 node_paths=PackedStringArray("minigame_timer", "fotomaton_camera", "winners_presenter", "poses_manager", "audio_manager", "ui_canvas")]
+script = ExtResource("1_0gvx6")
+minigame_timer = NodePath("Minigame Timer")
+fotomaton_camera = NodePath("Fotomaton Camera")
+winners_presenter = NodePath("Winners Presenter")
+poses_manager = NodePath("Poses Manager")
+audio_manager = NodePath("Audio Manager")
+ui_canvas = [NodePath("HUD Layer")]
+minigameData = ExtResource("2_30vxo")
+
+[node name="Audio Manager" type="Node" parent="." unique_id=214682934]
+script = ExtResource("3_h25le")
+sfx_collection = Dictionary[StringName, AudioStream]({
+&"battery": ExtResource("4_r5205"),
+&"camera_locked": ExtResource("7_l6ssq"),
+&"finish_minigame": ExtResource("8_jvvej"),
+&"take_photo": ExtResource("5_ak2v0"),
+&"ui_pop": ExtResource("7_jvvej")
+})
+music_collection = Dictionary[StringName, AudioStream]({
+&"": null,
+&"losers": ExtResource("7_15l8i"),
+&"minigame": ExtResource("8_15l8i"),
+&"winners": ExtResource("6_gk2r0")
+})
+
+[node name="Minigame Timer" type="Timer" parent="." unique_id=254923230 node_paths=PackedStringArray("label")]
+wait_time = 20.0
+one_shot = true
+script = ExtResource("6_fpfjd")
+label = NodePath("../HUD Layer/Camera Lens/MarginContainer/Content/Timer Bg/Timer Label")
+
+[node name="Fotomaton Camera" type="Node" parent="." unique_id=1529668017 node_paths=PackedStringArray("battery", "camera_lens", "photo_viewport", "print_slot")]
+script = ExtResource("7_0377e")
+battery = NodePath("../HUD Layer/Camera Lens/MarginContainer/Content/Battery")
+camera_lens = NodePath("../HUD Layer/Camera Lens")
+photo_viewport = NodePath("Photo Viewport")
+print_slot = NodePath("../HUD Layer/Print Slot")
+
+[node name="Photo Viewport" type="SubViewport" parent="Fotomaton Camera" unique_id=195824233 node_paths=PackedStringArray("main_camera", "lens", "photo_camera")]
+render_target_update_mode = 0
+script = ExtResource("8_r8d86")
+main_camera = NodePath("../../Main Camera")
+lens = NodePath("../../HUD Layer/Camera Lens")
+photo_camera = NodePath("Photo Camera")
+
+[node name="Photo Camera" type="Camera3D" parent="Fotomaton Camera/Photo Viewport" unique_id=1879208011]
+
+[node name="Poses Manager" type="Node" parent="." unique_id=47831132 node_paths=PackedStringArray("current_pose_timer", "minigame_timer", "target_pose_item", "marmor_character", "runa_character", "target_pose_image")]
+script = ExtResource("20_8b5tf")
+current_pose_timer = NodePath("Current Pose Timer")
+minigame_timer = NodePath("../Minigame Timer")
+target_pose_item = NodePath("../HUD Layer/Target Pose")
+target_pose_weight = 2.0
+poses_array = Array[ExtResource("21_v647w")]([ExtResource("22_708gk"), ExtResource("23_nem7v"), ExtResource("24_v5le2"), ExtResource("25_nln46")])
+marmor_character = NodePath("../photomaton/Marmor_character")
+runa_character = NodePath("../photomaton/Runa_character")
+end_interval = 1.5
+speed_curve = SubResource("Curve_vit5a")
+target_pose_image = NodePath("../HUD Layer/Target Pose")
+
+[node name="Current Pose Timer" type="Timer" parent="Poses Manager" unique_id=1370710107]
+wait_time = 1.5
+
+[node name="Winners Presenter" type="Node" parent="." unique_id=879636362 node_paths=PackedStringArray("main_camera", "winner_screen", "audio_manager", "screen_effect")]
+script = ExtResource("27_h25le")
+main_camera = NodePath("../Main Camera")
+winner_screen = NodePath("../photomaton/Screen Viewport/Winner Screen")
+audio_manager = NodePath("../Audio Manager")
+screen_effect = NodePath("../photomaton/Screen Viewport/Screen Effect")
+display_time = 4.5
+
+[node name="Screen Effects Layer" type="CanvasLayer" parent="." unique_id=1864092301 node_paths=PackedStringArray("effects")]
+layer = -10
+script = ExtResource("28_ak2v0")
+effects = {
+&"fish_eye": NodePath("Fish Eye")
+}
+
+[node name="Fish Eye" type="ColorRect" parent="Screen Effects Layer" unique_id=132297276]
+material = SubResource("ShaderMaterial_pjw1q")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HUD Layer" type="CanvasLayer" parent="." unique_id=608410409]
+layer = 10
+
+[node name="Flash" type="ColorRect" parent="HUD Layer" unique_id=490739166]
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("9_mfb53")
+hold_time = 0.1
+
+[node name="Target Pose" type="TextureRect" parent="HUD Layer" unique_id=1559282549]
+material = SubResource("ShaderMaterial_dxln6")
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -216.0
+offset_right = 384.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+texture = SubResource("CompressedTexture2D_gk2r0")
+expand_mode = 1
+script = ExtResource("20_dxln6")
+
+[node name="Camera Lens" type="Control" parent="HUD Layer" unique_id=1173765373 node_paths=PackedStringArray("flash", "audio_manager", "camera_guides", "camera_elements", "shine")]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -270.0
+offset_right = 480.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(480, 270)
+script = ExtResource("12_h3tsv")
+flash = NodePath("../Flash")
+audio_manager = NodePath("../../Audio Manager")
+camera_guides = [NodePath("TL"), NodePath("TR"), NodePath("BR"), NodePath("BL"), NodePath("Dot")]
+camera_elements = [NodePath("MarginContainer/Content/Battery"), NodePath("MarginContainer/Content/Timer Bg")]
+shoot_duration = 0.1
+element_delay = 0.25
+shine = NodePath("MarginContainer/Content/Shine Effect")
+turn_on_color = Color(1, 1, 1, 1)
+turn_off_color = Color(0.5211406, 0.5211406, 0.5211405, 1)
+
+[node name="TL" type="TextureRect" parent="HUD Layer/Camera Lens" unique_id=132662504]
+material = ExtResource("21_r8d86")
+layout_mode = 1
+offset_right = 80.0
+offset_bottom = 80.0
+texture = SubResource("AtlasTexture_ty0te")
+
+[node name="TR" type="TextureRect" parent="HUD Layer/Camera Lens" unique_id=810126875]
+material = ExtResource("21_r8d86")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_bottom = 80.0
+grow_horizontal = 0
+pivot_offset_ratio = Vector2(1, 0)
+texture = SubResource("AtlasTexture_w4mfu")
+
+[node name="BR" type="TextureRect" parent="HUD Layer/Camera Lens" unique_id=988052709]
+material = ExtResource("21_r8d86")
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -80.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(1, 1)
+texture = SubResource("AtlasTexture_3ahog")
+
+[node name="BL" type="TextureRect" parent="HUD Layer/Camera Lens" unique_id=1906938931]
+material = ExtResource("21_r8d86")
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+offset_right = 80.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+texture = SubResource("AtlasTexture_bn5ri")
+
+[node name="Dot" type="TextureRect" parent="HUD Layer/Camera Lens" unique_id=1812042967]
+material = SubResource("ShaderMaterial_ppd4y")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("23_mfb53")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD Layer/Camera Lens" unique_id=1133611418]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="Content" type="Control" parent="HUD Layer/Camera Lens/MarginContainer" unique_id=1562915702]
+layout_mode = 2
+
+[node name="Battery" type="NinePatchRect" parent="HUD Layer/Camera Lens/MarginContainer/Content" unique_id=1520652523 node_paths=PackedStringArray("cooldown_timer", "audio_manager", "cells")]
+layout_mode = 1
+offset_right = 90.0
+offset_bottom = 44.0
+texture = ExtResource("25_mfb53")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 22
+patch_margin_bottom = 8
+script = ExtResource("10_ghhv5")
+cooldown_timer = NodePath("Cooldown")
+audio_manager = NodePath("../../../../../Audio Manager")
+cells = [NodePath("MarginContainer/HBoxContainer/Cell 0"), NodePath("MarginContainer/HBoxContainer/Cell 1"), NodePath("MarginContainer/HBoxContainer/Cell 2"), NodePath("MarginContainer/HBoxContainer/Cell 3")]
+
+[node name="Cooldown" type="Timer" parent="HUD Layer/Camera Lens/MarginContainer/Content/Battery" unique_id=1598539551]
+one_shot = true
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD Layer/Camera Lens/MarginContainer/Content/Battery" unique_id=370041038]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD Layer/Camera Lens/MarginContainer/Content/Battery/MarginContainer" unique_id=109725431]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Cell 0" type="NinePatchRect" parent="HUD Layer/Camera Lens/MarginContainer/Content/Battery/MarginContainer/HBoxContainer" unique_id=1048268986]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("27_ghhv5")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Cell 1" type="NinePatchRect" parent="HUD Layer/Camera Lens/MarginContainer/Content/Battery/MarginContainer/HBoxContainer" unique_id=1045253942]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("27_ghhv5")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Cell 2" type="NinePatchRect" parent="HUD Layer/Camera Lens/MarginContainer/Content/Battery/MarginContainer/HBoxContainer" unique_id=1435384428]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("27_ghhv5")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Cell 3" type="NinePatchRect" parent="HUD Layer/Camera Lens/MarginContainer/Content/Battery/MarginContainer/HBoxContainer" unique_id=797824619]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("27_ghhv5")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Timer Bg" type="Label" parent="HUD Layer/Camera Lens/MarginContainer/Content" unique_id=763147309]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -141.0
+offset_top = -6.0
+offset_right = 5.0
+offset_bottom = 49.0
+grow_horizontal = 0
+pivot_offset_ratio = Vector2(1, 0)
+text = "88:88:88"
+label_settings = SubResource("LabelSettings_dxln6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer Label" type="Label" parent="HUD Layer/Camera Lens/MarginContainer/Content/Timer Bg" unique_id=310132840]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(1, 0)
+text = "00:00:00"
+label_settings = SubResource("LabelSettings_ty0te")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Shine Effect" type="ColorRect" parent="HUD Layer/Camera Lens/MarginContainer/Content" unique_id=2120324498]
+material = SubResource("ShaderMaterial_ty0te")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Print Slot" type="Control" parent="HUD Layer" unique_id=171711129 node_paths=PackedStringArray("polaroid", "audio_manager")]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+script = ExtResource("14_15l8i")
+polaroid = NodePath("Polaroid")
+debug_photo = SubResource("CompressedTexture2D_15l8i")
+audio_manager = NodePath("../../Audio Manager")
+show_time = 0.75
+reveal_time = 0.25
+vertical_pos = 100.0
+wait_before_disappearing = 0.5
+disappear_time = 0.25
+
+[node name="Polaroid" type="TextureRect" parent="HUD Layer/Print Slot" unique_id=1323892106 node_paths=PackedStringArray("photo", "player_tag", "player_label")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -192.0
+offset_top = -276.0
+offset_right = 192.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 1)
+texture = ExtResource("16_tdds3")
+expand_mode = 1
+script = ExtResource("17_l6ssq")
+photo = NodePath("Photo")
+player_tag = NodePath("Player Tag")
+player_label = NodePath("Player Tag/Label")
+
+[node name="Photo" type="TextureRect" parent="HUD Layer/Print Slot/Polaroid" unique_id=268336629]
+material = SubResource("ShaderMaterial_kxi6y")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -176.0
+offset_top = 9.0
+offset_right = 176.0
+offset_bottom = 218.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0)
+texture = SubResource("CompressedTexture2D_wurak")
+expand_mode = 1
+
+[node name="Player Tag" type="ColorRect" parent="HUD Layer/Print Slot/Polaroid" unique_id=1536471634]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -176.0
+offset_top = -50.0
+offset_right = 176.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 1)
+color = Color(0.41568628, 1, 0.4862745, 1)
+
+[node name="Label" type="Label" parent="HUD Layer/Print Slot/Polaroid/Player Tag" unique_id=1903924993]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "PLAYER X"
+label_settings = SubResource("LabelSettings_w4mfu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1397484098]
+transform = Transform3D(0.99524546, -0.08308275, 0.050830472, -0.04345254, 0.08831801, 0.9951442, -0.08716857, -0.9926214, 0.084287964, 0.05762911, 8.830249, 1.3406353)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1423973447]
+environment = SubResource("Environment_ambient")
+
+[node name="Camera Markers" type="Node" parent="." unique_id=956739439]
+
+[node name="Characters Marker" type="Marker3D" parent="Camera Markers" unique_id=426615476]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 5.9122, 3.6220498)
+
+[node name="Screen Marker" type="Marker3D" parent="Camera Markers" unique_id=22175564]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.13839906, 4.679916, 2.2398796)
+
+[node name="Main Camera" type="Camera3D" parent="." unique_id=1346584023 node_paths=PackedStringArray("characters_marker", "screen_marker", "fade_rect", "screen_effects")]
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659259, 0, 5.9122, 3.6220498)
+script = ExtResource("28_4jpol")
+characters_marker = NodePath("../Camera Markers/Characters Marker")
+screen_marker = NodePath("../Camera Markers/Screen Marker")
+fade_rect = NodePath("CanvasLayer/Fade Texture")
+fade_duration = 0.5
+screen_effects = NodePath("../Screen Effects Layer")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Main Camera" unique_id=376344467]
+layer = 20
+
+[node name="Fade Texture" type="TextureRect" parent="Main Camera/CanvasLayer" unique_id=2075172627]
+modulate = Color(0, 0, 0, 1)
+material = ExtResource("29_27uhs")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("30_weu24")
+
+[node name="photomaton" parent="." unique_id=1969258921 instance=ExtResource("54_v647w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Screen Viewport" type="SubViewport" parent="photomaton" unique_id=2047367209]
+disable_3d = true
+size = Vector2i(687, 1024)
+render_target_update_mode = 4
+
+[node name="Winner Screen" parent="photomaton/Screen Viewport" unique_id=2111175678 instance=ExtResource("35_3y0c8")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Screen Effect" type="ColorRect" parent="photomaton/Screen Viewport" unique_id=272570358]
+material = SubResource("ShaderMaterial_gk2r0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Screen Mesh" type="MeshInstance3D" parent="photomaton" unique_id=1956979195 node_paths=PackedStringArray("viewport")]
+transform = Transform3D(-7.914204e-08, 0, 1, 0, 2.6985095, 0, -1.8105588, 0, -4.371139e-08, -4.7521577, 4.6761513, 0.78193444)
+material_override = SubResource("StandardMaterial3D_30vxo")
+mesh = SubResource("QuadMesh_w4mfu")
+script = ExtResource("35_30vxo")
+viewport = NodePath("../Screen Viewport")
+
+[node name="Marmor_character" parent="photomaton" unique_id=1346141886 instance=ExtResource("55_708gk")]
+
+[node name="Runa_character" parent="photomaton" unique_id=1892331711 instance=ExtResource("56_nem7v")]
+
+[node name="photo2" parent="photomaton" unique_id=297297346 instance=ExtResource("49_15l8i")]
+
+[connection signal="started" from="." to="HUD Layer/Camera Lens" method="_on_fotomaton_minigame_started"]

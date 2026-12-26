@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b5lvdedn4nifm"]
+
+[ext_resource type="PackedScene" uid="uid://c7tjnahod6w8y" path="res://Scenes/character.tscn" id="1_wo03g"]
+[ext_resource type="Texture2D" uid="uid://cwn02xaoxbvre" path="res://Assets/p4piezas_kra_imported_files/body.png" id="2_wo03g"]
+[ext_resource type="Texture2D" uid="uid://cmvf8jifdhj3j" path="res://Assets/p4piezas_kra_imported_files/arm.png" id="3_p11qr"]
+[ext_resource type="Texture2D" uid="uid://crsm2ax1h6qax" path="res://Assets/p4piezas_kra_imported_files/hand.png" id="4_yy0fe"]
+
+[node name="Character" unique_id=1694117382 instance=ExtResource("1_wo03g")]
+finalRotation = 130.0
+
+[node name="Body" parent="." index="0" unique_id=335522984]
+texture = ExtResource("2_wo03g")
+
+[node name="RootArm" parent="Body" index="0" unique_id=336820481]
+position = Vector2(6.999999, -49)
+rotation = 0.9320058
+scale = Vector2(0.57, 0.57)
+
+[node name="Arm" parent="Body/RootArm" index="0" unique_id=1250727664]
+position = Vector2(-9.859163, -7.322059)
+texture = ExtResource("3_p11qr")
+
+[node name="Hand" parent="Body/RootArm/Arm" index="0" unique_id=461907619]
+position = Vector2(22.026392, 132.1784)
+texture = ExtResource("4_yy0fe")

@@ -3,6 +3,8 @@ class_name FoodChecker
 
 @export var peopleLine : PeopleLine
 @export var actionButtons : MinigameActionButton
+@export var initialAnimation: ServingFoodInitialAnimation
+@export var gameMusic: AudioStreamPlayer2D
 var food : Dictionary[String,int] = {"Patatas"=0,"Palmera"=1,"Tortelini"=2,"Pizza"=3}
 # Representa el id de jugador y su comida asignada
 var currentFoodAvailableForPlayers: Dictionary[int,String]
@@ -26,8 +28,24 @@ func Initialize(miniGame: MinigameLunchTime) -> void:
 	currentFoodAvailableForPlayers = SetRandomFoodToPlayers()
 	actionButtons.SetButtonSprites(currentFoodAvailableForPlayers,food)
 	SetNextFood()
-	countDown.StartCountDown()
 	countDown.CountDownFinished.connect(TimeIsUp)
+	gameMusic.play()
+	StartAnimation()
+
+func StartAnimation() -> void:
+	# Primer texto
+	await get_tree().create_timer(0.2).timeout
+	initialAnimation.Animation1()
+	await get_tree().create_timer(0.4).timeout
+	#Segundo texto
+	initialAnimation.Animation2()
+	await get_tree().create_timer(1).timeout
+	#tercer texto
+	initialAnimation.Animation3()
+	#Quitar texto y empezar
+	await get_tree().create_timer(1.2).timeout
+	initialAnimation.FinishAnimation()
+	countDown.StartCountDown()
 
 func TimeIsUp() -> void:
 	var playerIdEliminated : int

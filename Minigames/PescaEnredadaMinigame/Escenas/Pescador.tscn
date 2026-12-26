@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://ce8og8lulte0v"]
+
+[ext_resource type="Script" uid="uid://hfeurbqnt8fy" path="res://Minigames/PescaEnredadaMinigame/Scripts/Pescador.gd" id="1_i4xig"]
+[ext_resource type="Texture2D" uid="uid://c3isaehv0x6aa" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacion1.png" id="2_wc6tp"]
+[ext_resource type="Texture2D" uid="uid://bsnmma4i3chxd" path="res://Minigames/PescaEnredadaMinigame/Sprites/Pescador.png" id="3_7b43h"]
+[ext_resource type="Texture2D" uid="uid://c73d7m2drvmkt" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacion2.png" id="3_kgl1u"]
+[ext_resource type="Texture2D" uid="uid://carli3x5ubh1r" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacion3.png" id="4_vjjba"]
+[ext_resource type="Texture2D" uid="uid://cjxwcxryt10nl" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacion4.png" id="5_gvtx2"]
+[ext_resource type="Texture2D" uid="uid://dbxg1mf0xrkmy" path="res://Minigames/PescaEnredadaMinigame/Sprites/Pescador_Abrigo.png" id="5_y38r4"]
+[ext_resource type="Texture2D" uid="uid://bwslndjpa2o02" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacion5.png" id="6_awh8k"]
+[ext_resource type="Texture2D" uid="uid://dgbkwyeabr7fd" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacion6.png" id="7_k1mg4"]
+[ext_resource type="Texture2D" uid="uid://cvshn5t8qtm57" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacion7.png" id="8_t6cqj"]
+[ext_resource type="Texture2D" uid="uid://cy7labg1hin4p" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacion8.png" id="9_pl51m"]
+[ext_resource type="Texture2D" uid="uid://bm4k17pdj4dpj" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacionAbrigo01.png" id="11_pl51m"]
+[ext_resource type="Texture2D" uid="uid://dpo5am11xrymd" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacionAbrigo02.png" id="12_4scpt"]
+[ext_resource type="Texture2D" uid="uid://dtbwwbqkknauu" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacionAbrigo03.png" id="13_ug7up"]
+[ext_resource type="Texture2D" uid="uid://11vqaer6io6r" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacionAbrigo04.png" id="14_r1tl5"]
+[ext_resource type="Texture2D" uid="uid://d34r3liyippqy" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacionAbrigo05.png" id="15_6jmho"]
+[ext_resource type="Texture2D" uid="uid://b0n8rhn0p5mvm" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacionAbrigo06.png" id="16_pggag"]
+[ext_resource type="Texture2D" uid="uid://ca12esvjkrew4" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacionAbrigo07.png" id="17_f6441"]
+[ext_resource type="Texture2D" uid="uid://cooxpr7rma7j8" path="res://Minigames/PescaEnredadaMinigame/Sprites/PescadorCaminarAnimacionAbrigo08.png" id="18_7erdn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4x5sj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4x5sj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wc6tp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kgl1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_vjjba")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gvtx2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_awh8k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_k1mg4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_t6cqj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_pl51m")
+}],
+"loop": 1,
+"name": &"Caminar",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_7b43h")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j6hjx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_pl51m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_4scpt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ug7up")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_r1tl5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_6jmho")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_pggag")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_f6441")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_7erdn")
+}],
+"loop": 1,
+"name": &"Caminar",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_y38r4")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6yycq"]
+radius = 1.0
+
+[node name="Pescador" type="CharacterBody2D" unique_id=442802435]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_i4xig")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=287992292]
+shape = SubResource("CapsuleShape2D_4x5sj")
+
+[node name="Cuerpo" type="AnimatedSprite2D" parent="." unique_id=378025495]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_4x5sj")
+animation = &"Idle"
+autoplay = "Idle"
+offset = Vector2(0, -456)
+
+[node name="Ropa" type="AnimatedSprite2D" parent="." unique_id=1617244691]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_j6hjx")
+animation = &"Idle"
+autoplay = "Idle"
+offset = Vector2(0, -456)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=605319164]
+z_index = 4
+z_as_relative = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1426038416]
+z_index = 4
+shape = SubResource("CircleShape2D_6yycq")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://46vt45bqewwh"
+path="res://.godot/imported/LANGOSTA EMPUTADA.mp3-11ba01282223f68183fecf2b0d447bb9.mp3str"
+
+[deps]
+
+source_file="res://Minigames/Pezdetes/Sounds/LANGOSTA EMPUTADA.mp3"
+dest_files=["res://.godot/imported/LANGOSTA EMPUTADA.mp3-11ba01282223f68183fecf2b0d447bb9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

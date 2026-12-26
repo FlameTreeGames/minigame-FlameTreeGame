@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://j725bj3fnd3w"]
+
+[ext_resource type="Script" uid="uid://ba1x6hltfx5d0" path="res://Scripts/player.gd" id="1_aypkh"]
+[ext_resource type="PackedScene" uid="uid://ffhmsipvx2a2" path="res://Scenes/characterVariants/character_A.tscn" id="2_fkybt"]
+[ext_resource type="PackedScene" uid="uid://b3xxywx0im132" path="res://Scenes/balloon.tscn" id="2_monf5"]
+[ext_resource type="PackedScene" uid="uid://bvmq7o5e5tp6w" path="res://Scenes/auxuliarSprites/gameOverCross.tscn" id="3_x3wgy"]
+[ext_resource type="PackedScene" uid="uid://dgp6ed560t75u" path="res://Scenes/auxuliarSprites/winnerText.tscn" id="4_fkybt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6t5aa"]
+font_size = 381
+outline_size = 50
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Player" type="Node2D" unique_id=1273145390]
+scale = Vector2(0.3, 0.3)
+script = ExtResource("1_aypkh")
+character_scene = ExtResource("2_fkybt")
+balloon_scene = ExtResource("2_monf5")
+gameover_scene = ExtResource("3_x3wgy")
+winner_scene = ExtResource("4_fkybt")
+
+[node name="Control" type="Control" parent="." unique_id=1895180907]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = -2384.72
+offset_bottom = -2384.72
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=200318176]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -733.0
+offset_top = -520.0
+offset_right = 733.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="Control/VBoxContainer" unique_id=1684462265]
+layout_mode = 2
+text = "Player 2"
+label_settings = SubResource("LabelSettings_6t5aa")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="RootNode" type="Node2D" parent="." unique_id=244553350]
+
+[node name="CharacterSlot" type="Node2D" parent="RootNode" unique_id=1237241352]
+scale = Vector2(10, 10)
+
+[node name="CustomSlot" type="Node2D" parent="RootNode" unique_id=23419235]
+z_index = 100

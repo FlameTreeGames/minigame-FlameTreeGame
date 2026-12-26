@@ -2,25 +2,33 @@
 
 [ext_resource type="Texture2D" uid="uid://cpdei0c4gficn" path="res://Sprites/GenericButton.png" id="1_hqt01"]
 [ext_resource type="Script" uid="uid://dqd747do6jri1" path="res://Scripts/PlayerButton.gd" id="2_2ny7y"]
+[ext_resource type="PackedScene" uid="uid://4yr7cuk4xhgp" path="res://Minigames/PenguinsOnIceMinigame/PenguinsOnIceMinigame.tscn" id="3_2tc5o"]
+[ext_resource type="PackedScene" uid="uid://clgojulehmht0" path="res://Minigames/FotomatonMinigame/FotomatonMinigame.tscn" id="3_f5b1t"]
 [ext_resource type="Script" uid="uid://cogkluld14x1i" path="res://Scripts/Controllers/RoundController.gd" id="4_2ny7y"]
-[ext_resource type="PackedScene" uid="uid://c1b041teudnb4" path="res://Minigames/Lloreria/Lloreria.tscn" id="4_f5b1t"]
+[ext_resource type="PackedScene" uid="uid://bapv3k3jsieas" path="res://Minigames/PescaEnredadaMinigame/MinijuegoPescaEnredada.tscn" id="4_4xks6"]
 [ext_resource type="Script" uid="uid://c8xhspffwdh2y" path="res://Scripts/Controllers/PlayerSelectionController.gd" id="4_mpou1"]
 [ext_resource type="Script" uid="uid://vehy28ho4b6n" path="res://Scripts/PlayerSelectionContent.gd" id="4_y4jts"]
-[ext_resource type="PackedScene" uid="uid://cjrtfysm3veyl" path="res://Minigames/ServingFoodMinigame/ServingFoodMinigame.tscn" id="5_f0lok"]
+[ext_resource type="PackedScene" uid="uid://bymi3w6nfe84" path="res://Minigames/PollitoInglesMinigame/PollitoIngles.tscn" id="5_elqf8"]
+[ext_resource type="PackedScene" uid="uid://clywki5ht6wm3" path="res://Minigames/RootedWar/RootedWar.tscn" id="6_svdtx"]
 [ext_resource type="Script" uid="uid://bcnuavmcwbljo" path="res://Scripts/TransitionEffect.gd" id="7_eub5x"]
 [ext_resource type="Material" uid="uid://bo1xiuvw38hdc" path="res://Materials/UVMovementMaterial.tres" id="7_mpou1"]
+[ext_resource type="PackedScene" uid="uid://cjrtfysm3veyl" path="res://Minigames/ServingFoodMinigame/ServingFoodMinigame.tscn" id="7_uovfb"]
 [ext_resource type="Texture2D" uid="uid://17dpn5lmdt4y" path="res://Sprites/fondoPlaceholder.png" id="8_eub5x"]
+[ext_resource type="PackedScene" uid="uid://bq1kr5ib3ukcl" path="res://Minigames/ThePlaylistMinigame/ThePlaylistMinigame.tscn" id="8_pb8al"]
+[ext_resource type="PackedScene" uid="uid://bdm7deg7bhn3y" path="res://Minigames/MiaufandaMinigame/MiaufandaMinigame.tscn" id="10_4xks6"]
+[ext_resource type="AudioStream" uid="uid://dbr2dth5nrpnm" path="res://Sounds/MainMenuMinijuegos.mp3" id="10_f5b1t"]
 
 [node name="PlayerSelection" type="Node2D"]
 
-[node name="PlayerSelectionController" type="Node" parent="." node_paths=PackedStringArray("pressSpaceToStartText")]
+[node name="PlayerSelectionController" type="Node" parent="." unique_id=730089682 node_paths=PackedStringArray("pressSpaceToStartText", "menuAudioPlayer")]
 script = ExtResource("4_mpou1")
 pressSpaceToStartText = NodePath("../PlayerSelectionContent/PressSpaceToStart")
+menuAudioPlayer = NodePath("../AudioStreamPlayer2D")
 
 [node name="RoundController" type="Node" parent="."]
 script = ExtResource("4_2ny7y")
-availableMinigames = Array[PackedScene]([ExtResource("5_f0lok"), ExtResource("4_f5b1t"), ExtResource("4_f5b1t")])
-winsNeededToFinish = 1
+availableMinigames = Array[PackedScene]([ExtResource("3_2tc5o"), ExtResource("4_4xks6"), ExtResource("5_elqf8"), ExtResource("6_svdtx"), ExtResource("7_uovfb"), ExtResource("8_pb8al"), ExtResource("3_f5b1t"), ExtResource("10_4xks6")])
+winsNeededToFinish = 3
 
 [node name="MinigameContainer" type="Node" parent="."]
 
@@ -65,7 +73,7 @@ vertical_alignment = 1
 [node name="Player 1" type="Node2D" parent="PlayerSelectionContent" node_paths=PackedStringArray("buttonSprite")]
 position = Vector2(375, 641)
 script = ExtResource("2_2ny7y")
-buttonColor = Color(0.8156863, 0.28235295, 0.3372549, 1)
+buttonColor = Color(0.3372549, 0.7058824, 0.9137255, 1)
 buttonSprite = NodePath("Sprite")
 
 [node name="Sprite" type="Sprite2D" parent="PlayerSelectionContent/Player 1"]
@@ -76,7 +84,7 @@ texture = ExtResource("1_hqt01")
 [node name="Player 2" type="Node2D" parent="PlayerSelectionContent" node_paths=PackedStringArray("buttonSprite")]
 position = Vector2(769, 641)
 script = ExtResource("2_2ny7y")
-buttonColor = Color(0.16078432, 0.41568628, 0.76862746, 1)
+buttonColor = Color(0, 0.61960787, 0.4509804, 1)
 buttonSprite = NodePath("Sprite")
 playerId = 1
 
@@ -89,7 +97,7 @@ metadata/Color = Color(1, 1, 1, 1)
 [node name="Player 3" type="Node2D" parent="PlayerSelectionContent" node_paths=PackedStringArray("buttonSprite")]
 position = Vector2(1152, 641)
 script = ExtResource("2_2ny7y")
-buttonColor = Color(0.3254902, 0.654902, 0.29803923, 1)
+buttonColor = Color(0.9411765, 0.89411765, 0.25882354, 1)
 buttonSprite = NodePath("Sprite")
 playerId = 2
 
@@ -102,7 +110,7 @@ metadata/Color = Color(1, 1, 1, 1)
 [node name="Player 4" type="Node2D" parent="PlayerSelectionContent" node_paths=PackedStringArray("buttonSprite")]
 position = Vector2(1518, 641)
 script = ExtResource("2_2ny7y")
-buttonColor = Color(0.6745098, 0.65882355, 0.27450982, 1)
+buttonColor = Color(0.8, 0.4745098, 0.654902, 1)
 buttonSprite = NodePath("Sprite")
 playerId = 3
 
@@ -126,3 +134,8 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("8_eub5x")
 expand_mode = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=452946760]
+stream = ExtResource("10_f5b1t")
+autoplay = true
+parameters/looping = true

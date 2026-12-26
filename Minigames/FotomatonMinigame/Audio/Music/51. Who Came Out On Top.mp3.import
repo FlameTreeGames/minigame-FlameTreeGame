@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://1cjwg7gcncuf"
+path="res://.godot/imported/51. Who Came Out On Top.mp3-d8ba6c68ad8927e7acc5833bf5f120f6.mp3str"
+
+[deps]
+
+source_file="res://Minigames/FotomatonMinigame/Audio/Music/51. Who Came Out On Top.mp3"
+dest_files=["res://.godot/imported/51. Who Came Out On Top.mp3-d8ba6c68ad8927e7acc5833bf5f120f6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

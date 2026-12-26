@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3 uid="uid://tcq1kkvio0ak"]
+
+[ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="1_ny1o3"]
+[ext_resource type="Texture2D" uid="uid://01imb1or0i5r" path="res://Minigames/PenguinsOnIceMinigame/Sprites/game_screenshot.png" id="2_ppo3l"]
+
+[resource]
+script = ExtResource("1_ny1o3")
+minigameName = "Pingüinos sobre hielo"
+description = "¡Sigue el ritmo y no te tropieces!
+El pingüino más marchoso gana."
+tutorialImage = ExtResource("2_ppo3l")

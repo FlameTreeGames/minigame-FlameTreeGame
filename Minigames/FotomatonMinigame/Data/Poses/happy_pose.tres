@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PoseInfo" format=3 uid="uid://cly74l1ecn0g8"]
+
+[ext_resource type="Script" uid="uid://cv1bna6fcv7fg" path="res://Minigames/FotomatonMinigame/Scripts/Poses/pose_info.gd" id="1_61fhl"]
+[ext_resource type="Texture2D" uid="uid://c6ybj8begk6hb" path="res://Minigames/FotomatonMinigame/Sprites/Poses/happy.png" id="2_tci4o"]
+
+[resource]
+script = ExtResource("1_61fhl")
+name = "happy"
+sketch = ExtResource("2_tci4o")
+metadata/_custom_type_script = "uid://cv1bna6fcv7fg"

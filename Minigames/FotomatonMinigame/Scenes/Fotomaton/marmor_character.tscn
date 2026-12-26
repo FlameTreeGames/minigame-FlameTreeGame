@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://djln4payedhli"]
+
+[ext_resource type="PackedScene" uid="uid://cwqbgnars41ib" path="res://Minigames/FotomatonMinigame/Objects/Characters/Marmor/Marmor_character.glb" id="1_e7xmi"]
+[ext_resource type="Script" uid="uid://bls72inm71vx4" path="res://Minigames/FotomatonMinigame/Scripts/Poses/fotomaton_character.gd" id="2_ev2gl"]
+[ext_resource type="Shader" uid="uid://dhly8i8ombst0" path="res://Minigames/FotomatonMinigame/Shaders/face_shader.gdshader" id="3_bmn2e"]
+[ext_resource type="Material" uid="uid://kmv34w7yrpyl" path="res://Minigames/FotomatonMinigame/Materials/Characters/marmor_material.tres" id="3_dkyqm"]
+[ext_resource type="Material" uid="uid://bjvdstqjiaby1" path="res://Minigames/FotomatonMinigame/Materials/Characters/marmor_outline.tres" id="4_48bw6"]
+[ext_resource type="Texture2D" uid="uid://t6ygn2jnsgpp" path="res://Minigames/FotomatonMinigame/Objects/Characters/Marmor/Marmor_character_Cuadrícula_Gestos_Marmor.png" id="4_b8pf2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v647w"]
+render_priority = 0
+shader = ExtResource("3_bmn2e")
+shader_parameter/atlas = ExtResource("4_b8pf2")
+shader_parameter/columns = 4
+
+[node name="Marmor_character" unique_id=1346141886 node_paths=PackedStringArray("anim", "face_mesh") instance=ExtResource("1_e7xmi")]
+script = ExtResource("2_ev2gl")
+character_name = &"Marmor"
+anim = NodePath("AnimationPlayer")
+face_mesh = NodePath("Marmor_rig/Skeleton3D/Marmor_face_2")
+
+[node name="Skeleton3D" parent="Marmor_rig" parent_id_path=PackedInt32Array(1964629213) index="0" unique_id=1810011940]
+bones/0/rotation = Quaternion(-0.0030278752, -0.7050226, 0.05416587, 0.7071068)
+bones/1/position = Vector3(2.2505952e-07, 1.3781545, -5.9584585e-07)
+bones/1/rotation = Quaternion(-2.0350855e-07, -4.001817e-11, -8.230171e-08, 1)
+bones/2/position = Vector3(0.30940935, 1.6139445, 5.066395e-07)
+bones/2/rotation = Quaternion(0.0670391, 0.6488924, 0.75446874, -0.07225886)
+bones/3/position = Vector3(-0.30940932, 1.6139446, 3.7613788e-07)
+bones/3/rotation = Quaternion(-0.001158774, 0.030212713, 0.9602873, 0.27737036)
+bones/4/rotation = Quaternion(-0.0598833, 0.0898246, -1.8501751e-08, 0.99415576)
+bones/5/rotation = Quaternion(6.66361e-05, 0.00025389783, -0.2532463, 0.9674018)
+bones/6/position = Vector3(-0.6487833, 1.0829328, 0.05017418)
+bones/6/rotation = Quaternion(6.658405e-05, -0.00025375903, 0.25324646, 0.96740186)
+bones/7/position = Vector3(0.30940938, 1.3546838, -5.9323827e-07)
+bones/7/rotation = Quaternion(0.0057890685, 0.6693043, 0.74293804, -0.0064254357)
+bones/8/position = Vector3(-0.3094088, 1.3546833, -3.6793776e-07)
+bones/8/rotation = Quaternion(-0.0057889977, 0.6693043, 0.74293804, 0.006425593)
+
+[node name="Marmor_arms" parent="Marmor_rig/Skeleton3D" index="0" unique_id=568532078]
+material_override = ExtResource("3_dkyqm")
+material_overlay = ExtResource("4_48bw6")
+
+[node name="Marmor_chest" parent="Marmor_rig/Skeleton3D" index="1" unique_id=59189459]
+material_override = ExtResource("3_dkyqm")
+material_overlay = ExtResource("4_48bw6")
+
+[node name="Marmor_face_2" parent="Marmor_rig/Skeleton3D" index="2" unique_id=316754066]
+material_override = SubResource("ShaderMaterial_v647w")
+
+[node name="Marmor_flower" parent="Marmor_rig/Skeleton3D" index="3" unique_id=601376419]
+material_override = ExtResource("3_dkyqm")
+material_overlay = ExtResource("4_48bw6")
+
+[node name="Marmor_hands" parent="Marmor_rig/Skeleton3D" index="4" unique_id=1962445043]
+material_override = ExtResource("3_dkyqm")
+material_overlay = ExtResource("4_48bw6")
+
+[node name="Marmor_head" parent="Marmor_rig/Skeleton3D" index="5" unique_id=529336715]
+material_override = ExtResource("3_dkyqm")
+material_overlay = ExtResource("4_48bw6")
+
+[node name="Marmor_legs" parent="Marmor_rig/Skeleton3D" index="6" unique_id=1917326664]
+material_override = ExtResource("3_dkyqm")
+material_overlay = ExtResource("4_48bw6")
+
+[node name="Marmor_necklace" parent="Marmor_rig/Skeleton3D" index="7" unique_id=89349390]
+material_override = ExtResource("3_dkyqm")
+material_overlay = ExtResource("4_48bw6")
+
+[node name="Marmor_shoulders" parent="Marmor_rig/Skeleton3D" index="8" unique_id=652974400]
+material_override = ExtResource("3_dkyqm")
+material_overlay = ExtResource("4_48bw6")
+
+[node name="Marmor_sleeves" parent="Marmor_rig/Skeleton3D" index="9" unique_id=1311236170]
+material_override = ExtResource("3_dkyqm")
+material_overlay = ExtResource("4_48bw6")

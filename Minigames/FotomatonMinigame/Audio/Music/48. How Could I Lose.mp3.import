@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://caayqxgcf3gry"
+path="res://.godot/imported/48. How Could I Lose.mp3-a43005a7eba47eac756b0dd9d22790d4.mp3str"
+
+[deps]
+
+source_file="res://Minigames/FotomatonMinigame/Audio/Music/48. How Could I Lose.mp3"
+dest_files=["res://.godot/imported/48. How Could I Lose.mp3-a43005a7eba47eac756b0dd9d22790d4.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3 uid="uid://b87lmm546cbrt"]
+
+[ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="1_f2lq5"]
+[ext_resource type="Texture2D" uid="uid://bx0t83p0uwgs2" path="res://Minigames/PescaEnredadaMinigame/Sprites/Tutorial.png" id="2_ur8xj"]
+
+[resource]
+script = ExtResource("1_f2lq5")
+minigameName = "Pesca Enredada"
+description = "Selecciona la caña en la que ha picado el pez antes de que se agote el tiempo."
+tutorialImage = ExtResource("2_ur8xj")
+developersAndPosition = Dictionary[String, String]({
+"Iñigo Arrieta & Sagutxis": " Arte",
+"Xabi García": " Diseño, música, sonido y código espagueti"
+})
+metadata/_custom_type_script = "uid://drgtpugs7dwxs"

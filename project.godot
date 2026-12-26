@@ -33,14 +33,15 @@ TransitionController="*uid://1i5cy5grppia"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=2
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [file_customization]
 
 folder_colors={
 "res://Audio/": "purple",
+"res://Fonts/": "green",
 "res://Graphics/": "pink",
 "res://Materials/": "orange",
 "res://Minigames/": "pink",
@@ -48,6 +49,7 @@ folder_colors={
 "res://Scenes/": "purple",
 "res://Scripts/": "teal",
 "res://Shaders/": "yellow",
+"res://Sounds/": "red",
 "res://Sprites/": "blue"
 }
 

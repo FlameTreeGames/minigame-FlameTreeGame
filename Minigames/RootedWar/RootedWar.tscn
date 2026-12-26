@@ -117,12 +117,12 @@ expanding_area = NodePath("../Map/HierbaAbajoIzq")
 position = Vector2(667.8333, 408)
 expanding_area = NodePath("../Map/HierbaArribaIzq")
 
-[node name="Player 3" parent="." unique_id=1529044196 node_paths=PackedStringArray("expanding_area") instance=ExtResource("14_6nvqe")]
+[node name="Player 3" parent="." unique_id=1529044196 node_paths=PackedStringArray("expanding_area") instance=ExtResource("14_8veko")]
 position = Vector2(1268.5, 376)
 scale = Vector2(-1, 1)
 expanding_area = NodePath("../Map/HierbaArribaDer")
 
-[node name="Player 4" parent="." unique_id=545644323 node_paths=PackedStringArray("expanding_area") instance=ExtResource("14_8veko")]
+[node name="Player 4" parent="." unique_id=545644323 node_paths=PackedStringArray("expanding_area") instance=ExtResource("14_6nvqe")]
 position = Vector2(1575.1667, 751.3334)
 scale = Vector2(-1, 1)
 expanding_area = NodePath("../Map/HierbaAbajoDer")

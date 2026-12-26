@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bjvdstqjiaby1"]
+
+[ext_resource type="Shader" uid="uid://hyc6g7vtmsfr" path="res://Minigames/FotomatonMinigame/Shaders/stencil_merge_outline.gdshader" id="1_tkial"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_tkial")
+shader_parameter/outline_color = Color(0.49803922, 0.81960785, 0.73333335, 1)
+shader_parameter/thickness = 0.090000004275
+shader_parameter/outline_energy = 1.0
+shader_parameter/outline_transparency = 1.0
+shader_parameter/use_normals = true
+shader_parameter/radial_center = Vector3(0, 0.05, 0)

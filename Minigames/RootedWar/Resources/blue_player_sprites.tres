@@ -1,0 +1,103 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://82c8gioiq2g"]
+
+[ext_resource type="Texture2D" uid="uid://47aepwcn340u" path="res://Minigames/RootedWar/Assets/sprites/players/blue_farmer_spritesheet-Sheet.png" id="1_lxg75"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_geolx"]
+atlas = ExtResource("1_lxg75")
+region = Rect2(0, 0, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w004l"]
+atlas = ExtResource("1_lxg75")
+region = Rect2(0, 432, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f63j6"]
+atlas = ExtResource("1_lxg75")
+region = Rect2(144, 432, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfxu5"]
+atlas = ExtResource("1_lxg75")
+region = Rect2(144, 144, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2355"]
+atlas = ExtResource("1_lxg75")
+region = Rect2(288, 144, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixdsc"]
+atlas = ExtResource("1_lxg75")
+region = Rect2(432, 144, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5gr5"]
+atlas = ExtResource("1_lxg75")
+region = Rect2(576, 144, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3ypb"]
+atlas = ExtResource("1_lxg75")
+region = Rect2(0, 288, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67o1q"]
+atlas = ExtResource("1_lxg75")
+region = Rect2(144, 288, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_602qi"]
+atlas = ExtResource("1_lxg75")
+region = Rect2(288, 288, 144, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tfop"]
+atlas = ExtResource("1_lxg75")
+region = Rect2(432, 288, 144, 144)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_geolx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w004l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f63j6")
+}],
+"loop": 1,
+"name": &"pain",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfxu5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2355")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ixdsc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5gr5")
+}],
+"loop": 0,
+"name": &"pull",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3ypb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67o1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_602qi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tfop")
+}],
+"loop": 0,
+"name": &"throw",
+"speed": 15.0
+}]
